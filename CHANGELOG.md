@@ -1,4 +1,12 @@
-# Histórico de versões
+# Changelog
+
+## 1.8.0
+
+- First public distribution of Steam Next, with English and Brazilian Portuguese documentation.
+- Graphical Windows setup with Steam and Millennium detection, previous-theme restoration, transaction rollback and SHA-256 verification.
+- GitHub Releases update checks, opt-in sign-in notifications and automated distribution builds.
+
+Earlier implementation milestones are listed below in Brazilian Portuguese.
 
 ## 1.7.0
 

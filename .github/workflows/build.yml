@@ -1,0 +1,79 @@
+name: Validate and package
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm audit --audit-level=high
+      - run: npm run build
+      - run: npm test
+      - name: Test the maintenance scripts
+        run: ./tests/package.tests.ps1
+      - name: Build and test the Windows setup
+        run: |
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            ./scripts/build-installer.ps1 -Repository $env:GITHUB_REPOSITORY -SourceRef $env:GITHUB_REF_NAME
+          } else {
+            ./scripts/build-installer.ps1 -Repository $env:GITHUB_REPOSITORY
+          }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: SteamNext-distribution
+          if-no-files-found: error
+          path: |
+            dist/SteamNext-Setup.exe
+            dist/SteamNext.zip
+            dist/SteamNext-Source.zip
+            dist/SHA256SUMS.txt
+
+  publish-assets:
+    if: github.event_name == 'release' && github.event.release.prerelease == false
+    needs: build
+    runs-on: windows-2022
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: SteamNext-distribution
+          path: dist
+      - name: Attach a complete distribution when assets are absent
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if ($env:RELEASE_TAG -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') { throw 'Expected vMAJOR.MINOR.PATCH.' }
+          $expected = @('SteamNext-Setup.exe','SteamNext.zip','SteamNext-Source.zip','SHA256SUMS.txt')
+          $json = gh release view $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY --json assets
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect release assets.' }
+          $assets = ($json | ConvertFrom-Json).assets.name
+          $present = @($expected | Where-Object { $_ -in $assets }).Count
+          if ($present -eq $expected.Count) {
+            Write-Output 'Distribution already attached. Existing release assets will be kept.'
+          } elseif ($present -eq 0) {
+            $files = $expected | ForEach-Object { Join-Path dist $_ }
+            gh release upload $env:RELEASE_TAG @files --repo $env:GITHUB_REPOSITORY
+            if ($LASTEXITCODE -ne 0) { throw 'Release upload failed.' }
+          } else {
+            throw 'The release contains an incomplete distribution. Review the entire set before replacing assets.'
+          }
