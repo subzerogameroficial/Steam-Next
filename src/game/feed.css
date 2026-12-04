@@ -1,0 +1,424 @@
+[data-sn-game-page] .ColumnContainer .ActivityFeedContainer:not(.Rollup) {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-sn-game-page] .ActivityFeedContainer:not(.Rollup) .SectionHeader {
+  padding-block: 5px 11px;
+  font-size: clamp(18px, 1.5vw, 24px);
+}
+
+[data-sn-game-page] .ActivityFeedContainer .PostTextEntry {
+  margin: 0;
+  padding: 5px 8px;
+  border-radius: var(--sn-game-card-edge);
+  background: var(--sn-surface);
+  box-shadow: none;
+}
+
+[data-sn-game-page] .ActivityFeedContainer .PostTextEntryArea {
+  max-width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: var(--sn-game-image-edge);
+  background: transparent;
+  box-shadow: none;
+  font-size: 13px;
+}
+
+[data-sn-game-page] .ActivityFeedContainer .PostTextEntry:focus-within {
+  border-color: var(--sn-game-led);
+}
+
+[data-sn-game-page] .ActivityFeedContainer :is(.PostButton, .EmoticonButton) {
+  border-radius: var(--sn-game-image-edge);
+  background: var(--sn-raised);
+  box-shadow: none;
+}
+
+[data-sn-game-page] .ActivityFeedContainer .ViewLastNews {
+  margin: 6px 0;
+  color: var(--sn-muted);
+  font: 570 12px / 1.4 var(--sn-font);
+}
+
+[data-sn-game-page] .ActivityFeedContainer .AppActivityDay {
+  padding-block-start: 0;
+  margin-block: 0 7px;
+}
+
+[data-sn-game-page] .ActivityFeedContainer .AppActivityDate {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-block: 10px 12px;
+  color: var(--sn-muted);
+  font: 650 11px / 1.45 var(--sn-font);
+  letter-spacing: 0.05em;
+}
+
+[data-sn-game-page] .ActivityFeedContainer .AppActivityDate .Rule {
+  height: 1px;
+  background: var(--sn-game-rule);
+}
+
+[data-sn-game-page] .ActivityFeedContainer .Event:has(> :is(.EventHeadline, .EventBody)) {
+  min-width: 0;
+  margin: 0 0 7px;
+  padding: clamp(11px, 1.1vw, 17px);
+  border: 1px solid var(--sn-line);
+  border-radius: var(--sn-game-card-edge);
+  background: var(--sn-surface);
+  box-shadow: 0 4px 14px rgb(0 0 0 / calc(var(--sn-shadow) * 0.23));
+}
+
+[data-sn-game-page] .ActivityFeedContainer .EventHeadline {
+  min-width: 0;
+  min-height: 34px;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  gap: 9px;
+  color: var(--sn-muted);
+  font: 500 13px / 1.45 var(--sn-font);
+}
+
+[data-sn-game-page] .ActivityFeedContainer .EventHeadline .EventActorAvatar {
+  flex: none;
+  margin: 0;
+}
+
+[data-sn-game-page] .ActivityFeedContainer .EventActorAvatar .avatar {
+  border-radius: 50%;
+}
+
+[data-sn-game-page] .ActivityFeedContainer .SpanEvent {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+[data-sn-game-page] .ActivityFeedContainer :is(.ActorName, .HeadlineGameName) {
+  font-weight: 680;
+}
+
+[data-sn-game-page] .ActivityFeedContainer :is(.EventBody, .EventBodyDivider) {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-sn-game-page] .ActivityFeedContainer .EventHeadline + .EventBody,
+[data-sn-game-page] .ActivityFeedContainer .EventBodyDivider + .EventBody {
+  margin-block-start: 11px;
+}
+
+[data-sn-game-page] .ActivityFeedContainer :is(.ActivityRecommendedGame, .ActivityPublishedStatus) {
+  padding: 11px 12px;
+  border: 1px solid var(--sn-game-rule);
+  border-radius: var(--sn-game-image-edge);
+  background: var(--sn-game-inset);
+}
+
+[data-sn-game-page] .ActivityFeedContainer .ReviewMetadata {
+  min-height: 0;
+  margin-block-end: 7px;
+  gap: 10px;
+}
+
+[data-sn-game-page] .ActivityFeedContainer :is(.ReviewDescription, .ReviewTextContainer, .ActivityPublishedStatus) {
+  color: var(--sn-text);
+  font: 500 13px / 1.55 var(--sn-font);
+  overflow-wrap: anywhere;
+}
+
+[data-sn-game-page] .ActivityFeedContainer .ReviewDescriptionRecommended {
+  font-size: 14px;
+  font-weight: 680;
+}
+
+[data-sn-game-page] .ActivityFeedContainer :is(.PlayedForTime, .StatusTime, .TimeStamp) {
+  color: var(--sn-muted);
+  font: 520 11px / 1.35 var(--sn-font);
+}
+
+[data-sn-game-page] .ColumnContainer .ReviewIcon {
+  border-radius: var(--sn-game-image-edge);
+  box-shadow: none;
+}
+
+[data-sn-game-page] .ActivityFeedContainer .ActivityAchievementUnlocked {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  align-items: start;
+  gap: 8px;
+}
+
+[data-sn-game-page] .ActivityFeedContainer .PrimaryAchievement {
+  min-width: 0;
+  min-height: 60px;
+  height: auto;
+  padding: 6px 8px;
+  gap: 7px;
+  border: 1px solid var(--sn-game-rule);
+  border-radius: var(--sn-game-image-edge);
+  background: var(--sn-game-inset);
+  box-sizing: border-box;
+}
+
+[data-sn-game-page] .ActivityFeedContainer .PrimaryAchievement .TextSection {
+  min-width: 0;
+  line-height: 1.34;
+}
+
+[data-sn-game-page] .ActivityFeedContainer .PrimaryAchievement :is(.Name, .Desc) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+[data-sn-game-page] .ActivityFeedContainer .PrimaryAchievement .Name {
+  color: var(--sn-text);
+  font-weight: 660;
+}
+
+[data-sn-game-page] .ActivityFeedContainer .PrimaryAchievement .Desc {
+  color: var(--sn-muted);
+  font-size: 12px;
+}
+[data-sn-game-page] .ColumnContainer .AchievementHoverContainer .HiddenLabel {
+  border-radius: var(--sn-game-image-edge);
+  background: var(--sn-game-hover);
+  color: var(--sn-muted);
+}
+
+[data-sn-game-page] .ActivityFeedContainer .ScreenshotCarousel {
+  max-inline-size: 100%;
+  gap: 8px;
+}
+
+[data-sn-game-page] .ActivityFeedContainer :is(.ActiveScreenshot, .ActiveVideoContainer) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+[data-sn-game-page] .ActivityFeedContainer :is(.ImageWrapper, .ScreenshotCaption) {
+  max-inline-size: 100%;
+  border-radius: var(--sn-game-image-edge);
+}
+
+[data-sn-game-page] .ActivityFeedContainer .ImageWrapper img {
+  display: block;
+  max-inline-size: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+}
+
+[data-sn-game-page] .ActivityFeedContainer .ScreenshotCaption.HasCaption {
+  background: color-mix(in srgb, var(--sn-bg) 88%, transparent);
+  color: var(--sn-text);
+}
+
+[data-sn-game-page] .ActivityFeedContainer .CarouselThumb {
+  border: 1px solid var(--sn-line);
+  border-radius: var(--sn-game-image-edge);
+  background: var(--sn-game-inset);
+}
+
+[data-sn-game-page] .ActivityFeedContainer .CarouselThumb.Active {
+  border-color: var(--sn-game-led);
+}
+
+[data-sn-game-page] .ActivityFeedContainer .RatingBar {
+  min-height: 0;
+  margin: 8px 0 0;
+  padding: 6px 0 0;
+  gap: 6px;
+  border: 0;
+  border-top: 1px solid var(--sn-game-rule);
+  box-shadow: none;
+  color: var(--sn-muted);
+}
+
+[data-sn-game-page] .ActivityFeedContainer :is(.LikeButton, .CommentButton, .ViewComments, .RateButton) {
+  border-radius: var(--sn-game-image-edge);
+  background: var(--sn-raised);
+  box-shadow: none;
+}
+
+[data-sn-game-page] .ActivityFeedContainer :is(.LikeButton, .CommentButton, .ViewComments, .RateButton):is(:hover, :focus-visible),
+[data-sn-game-page] .ActivityFeedContainer .FetchMoreContainer:is(:hover, :focus-visible) {
+  background: var(--sn-game-hover);
+}
+
+[data-sn-game-page] .ActivityFeedContainer .CommentThread.Shown {
+  border-radius: var(--sn-game-image-edge);
+  background: transparent;
+}
+
+[data-sn-game-page] .ActivityFeedContainer .FetchMoreContainer {
+  padding-inline: 16px;
+  border: 1px solid var(--sn-line);
+  border-radius: var(--sn-game-card-edge);
+  background: var(--sn-surface);
+  color: var(--sn-text);
+  font: 630 13px / 1.35 var(--sn-font);
+  box-shadow: none;
+}
+
+[data-sn-game-page] .ActivityFeedContainer.Rollup {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-sn-game-page] .ColumnContainer .PartnerEventMediumImage {
+  container: sn-story / inline-size;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0 0 9px;
+  overflow: hidden;
+  border: 1px solid var(--sn-line);
+  border-radius: var(--sn-game-card-edge);
+  background: var(--sn-surface);
+  box-shadow: none;
+}
+
+[data-sn-game-page] .ColumnContainer .PartnerEventMediumImage:is(:hover, :focus-within) {
+  border-color: var(--sn-line-hi);
+  background: var(--sn-raised);
+}
+
+[data-sn-game-page] .ColumnContainer .PartnerEventFeatured {
+  margin-block-end: 0;
+}
+
+[data-sn-game-page] .ColumnContainer .PartnerEventFeaturedHeader {
+  min-height: 0;
+  height: auto;
+  padding: 10px 14px 0;
+  background: transparent;
+  color: var(--sn-game-led);
+}
+
+[data-sn-game-page] .ColumnContainer .PartnerEventMediumImage_Container,
+[data-sn-game-page] .ColumnContainer .PartnerEventMediumImage_Contents {
+  min-height: 0;
+  height: auto;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-sn-game-page] .ColumnContainer .PartnerEventMediumImage_Contents {
+  display: grid;
+  grid-template-columns: minmax(132px, 36%) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(10px, 1.5vw, 20px);
+  padding: clamp(10px, 1.15vw, 16px);
+}
+
+[data-sn-game-page] .ColumnContainer .PartnerEventMediumImage_Contents:has(> .PartnerEventMediumImage_TextColumn:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+[data-sn-game-page] .ColumnContainer .PartnerEventMediumImage_Contents .MediumImageContainer {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  border-radius: var(--sn-game-image-edge);
+  box-shadow: none;
+}
+
+[data-sn-game-page] .ColumnContainer .PartnerEventMediumImage_Image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--sn-game-inset);
+}
+
+[data-sn-game-page] .ColumnContainer .PartnerEventMediumImage_TextColumn {
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  width: auto;
+  margin: 0;
+  padding: 1px 0;
+  justify-content: flex-start;
+  gap: 6px;
+}
+
+[data-sn-game-page] .ColumnContainer .PartnerEventType {
+  flex-wrap: wrap;
+  height: auto;
+  color: var(--sn-muted);
+  font: 630 11px / 1.35 var(--sn-font);
+}
+
+[data-sn-game-page] .ColumnContainer .PartnerEventType .DayPosted {
+  color: var(--sn-muted);
+}
+
+[data-sn-game-page] .ColumnContainer .PartnerEventMediumImage_Title {
+  min-width: 0;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  font: 680 clamp(15px, 1.25vw, 20px) / 1.25 var(--sn-font);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+[data-sn-game-page] .ColumnContainer .PartnerEventMediumImage_Summary {
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  font: 500 13px / 1.48 var(--sn-font);
+}
+
+@container sn-story (max-width: 455px) {
+  [data-sn-game-page] .ColumnContainer .PartnerEventMediumImage_Contents {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+[data-sn-game-page] .CommunityContentContainer .CommunityItem {
+  min-width: 0;
+  border: 1px solid var(--sn-line);
+  border-radius: var(--sn-game-card-edge);
+  background: var(--sn-surface);
+  box-shadow: none;
+}
+
+[data-sn-game-page] .CommunityContentContainer .CommunityItem:is(:hover, :focus-within) {
+  background: var(--sn-game-hover);
+}
+
+[data-sn-game-page] .CommunityContentContainer .CommunityItem .PreviewContainer {
+  border-radius: var(--sn-game-image-edge);
+}
+[data-sn-game-page] .ColumnContainer .CommunityContentContainer {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+[data-sn-game-page] .CommunityContentContainer .CommunityItem :is(.BottomSection, .AuthorSection) {
+  padding-block: 6px;
+  border: 0;
+  background: var(--sn-surface);
+  color: var(--sn-muted);
+  box-shadow: none;
+}
+[data-sn-game-page] .CommunityContentContainer .CommunityItem :is(.BottomSection, .AuthorSection) img {
+  border-radius: 50%;
+}

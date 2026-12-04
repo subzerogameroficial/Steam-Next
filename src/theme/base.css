@@ -1,0 +1,199 @@
+:root {
+  --sn-sheet: 1;
+  --sn-bg: #0d0f14;
+  --sn-surface: #151820;
+  --sn-raised: #1c202a;
+  --sn-accent: #66a8ff;
+  --sn-ink: #000;
+  --sn-text: #f5f7fa;
+  --sn-muted: #a4abb8;
+  --sn-secondary: #929aa8;
+  --sn-light: #fff;
+  --sn-black: #000;
+  --sn-line: rgb(255 255 255/0.09);
+  --sn-line-hi: rgb(255 255 255/0.19);
+  --sn-veil: rgb(0 0 0/0.48);
+  --sn-deep: rgb(0 0 0/0.83);
+  --sn-glint: rgb(255 255 255/0.055);
+  --sn-wash: rgb(255 255 255/0.11);
+  --sn-ok: #88d4aa;
+  --sn-update: #f0bf7a;
+  --sn-danger: #fda6a6;
+  --sn-radius: 18px;
+  --sn-gap: 15px;
+  --sn-size: 15px;
+  --sn-duration: 180ms;
+  --sn-shadow: 0.28;
+  --sn-blur: 12px;
+  --sn-glass: 76%;
+  --sn-font: "Segoe UI Variable", "Segoe UI", sans-serif;
+  --sn-height: 355px;
+  --sn-rail: 190px;
+  --sn-lift: 3px;
+  --sn-white-muted: #d9dce1;
+  --sn-scrim-start: rgb(4 6 10/0.81);
+  --sn-scrim-mid: rgb(5 7 11/0.27);
+  --sn-scrim-bottom: rgb(3 5 9/0.93);
+}
+[data-sn-container] {
+  position: relative !important;
+  isolation: isolate;
+}
+[data-sn-container][data-sn-ready="yes"] > :is(.MainPanel, .LibraryWindowDivider, .LeftListSizableContainer) {
+  visibility: hidden !important;
+  content-visibility: hidden;
+  pointer-events: none !important;
+}
+[data-sn-root] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  min-width: 0;
+  min-height: 0;
+  pointer-events: none;
+}
+.sn-app {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  pointer-events: auto;
+  background: var(--sn-bg);
+  color: var(--sn-text);
+  font: var(--sn-size) / 1.4 var(--sn-font);
+  color-scheme: dark;
+  isolation: isolate;
+}
+.sn-app *,
+.sn-app *::before,
+.sn-app *::after {
+  box-sizing: border-box;
+}
+.sn-app :is(h1, h2, h3, p) {
+  margin: 0;
+  color: inherit;
+  font-family: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.sn-app :is(button, select, input, textarea),
+.sn-top-search {
+  font: inherit;
+  color: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.sn-app button,
+.sn-top-search {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: inherit;
+  cursor: pointer;
+  font-weight: 550;
+  line-height: 1.25;
+}
+.sn-app button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.sn-app :is(button, input, select, textarea, [tabindex]):focus-visible,
+.sn-top-search:focus-visible {
+  outline: 2px solid var(--sn-accent);
+  outline-offset: -2px;
+}
+.sn-app :is(input, select, textarea) {
+  box-shadow: none;
+  border: 1px solid var(--sn-line);
+  border-radius: 8px;
+  background: var(--sn-surface);
+}
+.sn-app select {
+  padding: 0.48em 0.55em;
+  max-width: 100%;
+  cursor: pointer;
+}
+.sn-app button,
+.sn-app .sn-card-image {
+  transition:
+    background-color var(--sn-duration),
+    color var(--sn-duration),
+    transform var(--sn-duration),
+    opacity var(--sn-duration);
+}
+.sn-app svg {
+  flex: none;
+}
+.sn-app ::-webkit-scrollbar {
+  width: 7px;
+  height: 5px;
+}
+.sn-app ::-webkit-scrollbar-thumb {
+  background: var(--sn-line-hi);
+  border-radius: 1em;
+}
+.sn-app ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sn-app :is(.sn-iconbtn, .sn-pager button, .sn-arrows button) {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--sn-line);
+  background: var(--sn-glint);
+}
+.sn-app button:not(:disabled):is(.sn-iconbtn, .sn-pager button, .sn-arrows button):hover {
+  background: var(--sn-wash);
+}
+.sn-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sn-art-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10%;
+  text-align: center;
+  color: var(--sn-muted);
+  background: linear-gradient(140deg, var(--sn-raised), var(--sn-surface));
+  font-weight: 600;
+}
+.sn-art-empty.cover span {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.sn-app [hidden] {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sn-app *,
+  .sn-app *::before,
+  .sn-app *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+    --sn-lift: 0px !important;
+  }
+}
+html[data-sn-motion="false"] .sn-app * {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}

@@ -1,0 +1,201 @@
+@import "../menu/universal.css";
+@import "../theme/base.css";
+@import "./directory.css";
+@import "./conversation.css";
+@import "./popups.css";
+
+html[data-sns] {
+  --soc-bg: #0d0f14;
+  --soc-base: #11141a;
+  --soc-surface: #161a22;
+  --soc-raised: #1c222c;
+  --soc-hover: #252d38;
+  --soc-blue: #38a9ff;
+  --soc-text: #f5f7fa;
+  --soc-secondary: #a1a9b7;
+  --soc-online: #4ade80;
+  --soc-playing: #8bd450;
+  --soc-away: #fbbf24;
+  --soc-busy: #ef4444;
+  --soc-offline: #707887;
+  --soc-line: rgba(255, 255, 255, 0.07);
+  --soc-selected: color-mix(in srgb, var(--soc-blue) 13%, var(--soc-base));
+  --soc-shadow: 0 8px 26px rgb(0 0 0 / 0.23);
+  --soc-motion: 180ms;
+  color-scheme: dark;
+}
+html[data-sns][data-sn-motion="false"] {
+  --soc-motion: 0ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-sns] {
+    --soc-motion: 0ms;
+  }
+}
+html[data-sns="social"]
+  :is(
+    .chat_main,
+    .chat_main_flex,
+    .friendsListContainer,
+    .friendlist,
+    .popup_chat_frame,
+    .chatDialogs,
+    .multiChatDialog,
+    .chatWindow
+  ) {
+  background: var(--soc-bg) !important;
+  color: var(--soc-text);
+  font-family: var(--sn-font);
+}
+html[data-sns="social"] :is(button, input, textarea) {
+  font-family: inherit;
+}
+html[data-sns="social"]
+  :where(
+    .sns-btn,
+    .sns-chip,
+    .sns-choice,
+    .sns-more,
+    .sns-result-open,
+    .sns-channel-heading
+  ) {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--soc-secondary);
+  font: inherit;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+html[data-sns="social"]
+  :is(
+    .sns-btn,
+    .sns-chip,
+    .sns-choice,
+    .sns-more,
+    .sns-result-open,
+    .sns-channel-heading
+  ):focus-visible {
+  outline: 2px solid var(--soc-blue);
+  outline-offset: -2px;
+}
+.sns-icon {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+html[data-sns="social"] .sns-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 6px;
+  min-width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  transition:
+    background var(--soc-motion),
+    color var(--soc-motion);
+  gap: 6px;
+}
+html[data-sns="social"] .sns-btn:hover,
+html[data-sns="social"] .sns-btn[aria-expanded="true"] {
+  background: var(--soc-hover);
+  color: var(--soc-text);
+}
+html[data-sns="social"] .sns-btn[hidden],
+.sns-empty[hidden],
+.sns-results[hidden] {
+  display: none !important;
+}
+.sns-avatar {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--soc-raised);
+  flex: 0 0 auto;
+  display: inline-block;
+}
+.sns-avatar img,
+html[data-sns="social"] .avatarHolder img.avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50% !important;
+}
+.sns-avatar::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--soc-offline);
+  box-shadow: 0 0 0 2px var(--soc-base);
+}
+.sns-avatar[data-presence="online"]::after {
+  background: var(--soc-online);
+}
+.sns-avatar[data-presence="playing"]::after {
+  background: var(--soc-playing);
+}
+.sns-avatar[data-presence="away"]::after {
+  background: var(--soc-away);
+}
+.sns-avatar[data-presence="busy"]::after {
+  background: var(--soc-busy);
+}
+html[data-sns="social"] .avatarHolder .avatarStatus {
+  position: absolute !important;
+  inset: auto -1px -1px auto !important;
+  width: 8px !important;
+  height: 8px !important;
+  border: 2px solid var(--soc-base);
+  border-radius: 50% !important;
+  z-index: 2;
+  background: var(--soc-offline) !important;
+}
+html[data-sns="social"] .online .avatarStatus {
+  background: var(--soc-online) !important;
+}
+html[data-sns="social"] .ingame .avatarStatus {
+  background: var(--soc-playing) !important;
+}
+html[data-sns="social"] :is(.awayOrSnooze, .away) .avatarStatus {
+  background: var(--soc-away) !important;
+}
+html[data-sns="social"] .busy .avatarStatus {
+  background: var(--soc-busy) !important;
+}
+html[data-sns="social"] :is(.avatarFrame, .avatarFrameImg) {
+  border-radius: 50%;
+}
+html[data-sns="social"] :is(.chatTitleBar, .TitleBar) {
+  background: transparent !important;
+}
+html[data-sns="social"] .window-controls .title-area-icon {
+  border-radius: 7px;
+}
+html[data-sns="social"] .friend .playerName {
+  font-weight: 600;
+  color: var(--soc-text);
+}
+html[data-sns="social"]
+  :is(.richPresenceLabel, .groupCount, .groupCountCollapsed) {
+  color: var(--soc-secondary);
+}
+html[data-sns="toast"] .DesktopToastPopup {
+  background: var(--soc-surface);
+  color: var(--soc-text);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px var(--soc-line);
+}
+html[data-sns="toast"] .DesktopToastBackground {
+  background: var(--soc-surface);
+}

@@ -1,0 +1,655 @@
+[data-sn-game-page] {
+  --sn-game-margin: clamp(14px, 2.1vw, 50px);
+  --sn-game-width: calc(100% - var(--sn-game-margin) * 2);
+  --sn-game-hero-height: clamp(235px, min(27vw, 38vh), 465px);
+  --sn-game-gap: clamp(14px, 1.45vw, 24px);
+  --sn-game-card-padding: clamp(12px, 1.35vw, 21px);
+  --sn-game-glass: color-mix(in srgb, var(--sn-surface) var(--sn-glass), transparent);
+  --sn-game-led: color-mix(in srgb, var(--sn-art, var(--sn-accent)) 27%, var(--sn-accent));
+  --sn-game-play: #c1ebaa;
+  --sn-game-play-ink: #11200f;
+  --sn-game-hero-text: #f5f7fa;
+  --sn-game-hero-mask: color-mix(in srgb, var(--sn-bg) 88%, transparent);
+  --sn-game-hover: color-mix(in srgb, var(--sn-raised) 93%, var(--sn-text));
+  --sn-game-inset: color-mix(in srgb, var(--sn-bg) 55%, var(--sn-surface));
+  --sn-game-card-edge: calc(var(--sn-radius) * 0.72);
+  --sn-game-image-edge: calc(var(--sn-radius) * 0.55);
+  --sn-game-rule: color-mix(in srgb, var(--sn-line) 70%, transparent);
+  --sn-game-padding-bottom: 40px;
+  background: var(--sn-bg);
+  color: var(--sn-text);
+  font-family: var(--sn-font);
+}
+[data-sn-game-page] .ScrollContainer {
+  background: var(--sn-bg);
+}
+[data-sn-game-page] .HeaderLoaded {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--sn-bg);
+}
+[data-sn-game-page] .HeaderLoaded > .TopCapsule,
+[data-sn-game-page] .HeaderBackgroundImage {
+  height: var(--sn-game-hero-height);
+  max-height: none;
+  width: 100%;
+}
+[data-sn-game-page] .HeaderLoaded > .TopCapsule {
+  position: relative;
+}
+[data-sn-game-page] .HeaderLoaded .HeaderBackgroundImage {
+  position: absolute;
+  inset: 0;
+  transform: none;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--sn-bg);
+}
+[data-sn-game-page] .HeaderBackgroundImage > img.ImgBlur {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.1);
+  filter: blur(calc(var(--sn-blur) * 1.6)) saturate(0.8);
+  opacity: 0.57;
+  z-index: -1;
+}
+[data-sn-game-page] .HeaderBackgroundImage > img.ImgBlurBackdrop {
+  opacity: 0;
+}
+[data-sn-game-page] .HeaderBackgroundImage .ImgContainer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform: none;
+  mask-image: none;
+}
+[data-sn-game-page] .HeaderBackgroundImage .ImgContainer > img.ImgSrc {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: auto;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+  mask-image: linear-gradient(90deg, transparent, #000 30%, #000 89%, transparent);
+}
+[data-sn-game-page] .TopCapsule > .TopGradient {
+  background: transparent;
+}
+[data-sn-game-page] .HeaderBackgroundImage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, var(--sn-bg), color-mix(in srgb, var(--sn-bg) 62%, transparent) 21%, transparent 61%),
+    linear-gradient(94deg, var(--sn-game-hero-mask) 4%, transparent 65%);
+}
+[data-sn-game-page] [data-sn-game-intro] :is(.TitleLogo, .TextNameSpace) {
+  opacity: 0;
+}
+.sn-game-intro {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: clamp(48px, 7vh, 84px);
+  z-index: 2;
+  width: var(--sn-game-width);
+  margin-inline: auto;
+  pointer-events: none;
+  color: var(--sn-game-hero-text);
+}
+.sn-game-intro img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-height: clamp(84px, 19vh, 176px);
+  max-width: min(58%, 540px);
+  object-fit: contain;
+  object-position: left center;
+  filter: drop-shadow(0 2px 7px var(--sn-deep));
+}
+.sn-game-intro img[hidden] {
+  display: none;
+}
+.sn-game-intro[data-sn-game-logo] h1 {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.sn-game-intro h1 {
+  max-width: min(770px, 70%);
+  margin: 0;
+  color: inherit;
+  font: 680 clamp(29px, 3.7vw, 72px) / 1.02 var(--sn-font);
+  letter-spacing: -0.061em;
+  text-wrap: balance;
+  text-shadow: 0 3px 18px var(--sn-veil);
+}
+
+/* The hero and both action bars use the original Steam controls. */
+[data-sn-game-page] .AppDetailsOverviewPanel {
+  box-sizing: border-box;
+  width: var(--sn-game-width);
+  max-width: none;
+  margin-inline: auto;
+  container: sn-game / inline-size;
+  background: transparent;
+}
+[data-sn-game-page] .AppDetailsOverviewPanel > .Container > .Backdrop,
+[data-sn-game-page] .InPage .StickyHeaderShadow {
+  display: none;
+}
+[data-sn-game-page] .InPage {
+  position: relative;
+  z-index: 3;
+  margin-block-start: -26px;
+  background: transparent;
+}
+[data-sn-game-page] .InPage :is(.PlayBar, .InnerContainer),
+[data-sn-game-page] > .PlayBar.Container :is(.PlayBar, .InnerContainer) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+[data-sn-game-page] .InPage .InnerContainer {
+  padding: 0;
+  height: auto;
+}
+[data-sn-game-page] .InPage .InnerContainer > .Row {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-areas: "play controls" "stats stats";
+  align-items: center;
+  gap: 15px;
+  height: auto;
+}
+[data-sn-game-page] .InPage .ActionSection {
+  grid-area: play;
+  width: auto;
+  height: auto;
+  margin: 0;
+}
+[data-sn-game-page] .InPage .RightControls {
+  grid-area: controls;
+  justify-self: start;
+  width: auto;
+  margin: 0;
+}
+[data-sn-game-page] .PlayBar .AppButtonsContainer {
+  gap: 8px;
+}
+[data-sn-game-page] .PlayBar .MenuButton {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  margin: 0;
+  border: 1px solid var(--sn-line);
+  border-radius: var(--sn-game-image-edge);
+  background: var(--sn-game-glass);
+  color: var(--sn-text);
+}
+[data-sn-game-page] .PlayBar .MenuButton:is(:hover, :focus-visible) {
+  background: var(--sn-raised);
+  border-color: var(--sn-line-hi);
+}
+[data-sn-game-page] .PlayBar .MenuButton svg {
+  width: 17px;
+  height: 17px;
+}
+[data-sn-game-page] .PlayBar .FavoriteButton.Favorited {
+  color: var(--sn-game-led);
+}
+[data-sn-game-page] .PlayBar .PlayButton {
+  box-sizing: border-box;
+  border-radius: 999px;
+  min-width: 150px;
+  line-height: 1;
+  transition: background-color var(--sn-duration), border-color var(--sn-duration);
+}
+[data-sn-game-page] .PlayBar .PlayButtonContainer:not(.Green) .PlayButton:not(.Disabled, [aria-disabled="true"]) {
+  background: color-mix(in srgb, var(--sn-game-led) 27%, var(--sn-raised));
+  border: 1px solid color-mix(in srgb, var(--sn-game-led) 42%, var(--sn-line));
+  color: var(--sn-text);
+  box-shadow: none;
+}
+[data-sn-game-page] .PlayBar .PlayButtonContainer:not(.Green) .PlayButton:not(.Disabled, [aria-disabled="true"]):is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--sn-game-led) 39%, var(--sn-raised));
+}
+[data-sn-game-page] .InPage .PlayButton {
+  min-height: 48px;
+  padding-inline: 23px;
+}
+[data-sn-game-page] .PlayBar .PlayButtonContainer.Green .PlayButton {
+  border: 1px solid color-mix(in srgb, var(--sn-game-play), transparent 48%);
+  background: linear-gradient(
+    145deg,
+    var(--sn-game-play),
+    color-mix(in srgb, var(--sn-game-play), #749f74 32%)
+  );
+  color: var(--sn-game-play-ink);
+  box-shadow: 0 5px 29px color-mix(in srgb, var(--sn-game-play), transparent 79%);
+}
+[data-sn-game-page] .PlayBar .PlayButtonContainer.Green .PlayButton:hover {
+  background: color-mix(in srgb, var(--sn-game-play), var(--sn-light) 17%);
+}
+[data-sn-game-page] .PlayBar .PlayButton .ButtonText {
+  font: 750 14px / 1 var(--sn-font);
+  letter-spacing: 0.075em;
+}
+[data-sn-game-page] .PlayBar .PlayButtonContainer.Green .PlayButton :is(svg, .ButtonText) {
+  color: var(--sn-game-play-ink);
+}
+[data-sn-game-page] .PlayBar .PlayButtonContainer.Green .PlayButton .SVGIcon_Play path {
+  fill: currentColor;
+}
+[data-sn-game-page] .AppDetailsOverviewPanel .InPage .StatusAndStats {
+  grid-area: stats;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  max-height: none;
+  margin: 0;
+}
+[data-sn-game-page] .AppDetailsOverviewPanel .InPage .StatusAndStats .StatusNameContainer {
+  position: static;
+  width: 100%;
+  height: auto !important;
+}
+[data-sn-game-page] .InPage .GameStatsSection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+  min-height: 0;
+  height: auto !important;
+  max-height: none;
+  margin: 0;
+}
+[data-sn-game-page]
+  .InPage
+  .GameStatsSection
+  > :is(.PlayBarCloudStatusContainer, .Focusable, .GameStat, .MiniAchievements) {
+  box-sizing: border-box;
+  height: 53px;
+  min-height: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--sn-line);
+  border-radius: calc(var(--sn-radius) * 0.69);
+  background: var(--sn-surface);
+  align-items: center;
+}
+[data-sn-game-page] .InPage .GameStatsSection > .PlayBarCloudStatusContainer {
+  align-content: center;
+}
+[data-sn-game-page] .InPage .PlayBarCloudStatusContainer > .Focusable {
+  grid-area: 1 / 1;
+  align-self: stretch;
+}
+[data-sn-game-page]
+  .AppDetailsOverviewPanel
+  .InPage
+  .GameStatsSection
+  :is(.GameStat.LastPlayed, .GameStatRight.HideWhenNarrow, .MiniAchievements) {
+  display: flex;
+}
+[data-sn-game-page] .InPage .GameStatsSection :is(.PlayBarCloudStatusContainer, .Focusable) > .GameStat {
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+[data-sn-game-page] .PlayBar :is(.GameStat, .PlayBarLabel) {
+  color: var(--sn-text);
+  font-family: var(--sn-font);
+}
+[data-sn-game-page] .PlayBar .PlayBarLabel {
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.055em;
+}
+[data-sn-game-page] .PlayBar .PlayBarDetailLabel {
+  color: var(--sn-muted);
+  font: 500 12px / 1.35 var(--sn-font);
+}
+[data-sn-game-page] .InPage .DetailsProgressBar {
+  background: var(--sn-game-led);
+}
+[data-sn-game-page] > .PlayBar.Container .InnerContainer {
+  width: var(--sn-game-width);
+  margin-inline: auto;
+  border: 1px solid var(--sn-line);
+  border-radius: 0 0 var(--sn-radius) var(--sn-radius);
+  background: color-mix(in srgb, var(--sn-surface) 94%, transparent);
+  backdrop-filter: blur(var(--sn-blur));
+}
+[data-sn-game-page] > .PlayBar.Container.StickyHeader :is(.StickyHeaderShadow, .Backdrop) {
+  background: transparent;
+}
+[data-sn-game-page] > .PlayBar.Container.StickyHeader .PlayBarGameName {
+  color: var(--sn-text);
+  font: 650 14px / 1.35 var(--sn-font);
+}
+[data-sn-game-page] > .PlayBar.Container.StickyHeader .PlayBarGameIcon {
+  border-radius: var(--sn-game-image-edge);
+}
+html[data-sn-game-open] .ContentFrame .ScrollToTopButton > div {
+  padding: 6px 13px;
+  border: 1px solid var(--sn-line-hi);
+  border-radius: calc(var(--sn-radius) * 0.55);
+  background: color-mix(in srgb, var(--sn-surface) 88%, transparent);
+  backdrop-filter: blur(var(--sn-blur));
+  color: var(--sn-text);
+  font: 610 12px / 1.25 var(--sn-font);
+  letter-spacing: 0;
+  text-transform: none;
+}
+html[data-sn-game-open] .ContentFrame .ScrollToTopButton:hover > div {
+  background: var(--sn-raised);
+}
+
+/* Real shortcut controls from the Steam LinksSection. */
+[data-sn-game-page] .AppDetailsOverviewPanel .LinksSection {
+  margin-block: 17px 15px;
+  padding: 0;
+  background: transparent;
+}
+[data-sn-game-page] .LinksSection :is(.AppDetailsSectionContainer, .LinksSectionBody) {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+[data-sn-game-page] .LinksSection .Links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  box-sizing: border-box;
+  min-height: 42px;
+  padding: 3px;
+  border: 1px solid var(--sn-line);
+  border-radius: calc(var(--sn-radius) * 0.72);
+  background: var(--sn-surface);
+}
+[data-sn-game-page] .LinksSection .LinkInner {
+  box-sizing: border-box;
+  height: auto;
+  min-height: 36px;
+  padding-block: 3px;
+}
+[data-sn-game-page] .LinksSection .Anchor {
+  display: flex;
+  align-items: center;
+  height: auto;
+  min-height: 29px;
+  padding: 0 10px;
+  gap: 8px;
+  border-radius: calc(var(--sn-radius) * 0.56);
+  color: var(--sn-muted);
+  font: 550 12px / 1.2 var(--sn-font);
+}
+[data-sn-game-page] .LinksSection .Anchor .Text {
+  color: inherit;
+}
+[data-sn-game-page] .LinksSection .Anchor:is(:hover, :focus-visible) {
+  color: var(--sn-text);
+  background: var(--sn-raised);
+}
+
+[data-sn-game-page] .LinksSection .Anchor[data-sn-game-link]::before {
+  content: "";
+  inline-size: 15px;
+  block-size: 15px;
+  flex: none;
+  background: var(--sn-game-led);
+  mask: var(--sn-game-icon) center / contain no-repeat;
+}
+[data-sn-game-page] .LinksSection .LinkInner {
+  position: static;
+  inline-size: auto;
+  margin: 0;
+  padding: 0;
+}
+[data-sn-game-page] .LinksSection .Links {
+  height: auto !important;
+  padding: 5px 6px;
+  gap: 4px;
+}
+[data-sn-game-page] .LinksSection .Anchor .Link {
+  display: flex;
+  align-items: center;
+}
+
+/* The native columns remain in flow as the feed loads new groups. */
+[data-sn-game-page] .ColumnContainer[data-sn-game-board] {
+  position: relative;
+  display: grid;
+  grid-template:
+    "spot side" auto
+    "main side" 1fr / minmax(0, 65fr) minmax(0, 35fr);
+  align-items: start;
+  gap: 0 var(--sn-game-gap);
+  min-width: 0;
+  max-width: none;
+  padding: 0 0 var(--sn-game-padding-bottom);
+  margin: 0;
+  background: transparent;
+}
+[data-sn-game-page] [data-sn-game-board] > .Spotlights {
+  grid-area: spot;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+[data-sn-game-page] [data-sn-game-board] > .Spotlights:not(:empty) {
+  margin-block-end: var(--sn-game-gap);
+}
+[data-sn-game-page] [data-sn-game-board] > .LeftColumn {
+  grid-area: main;
+}
+[data-sn-game-page] [data-sn-game-board] > .RightColumn {
+  grid-area: side;
+  position: relative;
+  z-index: 1;
+}
+[data-sn-game-page] [data-sn-game-board] > :is(.LeftColumn, .RightColumn) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--sn-game-gap);
+  min-width: 0;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+[data-sn-game-page] [data-sn-game-board] > :is(.LeftColumn, .RightColumn) > .SeekTarget {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+@container sn-game (min-width: 780px) {
+  [data-sn-game-page] [data-sn-game-side-pinned]:not([data-sn-game-community-wide]) > .RightColumn {
+    position: sticky;
+    inset-block-start: 67px;
+  }
+  @supports (grid-template-columns: subgrid) {
+    [data-sn-game-page] [data-sn-game-board] > .LeftColumn {
+      position: relative;
+      display: grid;
+      grid-row: 2;
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      align-content: start;
+    }
+    [data-sn-game-page] [data-sn-game-board] > .LeftColumn > .SeekTarget {
+      grid-column: 1;
+    }
+    [data-sn-game-page] [data-sn-game-community-wide] > .LeftColumn > .SeekTarget:last-child:has(> .CommunityContentContainer) {
+      grid-column: 1 / -1;
+    }
+  }
+}
+@container sn-game (width < 780px) {
+  [data-sn-game-page] .ColumnContainer[data-sn-game-board] {
+    grid-template:
+      "spot"
+      "side"
+      "main" / minmax(0, 1fr);
+  }
+  [data-sn-game-page] [data-sn-game-board] > .RightColumn:not(:empty) {
+    margin-block-end: var(--sn-game-gap);
+  }
+}
+[data-sn-game-page] .sn-game-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 var(--sn-game-gap);
+}
+[data-sn-game-page] .sn-game-shortcuts[hidden] {
+  display: none;
+}
+
+/* News, activity, friends, achievements, notes, reviews and media use one surface. */
+[data-sn-game-page] .ColumnContainer .AppDetailsSection {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: var(--sn-game-card-padding);
+  border: 1px solid var(--sn-line);
+  border-radius: var(--sn-radius);
+  background: var(--sn-surface);
+  box-shadow: 0 8px 20px rgb(0 0 0 / calc(var(--sn-shadow) * 0.32));
+}
+[data-sn-game-page] .ColumnContainer .AppDetailsSection {
+  scroll-margin-block-start: 72px;
+}
+[data-sn-game-page] .ColumnContainer .SectionHeader {
+  height: auto;
+  min-height: 0;
+  margin: 0 0 12px;
+  padding: 0 0 9px;
+  border: 0;
+  border-bottom: 1px solid var(--sn-line);
+  background: transparent;
+  color: var(--sn-text);
+  font: 660 clamp(14px, 1.12vw, 18px) / 1.3 var(--sn-font);
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+[data-sn-game-page] .ColumnContainer .SectionHeader .Label {
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+}
+[data-sn-game-page] .ColumnContainer .AppDetailsSectionContainer,
+[data-sn-game-page] .ColumnContainer .AppDetailsSectionContainer > .Body {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  box-shadow: none;
+  color: var(--sn-muted);
+}
+[data-sn-game-page] .ColumnContainer .AppDetailsSectionContainer > .Body {
+  font-family: var(--sn-font);
+  line-height: 1.45;
+}
+[data-sn-game-page] .sn-game-shortcuts button {
+  padding: 5px 11px;
+  border: 1px solid var(--sn-line);
+  border-radius: 999px;
+  background: var(--sn-game-inset);
+  color: var(--sn-muted);
+  font: 560 12px / 1.4 var(--sn-font);
+  cursor: pointer;
+}
+[data-sn-game-page] .sn-game-shortcuts button:is(:hover, :focus-visible) {
+  background: var(--sn-game-hover);
+  color: var(--sn-text);
+}
+[data-sn-game-page] :is(button, [role="button"], [role="link"]):focus-visible {
+  outline: 2px solid var(--sn-accent);
+  outline-offset: -2px;
+}
+
+@media (max-width: 860px) {
+  [data-sn-game-page] {
+    --sn-game-margin: clamp(10px, 2.2vw, 20px);
+    --sn-game-hero-height: clamp(186px, 36vw, 310px);
+  }
+  .sn-game-intro h1 {
+    max-width: 90%;
+  }
+  [data-sn-game-page] .HeaderBackgroundImage .ImgContainer > img.ImgSrc {
+    mask-image: linear-gradient(90deg, transparent, #000 22%, #000);
+  }
+  .sn-game-intro img {
+    max-width: 66%;
+  }
+}
+@media (max-width: 620px) {
+  [data-sn-game-page] .InPage .InnerContainer > .Row {
+    gap: 8px;
+  }
+  [data-sn-game-page] .InPage .PlayButton {
+    padding-inline: 13px;
+    min-width: 110px;
+    min-height: 40px;
+  }
+  [data-sn-game-page] .PlayBar .MenuButton {
+    width: 31px;
+    height: 31px;
+  }
+  [data-sn-game-page] .InPage .GameStatsSection {
+    gap: 4px;
+  }
+  [data-sn-game-page]
+    .InPage
+    .GameStatsSection
+    > :is(.PlayBarCloudStatusContainer, .Focusable, .GameStat, .MiniAchievements) {
+    height: 43px;
+    padding: 5px 8px;
+  }
+  [data-sn-game-page] .InPage .PlayBarLabel {
+    font-size: 9px;
+  }
+}
+html[data-sn-motion="false"] [data-sn-game-page] .PlayButton {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-sn-game-page] .PlayButton {
+    transition: none;
+  }
+}

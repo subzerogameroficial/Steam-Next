@@ -1,0 +1,210 @@
+.sn-app .sn-dialog {
+  padding: 0;
+  width: min(740px, 92vw);
+  max-width: 92vw;
+  max-height: min(82vh, 700px);
+  margin: auto;
+  background: var(--sn-surface);
+  color: var(--sn-text);
+  border: 1px solid var(--sn-line-hi);
+  border-radius: var(--sn-radius);
+  box-shadow: 0 26px 90px var(--sn-veil);
+  overflow: hidden;
+  font: inherit;
+  color-scheme: dark;
+}
+.sn-dialog::backdrop {
+  background: var(--sn-veil);
+  backdrop-filter: blur(calc(var(--sn-blur) * 0.45));
+}
+.sn-dialog-head {
+  padding: 16px 22px;
+  background: var(--sn-bg);
+  border-bottom: 1px solid var(--sn-line);
+}
+.sn-dialog-head h2 {
+  font-size: 1.18em;
+  font-weight: 620;
+  letter-spacing: -0.03em;
+}
+.sn-settings-body {
+  display: grid;
+  grid-template-columns: 145px 1fr;
+  min-height: 0;
+  height: min(470px, 65vh);
+}
+.sn-settings-body nav {
+  padding: 12px 8px;
+  background: var(--sn-bg);
+  overflow: auto;
+  border-right: 1px solid var(--sn-line);
+}
+.sn-settings-body nav button {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: var(--sn-muted);
+  font-size: 0.9em;
+}
+.sn-settings-body nav button.current,
+.sn-settings-body nav button:hover {
+  background: var(--sn-wash);
+  color: var(--sn-text);
+}
+.sn-settings-body section {
+  padding: 16px 20px;
+  min-width: 0;
+  overflow: auto;
+}
+.sn-settings-body section h3 {
+  font-size: 1.05em;
+  margin: 0 0 7px;
+  font-weight: 650;
+}
+.sn-settings-body section p {
+  font-size: 0.88em;
+  color: var(--sn-muted);
+  margin-bottom: 12px;
+}
+.sn-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--sn-line);
+  font-size: 0.87em;
+}
+.sn-field .sn-select-trigger {
+  min-width: 0;
+  max-width: 54%;
+  background: var(--sn-raised);
+}
+.sn-field input[type="color"] {
+  width: 43px;
+  height: 26px;
+  padding: 1px 3px;
+  cursor: pointer;
+}
+.sn-field input[role="switch"] {
+  appearance: none;
+  flex: none;
+  width: 32px;
+  height: 19px;
+  border-radius: 12px;
+  background: var(--sn-raised);
+  border: 1px solid var(--sn-line-hi);
+  cursor: pointer;
+  position: relative;
+}
+.sn-field input[role="switch"]::before {
+  content: "";
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  left: 3px;
+  top: 3px;
+  background: var(--sn-muted);
+  border-radius: 50%;
+  transition: transform var(--sn-duration);
+}
+.sn-field input[role="switch"]:checked {
+  background: var(--sn-accent);
+}
+.sn-field input[role="switch"]:checked::before {
+  transform: translateX(12px);
+  background: var(--sn-ink);
+}
+.sn-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 52%;
+}
+.sn-range input {
+  min-width: 45px;
+  width: 100px;
+  accent-color: var(--sn-accent);
+}
+.sn-range output {
+  min-width: 3.7em;
+  color: var(--sn-muted);
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.sn-system-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 14px 0;
+}
+.sn-system-actions.second {
+  padding-top: 14px;
+  border-top: 1px solid var(--sn-line);
+}
+.sn-system-actions button,
+.sn-transfer {
+  font-size: 0.85em;
+}
+.sn-transfer textarea {
+  box-sizing: border-box;
+  width: 100%;
+  height: 110px;
+  resize: vertical;
+  padding: 8px;
+  margin: 8px 0;
+  font: 12px/1.4 monospace;
+}
+.sn-file {
+  display: inline-block;
+  margin: 8px;
+}
+.sn-file input {
+  display: block;
+  max-width: 180px;
+  font-size: 11px;
+}
+@media (max-width: 700px) {
+  .sn-settings-body {
+    grid-template-columns: 105px 1fr;
+  }
+  .sn-settings-body section {
+    padding: 10px;
+  }
+  .sn-settings-body nav button {
+    padding: 8px;
+    font-size: 0.82em;
+  }
+  .sn-field {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .sn-field .sn-select-trigger {
+    max-width: 100%;
+  }
+}
+@media (max-width: 480px) {
+  .sn-settings-body {
+    display: flex;
+    flex-direction: column;
+  }
+  .sn-settings-body nav {
+    display: flex;
+    gap: 4px;
+    flex: none;
+    overflow: auto;
+  }
+  .sn-settings-body nav button {
+    width: auto;
+  }
+  .sn-dialog-head {
+    padding: 10px;
+  }
+  .sn-settings-body section {
+    flex: 1;
+  }
+}

@@ -1,0 +1,77 @@
+# Histórico de versões
+
+## 1.7.0
+
+- Game Page 4.0 com arte integrada, navegação secundária com ícones, feed em cartões e um layout de duas colunas que acompanha o carregamento nativo.
+- Notícias, conquistas, capturas, DLCs, amigos, cartas, avaliações e notas ganharam tratamentos internos próprios. Os controles e destinos são os da Steam.
+
+## 1.6.4
+
+- O menu da Steam na bandeja do Windows ganhou linhas mais compactas, ícones para os atalhos e grupos separados por espaço. Os jogos recentes usam os ícones disponíveis no cliente.
+
+## 1.6.3
+
+- O menu Steam Next mantém a tipografia, os ícones e o espaçamento ao alternar rapidamente com Loja e Biblioteca ou abrir um submenu nativo.
+
+## 1.6.2
+
+- Os menus sociais e seus submenus usam espaço para separar grupos de opções, sem as linhas cinza da Steam.
+
+## 1.6.1
+
+- Menus da Biblioteca, do perfil e do chat ajustam o conteúdo à janela nativa. Os rótulos longos podem quebrar linha e os separadores respeitam a largura interna.
+- O painel do sino exibe os avisos nativos em cartões, com data, destaque para não lidos e acesso a **Ver todas**.
+
+## 1.6.0
+
+- O menu do Steam Next e a pesquisa ficam acima da Loja. Os menus de navegação e de Adicionar jogo usam a paleta do tema.
+- O Universal Menu System aplica a mesma superfície, tipografia e estados aos menus próprios e aos popups nativos reconhecidos pelo Millennium. Configurações, filtros e ordenação compartilham o seletor navegável pelo teclado.
+- Os seletores de filtro e ordenação da biblioteca ganharam menus navegáveis pelo teclado. A lista tradicional ganhou um botão de volta acima dos jogos.
+- A barra lateral mantém seu espaçamento superior com uma única marca Steam Next no cabeçalho principal.
+- O cabeçalho de Amigos recebeu espaço para Adicionar amigo e para dispensar a dica de acesso rápido. Os controles do compositor ficaram alinhados, com um ícone de microfone que acompanha o estado nativo da voz.
+
+## 1.5.0
+
+- Steam Next Social 3.0 adiciona pesquisa por amigo, apelido, jogo, grupo e canal, seis filtros de presença e favoritos e ações rápidas na lista.
+- Conversas privadas ganham um cabeçalho com o perfil do participante, uma apresentação para históricos vazios e os modos Modern Chat e Bubble Chat.
+- Grupos ganham painéis responsivos de canais e membros. As seções de texto e voz podem ser recolhidas individualmente.
+- O compositor, o seletor de emoticons e adesivos e os menus de anexos usam a paleta social grafite. O modo de conversa fica salvo entre as janelas.
+
+## 1.4.0
+
+- Cabeçalho unificado com marca Steam Next, abas nativas com ícones, avatar da conta e pesquisa da biblioteca e da Loja. Os menus tradicionais e o histórico ficam no logotipo.
+- Rodapé com menu Adicionar jogo, central de transferências locais, progresso, velocidade, tempo restante e controles de fila. Amigos e Chat têm acessos separados e contagens fornecidas pela Steam.
+- Interface do Launcher reúne os controles independentes das duas barras, incluindo restauração, alturas, modo compacto, opacidade, desfoque e movimento.
+
+## 1.3.1
+
+- Cartões e barras da página do jogo usam o mesmo grafite da Biblioteca. As superfícies acompanham as cores configuradas no tema.
+
+## 1.3.0
+
+- Página do jogo reconstruída em torno da arte oficial, do nome, do logo e de uma barra de ações com métricas.
+- Notícias, capturas, DLC, atividade e comunidade na coluna principal. Amigos, conquistas, análises, notas e atalhos na coluna lateral.
+- Cartões, progresso, botões e menus da biblioteca recebem o estilo da nova página. Os comandos continuam nos componentes da Steam.
+
+## 1.2.0
+
+- Página do jogo com arte enquadrada por inteiro, largura máxima e painéis para atividade, notícias e informações do jogo.
+- Barra inferior acompanha o fundo escolhido no tema.
+- Engrenagens com dimensões fixas no menu lateral e no painel de ações do jogo.
+- O destino **Biblioteca → Coleções** abre a visualização moderna enquanto a seção está habilitada.
+
+## 1.1.0
+
+- Remoção da faixa vazia abaixo do cabeçalho na Biblioteca e em Downloads. Pesquisa centralizada na altura da barra de navegação.
+- Downloads com gráfico e métricas em um painel responsivo e fila em cartões com largura máxima.
+- **Desinstalar** no menu da capa dos jogos instalados. A confirmação é da Steam.
+- Símbolo nativo da Steam sem moldura e assinatura **Library** na barra lateral.
+
+## 1.0.0 · 29 de novembro de 2026
+
+- Primeira distribuição para Steam desktop e Millennium 3.6.3. Biblioteca inicial com artes locais, destaque selecionável, estatísticas, jogos recentes e grade virtualizada.
+- Pesquisa, filtros, coleções pessoais, navegação por teclado e menu contextual. Barra lateral redimensionável, acesso à lista tradicional e navegação na página individual do jogo.
+- Quatro presets e seis categorias no Steam Next Settings. Preferências locais, importação, exportação e restauração da interface.
+- Cor extraída da arte, contraste automático do botão, controles de custo visual e suporte a movimento reduzido.
+- Estilos para a página do jogo, downloads, amigos, chat e avisos desktop. As ações e os dados de operação pertencem ao cliente Steam.
+- Instalador e desinstalador PowerShell com verificação de integridade, troca preparada de diretórios e recuperação do tema anterior.

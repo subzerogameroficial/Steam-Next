@@ -1,0 +1,516 @@
+html[data-sns="social"] .ChatTabs {
+  background: var(--soc-base) !important;
+  border-bottom: 1px solid var(--soc-line);
+  box-sizing: border-box;
+}
+html[data-sns="social"] .ChatTab {
+  background: transparent !important;
+  border-radius: 9px 9px 0 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transition: background var(--soc-motion);
+}
+html[data-sns="social"] .ChatTab:is(.Active, :hover) {
+  background: var(--soc-hover) !important;
+}
+html[data-sns="social"] .ChatTab.Active {
+  box-shadow: inset 0 -2px var(--soc-blue) !important;
+}
+html[data-sns="social"] .ChatTab .CloseButton {
+  border-radius: 6px;
+}
+html[data-sns="social"] :is(.ChatTabUnread, .chatTabUnreadBadge) {
+  border-radius: 12px;
+  background: var(--soc-blue);
+}
+html[data-sns="social"] .chatHeader {
+  background: var(--soc-base) !important;
+  border-bottom: 1px solid var(--soc-line);
+  flex: none;
+}
+html[data-sns="social"] .chatHeaderGradient {
+  background: none !important;
+}
+.sns-private-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 56px;
+  padding: 6px 14px;
+  box-sizing: border-box;
+  background: linear-gradient(105deg, var(--soc-raised), var(--soc-base) 70%);
+  position: relative;
+  z-index: 1;
+}
+.sns-person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.sns-person-copy {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+.sns-person-copy strong,
+.sns-person-copy small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.sns-person-copy strong {
+  font-size: 15px;
+  color: var(--soc-text);
+}
+.sns-person-copy small {
+  font-size: 12px;
+  color: var(--soc-secondary);
+}
+.sns-chat-tools {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+}
+html[data-sns="social"] .chatRoomHeader {
+  background: linear-gradient(
+    105deg,
+    var(--soc-raised),
+    var(--soc-base) 74%
+  ) !important;
+}
+html[data-sns="social"] .chatRoomGroupHeaderName {
+  color: var(--soc-text);
+  font-size: clamp(15px, 2.5vw, 21px);
+  font-weight: 650;
+  text-transform: none;
+  letter-spacing: -0.025em;
+}
+html[data-sns="social"] .chatRoomGroupStats {
+  color: var(--soc-secondary);
+  font-variant-numeric: tabular-nums;
+}
+html[data-sns="social"] .chatRoomGroupControls {
+  align-items: center;
+  gap: 2px;
+}
+html[data-sns="social"] .chatRoomButton {
+  background: transparent !important;
+  color: var(--soc-secondary);
+  border-radius: 8px;
+}
+html[data-sns="social"] .chatRoomButton:hover {
+  background: var(--soc-hover) !important;
+  color: var(--soc-text);
+}
+html[data-sns="social"]
+  .chatRoomGroupNavColumn:not(.chatRoomGroupNavCollapsed):not(
+    .defaultChatOnly
+  ) {
+  width: clamp(144px, 20vw, 240px) !important;
+  min-width: 0 !important;
+  flex-shrink: 0;
+}
+html[data-sns="social"] .chatRoomGroupNavColumn,
+html[data-sns="social"] .MemberListColumn {
+  background: var(--soc-base) !important;
+  border: 0;
+  box-sizing: border-box;
+}
+html[data-sns="social"] .chatRoomGroupNavColumn {
+  border-right: 1px solid var(--soc-line);
+}
+html[data-sns="social"] .MemberListColumn {
+  border-left: 1px solid var(--soc-line);
+  max-width: clamp(150px, 22vw, 250px);
+}
+html[data-sns="social"]
+  :is(
+    .chatRoomChannelGroups,
+    .chatRoomMembers,
+    .groupMemberList,
+    .chatRoomTextChannelsGroup,
+    .chatRoomVoiceChannelsGroup,
+    .MemberListOptionsContainer
+  ) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-sns="social"] .sns-channel-heading {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 7px;
+  padding: 13px 10px 5px;
+  color: var(--soc-secondary);
+  font-size: 12px;
+  font-weight: 650;
+  text-align: left;
+}
+.sns-channel-heading svg {
+  width: 14px;
+  height: 14px;
+}
+.sns-channel-heading svg:last-child {
+  margin-left: auto;
+}
+.sns-channel-heading[aria-expanded="false"] svg:last-child {
+  transform: rotate(-90deg);
+}
+html[data-sns="social"] [data-sns-collapsed] > :not(.sns-channel-heading) {
+  display: none !important;
+}
+html[data-sns="social"] :is(.chatRoomVoiceChannel, .chatRoomTextChannel) {
+  border-radius: 8px;
+  margin: 2px 6px;
+  background: transparent;
+  color: var(--soc-secondary);
+  box-sizing: border-box;
+}
+html[data-sns="social"] :is(.ActiveTextChannel, .ActiveVoiceChannel) {
+  background: var(--soc-selected) !important;
+  color: var(--soc-blue) !important;
+  box-shadow: inset 2px 0 var(--soc-blue);
+}
+html[data-sns="social"] :is(.chatRoomVoiceChannel, .chatRoomTextChannel):hover {
+  background: var(--soc-hover);
+}
+html[data-sns="social"]
+  :is(
+    .ChatRoomGroupDialog_contents,
+    .ChatRoomGroup_MainAndChatEntry,
+    .ChatRoomGroup_Main_Content,
+    .chatBody,
+    .chatStack,
+    .chatHistoryScroll,
+    .chatHistory,
+    .ChatHistoryContainer
+  ) {
+  background: var(--soc-bg) !important;
+  min-width: 0;
+}
+html[data-sns="social"] .chatHistory {
+  padding-inline: clamp(8px, 2vw, 28px);
+  box-sizing: border-box;
+}
+html[data-sns="social"] .ChatMessageBlock {
+  color: var(--soc-text);
+  padding: 5px 9px;
+  margin: 2px 0;
+  border-radius: 10px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+html[data-sns="social"] .ChatMessageBlock:hover {
+  background: var(--soc-base);
+}
+html[data-sns="social"] :is(.speakerName, .ChatSpeaker) {
+  font-weight: 650;
+}
+html[data-sns="social"]
+  :is(.speakerTimeStamp, .FriendChatTimeStamp, .FriendChatTypingNotification) {
+  font-size: 11px;
+  color: var(--soc-secondary);
+}
+html[data-sns="social"] :is(.msgText, .chatHistory .msg) {
+  color: var(--soc-text);
+}
+html[data-sns="social"] .chatHistory a {
+  color: var(--soc-blue);
+}
+html[data-sns="social"]
+  :is(.chatImage, .ChatLargeImageContainer_Image, .chatFileUploadPreview) {
+  border-radius: 9px;
+  max-width: 100%;
+}
+html[data-sns-mode="bubble"] .chatHistory .ChatMessageBlock {
+  width: fit-content;
+  min-width: min(135px, 100%);
+  max-width: 86%;
+  box-sizing: border-box;
+  background: var(--soc-raised);
+  border: 1px solid var(--soc-line);
+  margin: 5px auto 5px 0;
+  padding: 8px 12px;
+  border-radius: 14px 14px 14px 4px;
+}
+html[data-sns-mode="bubble"] .chatHistory .ChatMessageBlock[data-sns-own] {
+  margin-left: auto;
+  margin-right: 0;
+  background: var(--soc-selected);
+  border-radius: 14px 14px 4px 14px;
+}
+html[data-sns="social"] .msg.timeDivision {
+  color: var(--soc-secondary);
+  font-size: 11px;
+  background: transparent;
+}
+html[data-sns="social"] .msg.new_messages {
+  color: var(--soc-blue);
+}
+.sns-empty {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--soc-secondary);
+  text-align: center;
+  font-size: 13px;
+  padding: 12px;
+}
+.sns-empty strong {
+  color: var(--soc-text);
+  font-size: 18px;
+}
+.sns-empty .sns-avatar {
+  height: 52px;
+  width: 52px;
+}
+html[data-sns="social"] .chatEntry {
+  background: var(--soc-base) !important;
+  border-top: 1px solid var(--soc-line);
+  padding: 8px 10px;
+  box-sizing: border-box;
+  gap: 5px;
+  min-width: 0;
+}
+html[data-sns="social"] .chatEntryControls {
+  background: var(--soc-surface) !important;
+  border: 1px solid var(--soc-line) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  align-items: center;
+  min-width: 0;
+  padding: 4px 6px;
+}
+html[data-sns="social"] .chatEntryControls:focus-within {
+  border-color: color-mix(
+    in srgb,
+    var(--soc-blue) 55%,
+    var(--soc-line)
+  ) !important;
+}
+html[data-sns="social"] textarea.chatTextarea {
+  background: transparent !important;
+  border: 0;
+  box-shadow: none;
+  color: var(--soc-text);
+  min-width: 0;
+  field-sizing: content;
+  max-height: min(150px, 30vh);
+  min-height: 29px;
+  line-height: 1.4;
+  padding: 5px;
+  box-sizing: border-box;
+}
+html[data-sns="social"] .chatSubmitButton {
+  background: transparent !important;
+  color: var(--soc-secondary);
+  border-radius: 9px;
+  box-shadow: none !important;
+  transition: background var(--soc-motion);
+}
+html[data-sns="social"] .chatSubmitButton:hover {
+  background: var(--soc-hover) !important;
+}
+html[data-sns="social"]
+  .chatEntry
+  :is(button[type="submit"], .chatSubmitButton:has(.SVGIcon_Submit)):not(
+    .disabled
+  ):not(:disabled) {
+  background: var(--soc-blue) !important;
+  color: var(--soc-bg);
+}
+html[data-sns="social"] .chatUploadContainer {
+  background: var(--soc-raised) !important;
+  border-radius: 12px;
+}
+/* A moldura reúne o formulário, as ferramentas de mídia e a voz, que são três nós nativos. */
+html[data-sns="social"] .chatWindow .chatEntry {
+  margin: 6px 9px 9px;
+  padding: 5px;
+  gap: 3px;
+  align-items: center;
+  background: var(--soc-surface) !important;
+  border: 1px solid var(--soc-line);
+  border-radius: 15px;
+}
+html[data-sns="social"] .chatWindow .chatEntry:focus-within {
+  border-color: color-mix(in srgb, var(--soc-blue) 55%, var(--soc-line));
+}
+html[data-sns="social"] .chatWindow .chatEntryControls {
+  flex: 1 1 auto;
+  padding: 2px 3px 2px 6px;
+  min-height: 35px;
+  align-items: center;
+  margin: 0;
+  border: none !important;
+  background: transparent !important;
+}
+html[data-sns="social"]
+  .chatEntry
+  :is(
+    .chatEntryActionsContainer,
+    .chatEntryActionsGroup,
+    .ChatMessageEntryVoice,
+    .buttonsContainer,
+    .VoiceToggleIconCtn
+  ) {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  min-height: 0;
+  height: auto;
+  align-items: center;
+  padding: 0;
+}
+html[data-sns="social"] .chatEntry :is(.chatSubmitButton, .VoiceToggle) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 34px;
+  height: 34px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 6px;
+  margin: 0 1px;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 9px !important;
+  box-sizing: border-box;
+}
+html[data-sns="social"]
+  .chatEntry
+  :is(.VoiceToggle, .chatSubmitButton):not(:disabled):hover {
+  background: var(--soc-hover) !important;
+}
+html[data-sns="social"] .chatEntry :is(.chatSubmitButton, .VoiceToggle) svg {
+  display: block;
+  margin: 0;
+  width: 19px;
+  height: 19px;
+}
+html[data-sns="social"] .chatEntry .chatEntryActionsContainer {
+  align-self: center;
+  margin: 0;
+}
+html[data-sns="social"] .chatEntry .chatEntryActionsGroup {
+  margin: 0;
+}
+html[data-sns="social"] .chatEntry .EmoticonPickerButton .tool-tip-source {
+  display: inline-grid;
+  place-items: center;
+}
+html[data-sns="social"] .chatEntry .VoiceToggle {
+  display: inline-grid;
+  place-items: center;
+  color: var(--soc-secondary);
+}
+html[data-sns="social"] .chatEntry .VoiceToggleIconCtn {
+  display: grid;
+  position: static;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+}
+html[data-sns="social"] .chatEntry .VoiceToggleIconCtn > svg {
+  display: none;
+}
+html[data-sns="social"] .chatEntry .VoiceToggleIconCtn::before {
+  content: "";
+  width: 19px;
+  height: 19px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='9' y='3' width='6' height='12' rx='3'/%3E%3Cpath d='M5.5 11.5v.5a6.5 6.5 0 0 0 13 0v-.5M12 18.5V22m-3 0h6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+html[data-sns="social"]
+  .chatEntry
+  .VoiceToggle:is(.MicMuted, .NoMicrophone)
+  .VoiceToggleIconCtn::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='m3 3 18 18M9 9v3a3 3 0 0 0 5 2m1-3V6a3 3 0 0 0-5.5-1.7M5.5 11.5v.5a6.5 6.5 0 0 0 11 4.7m2-4.7v-.5M12 18.5V22m-3 0h6'/%3E%3C/svg%3E");
+}
+html[data-sns="social"] .chatEntry .VoiceToggle.Active {
+  color: var(--soc-online);
+}
+html[data-sns="social"] .chatEntry .VoiceToggle:is(.MicMuted, .NoMicrophone) {
+  color: var(--soc-secondary);
+}
+html[data-sns="social"]
+  .chatEntry
+  .ChatMessageEntryVoice:not(.Inactive)
+  .VoiceToggle {
+  box-shadow: inset 0 0 0 1px var(--soc-online) !important;
+}
+html[data-sns="social"]
+  .chatEntry
+  .chatSubmitButton:has(.SVGIcon_Submit):enabled:not(.disabled) {
+  background: var(--soc-blue) !important;
+  color: var(--soc-bg);
+}
+html[data-sns="social"] .chatEntry .chatFileUploadPreviewContainer {
+  max-width: 100%;
+}
+html[data-sns="social"]
+  .chatWindow:is([data-sns-pane="channels"], [data-sns-pane="none"])
+  .MemberListColumn,
+html[data-sns="social"]
+  .chatWindow:is([data-sns-pane="members"], [data-sns-pane="none"])
+  .chatRoomGroupNavColumn {
+  display: none !important;
+}
+html[data-sns="social"] .chatRoomGroupNavCollapsed .sns-channel-heading {
+  display: none;
+}
+@media (max-width: 680px) {
+  html[data-sns="social"] .chatRoomGroupControls {
+    gap: 0;
+  }
+  .sns-chat-tools {
+    gap: 0;
+  }
+  html[data-sns="social"]
+    .chatRoomGroupNavColumn:not(.chatRoomGroupNavCollapsed):not(
+      .defaultChatOnly
+    ) {
+    width: min(40vw, 180px) !important;
+  }
+  html[data-sns="social"] .MemberListColumn {
+    max-width: min(42vw, 190px);
+  }
+  html[data-sns="social"] .chatRoomGroupHeaderNameandTag {
+    min-width: 0;
+    overflow: hidden;
+  }
+  html[data-sns="social"] .chatRoomGroupHeaderName {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .sns-private-head {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 430px) {
+  .sns-private-head .sns-chat-tools .sns-btn,
+  .chatRoomGroupControls .sns-btn {
+    min-width: 24px;
+    width: 24px;
+    padding: 3px;
+  }
+  .sns-person {
+    gap: 6px;
+  }
+  .sns-private-head .sns-avatar {
+    width: 26px;
+    height: 26px;
+  }
+}

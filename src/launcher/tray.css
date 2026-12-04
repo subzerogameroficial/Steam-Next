@@ -1,0 +1,69 @@
+html[data-sn-menu-ready].ContextMenuPopup
+  .contextMenuContents.ForceDesktop:has(
+    > .contextMenuItem > .JumpListItemText
+  ) {
+  --sn-menu-icon: 18px;
+  inline-size: min(258px, var(--sn-menu-available));
+  padding: 6px !important;
+}
+.ContextMenuPopup[data-sn-menu-ready]
+  .contextMenuContents.ForceDesktop:has(> .contextMenuItem > .JumpListItemText)
+  > .contextMenuItem {
+  flex: none;
+  min-block-size: 32px;
+  gap: 10px;
+  padding: 4px 9px !important;
+  border: 0;
+}
+.ContextMenuPopup[data-sn-menu-ready]
+  .contextMenuContents.ForceDesktop:has(> .contextMenuItem > .JumpListItemText)
+  > .ContextMenuSeparator {
+  margin: 2px 8px;
+  background: transparent;
+}
+.ContextMenuPopup[data-sn-menu-ready]
+  .contextMenuContents.ForceDesktop:has(> .contextMenuItem > .JumpListItemText)
+  > .ContextMenuSeparator:is(
+    :last-child,
+    .ContextMenuSeparator + .ContextMenuSeparator
+  ) {
+  display: none;
+}
+.ContextMenuPopup[data-sn-menu-ready]
+  .ForceDesktop
+  .contextMenuItem
+  > .GameIcon {
+  width: var(--sn-menu-icon);
+  height: var(--sn-menu-icon);
+  flex: none;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.ContextMenuPopup[data-sn-menu-ready]
+  .ForceDesktop
+  .contextMenuItem
+  :is(.JumpListItemText, .JumpListGameName) {
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ContextMenuPopup[data-sn-menu-ready]
+  .ForceDesktop
+  .contextMenuItem
+  :is(.JumpListGameName.Updating, .JumpListGameName.Running) {
+  color: var(--sn-menu-accent);
+  font-weight: 600;
+}
+.ContextMenuPopup[data-sn-menu-ready]
+  .ForceDesktop
+  .contextMenuItem
+  > .JumpListGameName.Running {
+  color: var(--sn-ch-green);
+}
+.ContextMenuPopup[data-sn-menu-ready]
+  .ForceDesktop
+  .contextMenuItem[data-sn-native-item="power"]:has(> .JumpListItemText) {
+  --sn-menu-text: var(--sn-menu-danger);
+  --sn-menu-accent: var(--sn-menu-danger);
+}

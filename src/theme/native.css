@@ -1,0 +1,38 @@
+html[data-sn-active="yes"]
+  .LocalContentContainer:is(.Library, :has(.DownloadsPage))
+  > .URLBarReplacement:empty {
+  display: none;
+}
+.sn-detail-nav {
+  flex: 0 0 auto;
+  min-height: 0;
+  max-width: 40%;
+  order: -1;
+  z-index: 4;
+}
+.sn-app.sn-detail-app {
+  width: auto;
+  height: 100%;
+  overflow: visible;
+}
+[data-sn-detail-ready="yes"] > :is(.LeftListSizableContainer, .LibraryWindowDivider) {
+  display: none !important;
+}
+.Library .sn-classic-return {
+  flex: none;
+  align-self: stretch;
+  justify-content: flex-start;
+  min-height: 36px;
+  margin: 6px 7px 4px;
+  padding: 6px 10px;
+  border: 1px solid color-mix(in srgb, var(--sn-ch-blue) 28%, var(--sn-line));
+  background: var(--sn-ch-selected);
+  font-size: 13px;
+  text-align: left;
+  white-space: normal;
+}
+.Library .sn-classic-return svg {
+  width: 16px;
+  height: 16px;
+  color: var(--sn-ch-blue);
+}

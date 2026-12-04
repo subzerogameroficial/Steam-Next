@@ -1,0 +1,316 @@
+:root {
+  --sn-menu-bg: #161a22;
+  --sn-menu-raised: #1c222c;
+  --sn-menu-hover: #252d38;
+  --sn-menu-accent: #38a9ff;
+  --sn-menu-text: #f5f7fa;
+  --sn-menu-muted: #a1a9b7;
+  --sn-menu-disabled: #707887;
+  --sn-menu-danger: #fda6a6;
+  --sn-menu-border: rgb(255 255 255 / 0.08);
+  --sn-menu-selection: color-mix(
+    in srgb,
+    var(--sn-menu-bg) 82%,
+    var(--sn-menu-accent)
+  );
+  --sn-menu-radius: 12px;
+  --sn-menu-item-radius: 8px;
+  --sn-menu-padding: 7px;
+  --sn-menu-gap: 12px;
+  --sn-menu-row: 36px;
+  --sn-menu-icon: 17px;
+  --sn-menu-available: calc(100vw - 16px);
+  --sn-menu-height: calc(100vh - 16px);
+  --sn-menu-motion: 150ms;
+}
+html[data-sn-preset="OLED Black"] {
+  --sn-menu-bg: #101010;
+  --sn-menu-raised: #171717;
+  --sn-menu-hover: #242424;
+}
+html[data-sn-motion="false"],
+html[data-sn-menu-motion="false"] {
+  --sn-menu-motion: 0ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sn-menu-motion: 0ms;
+  }
+}
+html[data-sn-menu-ready]:not(
+    [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
+  )
+  .contextMenu,
+html[data-sn-menu-ready]:not(
+    [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
+  )
+  body.ContextMenuPopupBody {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+html[data-sn-menu-ready]:not(
+    [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
+  )
+  .contextMenuContents,
+.sn-menu-surface,
+.TopBar[data-sn-header][data-sn-menu] .RootMenuBar {
+  box-sizing: border-box;
+  background: linear-gradient(
+    145deg,
+    var(--sn-menu-raised),
+    var(--sn-menu-bg) 76%
+  ) !important;
+  border: 1px solid var(--sn-menu-border) !important;
+  border-radius: var(--sn-menu-radius) !important;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.32) !important;
+  color: var(--sn-menu-text);
+  font-family: var(--sn-font);
+  padding: var(--sn-menu-padding) !important;
+}
+.sn-menu-surface,
+.TopBar[data-sn-header][data-sn-menu] .RootMenuBar,
+html[data-sn-menu-ready]:not(
+    [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
+  )
+  .contextMenuContents:has(> :is([role^="menuitem"], .MenuItem.Item)) {
+  min-inline-size: min(180px, var(--sn-menu-available));
+  max-inline-size: min(440px, var(--sn-menu-available));
+}
+html[data-sn-menu-ready]:not(
+    [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
+  )
+  .contextMenuContents:has(> :is([role^="menuitem"], .MenuItem.Item)):not(
+    .NotificationsMenu
+  ) {
+  inline-size: max-content;
+  max-block-size: var(--sn-menu-height);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sn-menu-border) transparent;
+}
+html[data-sn-menu-ready]:not(
+    [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
+  )
+  .contextMenuContents:has(.Picker) {
+  padding: 0 !important;
+  overflow: hidden;
+}
+.sn-menu-surface:not([popover]),
+.sn-menu-surface:popover-open,
+.TopBar[data-sn-header][data-sn-menu] .RootMenuBar {
+  animation: sn-menu-in var(--sn-menu-motion) ease-out;
+}
+html[data-sn-menu-ready]:not(
+    [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
+  )
+  .contextMenu.visible.ready
+  .contextMenuContents {
+  animation: sn-menu-fade var(--sn-menu-motion) ease-out;
+}
+@keyframes sn-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sn-menu-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+:is(.sn-menu-surface, .TopBar[data-sn-header][data-sn-menu] .RootMenuBar)
+  .sn-menu-item,
+.TopBar[data-sn-header][data-sn-menu] .RootMenuBar > .RootMenuButton,
+html[data-sn-menu-ready]:not(
+    [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
+  )
+  .contextMenuContents
+  > :is(.contextMenuItem[role^="menuitem"], .MenuItem.Item) {
+  min-block-size: var(--sn-menu-row);
+  min-inline-size: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  gap: var(--sn-menu-gap);
+  padding: 7px 10px !important;
+  border-radius: var(--sn-menu-item-radius);
+  background: transparent;
+  color: var(--sn-menu-text);
+  font: 550 13px / 1.35 var(--sn-font);
+  text-align: start;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.sn-menu-surface .sn-menu-item,
+.TopBar[data-sn-header][data-sn-menu] .sn-menu-extras .sn-menu-item {
+  inline-size: 100%;
+}
+.sn-menu-item :is(.sn-ch-icon, .sns-icon),
+.sn-menu-item > svg:first-child {
+  width: var(--sn-menu-icon);
+  height: var(--sn-menu-icon);
+  flex: none;
+}
+:is(.sn-menu-surface, .TopBar[data-sn-header][data-sn-menu] .RootMenuBar)
+  .sn-menu-item:is(:hover, :focus-visible):not(
+    :disabled,
+    [aria-disabled="true"]
+  ),
+.TopBar[data-sn-header][data-sn-menu] .RootMenuBar
+  > .RootMenuButton:is(:hover, :focus-visible):not(.Disabled),
+html[data-sn-menu-ready]:not(
+    [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
+  )
+  .contextMenuContents
+  > :is(.contextMenuItem[role^="menuitem"], .MenuItem.Item):is(
+    :hover,
+    :focus-visible
+  ):not([aria-disabled="true"], .Disabled, .disabled) {
+  background: var(--sn-menu-hover) !important;
+}
+.sn-menu-surface
+  .sn-menu-item:is([aria-selected="true"], [aria-pressed="true"]),
+.TopBar[data-sn-header][data-sn-menu] .RootMenuBar > .RootMenuButton.MenuOpen,
+html[data-sn-menu-ready]:not(
+    [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
+  )
+  .contextMenuContents
+  > :is(.contextMenuItem[role^="menuitem"], .MenuItem.Item):is(
+    [aria-checked="true"],
+    .Selected
+  ) {
+  background: var(--sn-menu-selection) !important;
+}
+.sn-menu-surface .sn-menu-item:focus-visible,
+.TopBar[data-sn-header][data-sn-menu] .RootMenuBar
+  :is(.sn-menu-item, .RootMenuButton):focus-visible,
+html[data-sn-menu-ready]:not(
+    [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
+  )
+  .contextMenuContents
+  > [role^="menuitem"]:focus-visible {
+  outline: 2px solid var(--sn-menu-accent);
+  outline-offset: -2px;
+}
+.sn-menu-item:is(:disabled, [aria-disabled="true"]),
+html[data-sn-menu-ready]:not(
+    [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
+  )
+  .contextMenuContents
+  > :is(.contextMenuItem[role^="menuitem"], .MenuItem.Item):is(
+    [aria-disabled="true"],
+    .Disabled,
+    .disabled
+  ) {
+  color: var(--sn-menu-disabled);
+  cursor: default;
+}
+.sn-menu-surface .sn-menu-item.sn-menu-danger {
+  color: var(--sn-menu-danger);
+  border-top: 1px solid var(--sn-menu-border);
+}
+.sn-menu-surface .sn-menu-item:active,
+.RootMenuBar .sn-menu-item:active {
+  background: var(--sn-menu-selection) !important;
+}
+html[data-sn-menu-ready]:not(
+    [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
+  )
+  .contextMenuContents
+  > :is(.ContextMenuSeparator, .MenuItem.Separator, [role="separator"]) {
+  height: 1px;
+  inline-size: auto;
+  min-inline-size: 0;
+  flex: none;
+  align-self: stretch;
+  background: var(--sn-menu-border);
+  border: 0;
+  margin: 4px 8px;
+}
+html[data-sn-menu-ready]:not(
+    [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
+  )
+  .contextMenuContents
+  [data-sn-native-item]:not([data-sns-action])::before {
+  content: "";
+  flex: 0 0 var(--sn-menu-icon);
+  width: var(--sn-menu-icon);
+  height: var(--sn-menu-icon);
+  background: var(--sn-menu-accent);
+  mask: var(--sn-menu-glyph, none) center / contain no-repeat;
+}
+html[data-sn-menu-ready]:not(
+    [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
+  )
+  .contextMenuContents
+  [data-sn-native-item="spacer"]:not([data-sns-action])::before {
+  visibility: hidden;
+}
+html[data-sn-menu-ready]:not(
+    [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
+  )
+  .contextMenuContents
+  > [role^="menuitem"]
+  :is(kbd, .Shortcut, .Arrow) {
+  margin-inline-start: auto;
+  flex: none;
+  color: var(--sn-menu-muted);
+}
+html[data-sn-menu-ready] .contextMenuContents > .SubMenu > .Arrow svg {
+  width: 13px;
+  height: 13px;
+}
+html[data-sn-menu-ready] .contextMenuContents > [data-sn-native-item="trash"] {
+  color: var(--sn-menu-danger);
+}
+html[data-sn-menu-ready] .contextMenuContents > .SubMenu > .Label {
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html[data-sn-menu-ready] .AccountMenuPopup .AccountName {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+/* A Steam cria o popup com 2 px antes de calcular seu tamanho inicial.
+   Depois de abrir, limite o conteúdo à área que o Windows reservou. */
+@media (min-width: 120px) {
+  html[data-sn-menu-ready].ContextMenuPopup:not(
+      [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
+    )
+    .contextMenu.ContextMenuPosition {
+    min-inline-size: 0 !important;
+    max-inline-size: 100vw;
+  }
+  html[data-sn-menu-ready].ContextMenuPopup:not(
+      [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
+    )
+    .contextMenuContents:is(
+      .NotificationsMenu,
+      :has(> :is([role^="menuitem"], .MenuItem.Item))
+    ) {
+    min-inline-size: min(180px, 100vw);
+    max-inline-size: min(440px, 100vw);
+  }
+}
+@media (min-height: 80px) {
+  html[data-sn-menu-ready].ContextMenuPopup:not(
+      [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
+    )
+    .contextMenuContents:has(> :is([role^="menuitem"], .MenuItem.Item)) {
+    max-block-size: 100vh;
+  }
+}

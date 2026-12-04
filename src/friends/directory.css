@@ -1,0 +1,380 @@
+html[data-sns="social"] .friendListHeaderContainer,
+html[data-sns="social"] .friendlist .sns-directory {
+  background: var(--soc-base) !important;
+}
+html[data-sns="social"] .friendListHeaderContainer {
+  border: 0;
+  box-shadow: none !important;
+}
+html[data-sns="social"] .friendListHeaderContainer .title-area-highlight {
+  display: none;
+}
+html[data-sns="social"] .currentUserContainer {
+  background: transparent !important;
+}
+html[data-sns="social"] .currentUserContainer .statusHeaderGlow {
+  display: none;
+}
+html[data-sns="social"] .currentUserContainer .playerName {
+  color: var(--soc-text);
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+html[data-sns="social"] .currentUserContainer .AvatarAndUser {
+  gap: 10px;
+  padding-inline: 14px;
+}
+html[data-sns="social"] .currentUserAvatar .avatarHolder {
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--soc-line);
+}
+html[data-sns="social"] .currentUserContainer .richPresenceLabel {
+  font-size: 12px;
+  line-height: 1.4;
+}
+html[data-sns="social"]
+  .friendListHeaderContainer
+  .window-controls
+  .title-area-icon {
+  margin-inline: 1px;
+  color: var(--soc-secondary);
+}
+html[data-sns="social"]
+  .friendListHeaderContainer
+  .window-controls
+  .title-area-icon:not(.closeButton):hover {
+  background: var(--soc-hover);
+  color: var(--soc-text);
+}
+html[data-sns="social"]
+  :is(
+    .friendListFooter,
+    .socialTabSearchContainer,
+    .FriendsListChatSection,
+    .chatRoomListContainer
+  ) {
+  background: var(--soc-base) !important;
+}
+html[data-sns="social"] .quickAccessFriends {
+  width: auto !important;
+  background: var(--soc-surface) !important;
+  border: 1px solid var(--soc-line);
+  border-radius: 12px;
+  margin-inline: 14px;
+  box-sizing: border-box;
+}
+html[data-sns="social"] .quickAccessFriendsMessage {
+  border: 0 !important;
+  color: var(--soc-secondary) !important;
+  box-shadow: none;
+}
+html[data-sns="social"] .quickAccessFriendsMessageDismiss {
+  position: relative !important;
+  inset: auto !important;
+  z-index: 1;
+  flex: none;
+  min-width: 28px;
+  line-height: 20px;
+  padding: 0 6px;
+  margin: 0;
+  text-align: center;
+  background: var(--soc-raised) !important;
+  color: var(--soc-secondary) !important;
+  font-size: 10px;
+}
+html[data-sns="social"]
+  .emptyQuickAccess:has(.quickAccessFriendsMessageDismiss) {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  gap: 4px;
+  padding: 4px 7px;
+}
+html[data-sns="social"]
+  .emptyQuickAccess:has(.quickAccessFriendsMessageDismiss)
+  .quickAccessFriendsMessage {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 2px 3px;
+  line-height: 1.25;
+  white-space: normal;
+}
+html[data-sns="social"] .emptyQuickAccess.hintDismissed {
+  border-color: transparent;
+}
+html[data-sns="social"] .quickAccessFriendsMessageDismiss:hover {
+  background: var(--soc-hover) !important;
+  color: var(--soc-text) !important;
+}
+html[data-sns="social"] .socialTabSearchContainer {
+  box-sizing: border-box;
+  padding-inline: 14px;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html[data-sns="social"] .socialTabContainer {
+  width: 100%;
+  min-width: 0;
+}
+html[data-sns="social"] .friendTab,
+html[data-sns="social"] .friendsTabButtonsContainer {
+  min-width: 0;
+}
+html[data-sns="social"] .friendTab {
+  box-sizing: border-box;
+  padding-inline: 0 !important;
+}
+html[data-sns="social"] .friendsTabButtonsContainer {
+  align-items: center;
+  flex: 1;
+  gap: 6px;
+  padding-inline-end: 4px;
+  box-sizing: border-box;
+}
+html[data-sns="social"] .friendsTabButtonsContainer .addFriendButton {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+}
+html[data-sns="social"] .friendsTabButtonsContainer .addFriendButton svg {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+}
+html[data-sns="social"]
+  :is(.socialListTab, .friendsListSectionTitle, .groupChatSectionTitle) {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--soc-text);
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+}
+html[data-sns="social"]
+  :is(
+    .addFriendButton,
+    .createChatRoomButton,
+    .TabSearchButton,
+    .quickAccessFriendsMessageDismiss
+  ) {
+  border-radius: 8px;
+  color: var(--soc-secondary);
+  background: transparent;
+}
+html[data-sns="social"]
+  :is(.addFriendButton, .createChatRoomButton, .TabSearchButton):hover {
+  background: var(--soc-hover);
+  color: var(--soc-blue);
+}
+.sns-directory {
+  position: relative;
+  flex: none;
+  padding: 10px 14px 8px;
+  background: var(--soc-base);
+  border-bottom: 1px solid var(--soc-line);
+  box-sizing: border-box;
+}
+.sns-directory-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+html[data-sns="social"] .friendlistListContainer {
+  background: var(--soc-bg) !important;
+}
+html[data-sns="social"] .quickAccessFriendsMessage {
+  margin-block: 2px;
+  padding-inline: 6px 24px;
+  background: transparent !important;
+}
+html[data-sns="social"] .friendGroup .groupHeaderContainer {
+  border-bottom: 0;
+}
+.sns-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 35px;
+  box-sizing: border-box;
+  padding: 0 11px;
+  min-width: 0;
+  flex: 1;
+  background: var(--soc-surface);
+  border: 1px solid var(--soc-line);
+  border-radius: 10px;
+  color: var(--soc-secondary);
+}
+.sns-search:focus-within {
+  border-color: var(--soc-blue);
+}
+html[data-sns="social"] .sns-search input {
+  color: var(--soc-text) !important;
+  flex: 1;
+  min-width: 0;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  height: 100%;
+  outline: 0;
+  padding: 0;
+  font-size: 13px;
+}
+.sns-filters {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+html[data-sns="social"] .sns-chip {
+  font-size: 12px;
+  font-weight: 550;
+  padding: 5px 9px;
+  border-radius: 8px;
+}
+html[data-sns="social"] .sns-chip[aria-pressed="true"] {
+  color: var(--soc-blue);
+  background: var(--soc-selected);
+}
+html[data-sns="social"] .sns-chip:hover {
+  background: var(--soc-hover);
+}
+html[data-sns="social"] .sns-chip[aria-pressed="true"]::after {
+  content: attr(data-count);
+  margin-left: 5px;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+html[data-sns="social"] .friendlist[data-sns-results] > .FriendsListContent {
+  display: none !important;
+}
+.sns-results {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  padding: 12px;
+  background: var(--soc-bg);
+}
+.sns-caption {
+  font-size: 12px;
+  color: var(--soc-secondary);
+  margin: 0 4px 8px;
+}
+.sns-result {
+  display: flex;
+  align-items: center;
+  border-radius: 11px;
+  padding-right: 4px;
+}
+html[data-sns="social"] .sns-result-open {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  padding: 8px;
+  min-height: 38px;
+  width: 100%;
+  color: var(--soc-text);
+  border-radius: 11px;
+}
+.sns-result-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.sns-result-text strong,
+.sns-result-text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sns-result-open small {
+  font-size: 12px;
+  color: var(--soc-secondary);
+}
+.sns-result:hover,
+.sns-result:focus-within,
+.sns-matches > .sns-result-open:hover {
+  background: var(--soc-surface);
+}
+html[data-sns="social"] .sns-more {
+  background: var(--soc-raised);
+  color: var(--soc-blue);
+  width: 100%;
+  padding: 9px;
+  border-radius: 8px;
+}
+html[data-sns="social"] .friendsContainer > .friend {
+  margin: 1px 7px;
+  padding-inline: 6px;
+  border-radius: 10px;
+  box-sizing: border-box;
+  transition: background var(--soc-motion);
+}
+html[data-sns="social"] .friendsContainer > .friend:is(:hover, :focus-within) {
+  background: var(--soc-hover) !important;
+}
+html[data-sns="social"]
+  :is(
+    .groupHeaderContainer,
+    .gameGroupContainer,
+    .groupLabelsContainer,
+    .groupName,
+    .friendGroup,
+    .friendCategoryContainer
+  ) {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+html[data-sns="social"] .friendGroup > .groupName {
+  border-top: 1px solid var(--soc-line);
+  padding-block: 4px;
+  border-radius: 0;
+  color: var(--soc-text);
+  font-size: 13px;
+}
+html[data-sns="social"] .groupName .groupCount {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+html[data-sns="social"] .ChatRoomListGroupItem_header {
+  border-radius: 9px;
+  margin-inline: 6px;
+}
+html[data-sns="social"] .ChatRoomListGroupItem_header:hover {
+  background: var(--soc-hover);
+}
+.sns-quick {
+  display: none;
+  flex: 0 0 auto;
+  gap: 2px;
+  margin-left: auto;
+  background: var(--soc-hover);
+  border-radius: 8px;
+}
+.friend:is(:hover, :focus-within) > .sns-quick {
+  display: flex;
+}
+@media (max-width: 380px) {
+  .sns-directory {
+    padding-inline: 8px;
+  }
+  .sns-filters {
+    gap: 1px;
+  }
+  html[data-sns="social"] .sns-chip {
+    padding: 4px 6px;
+  }
+  .sns-quick .sns-btn {
+    min-width: 22px;
+    padding: 3px;
+  }
+}

@@ -1,0 +1,499 @@
+html {
+  --sn-ch-blue: #38a9ff;
+  --sn-ch-green: #4ade80;
+  --sn-ch-hover: color-mix(in srgb, var(--sn-raised) 88%, var(--sn-text));
+  --sn-ch-selected: color-mix(in srgb, var(--sn-bg) 83%, var(--sn-ch-blue));
+  --sn-ch-glass: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--sn-bg) var(--sn-ch-opacity), transparent) 4%,
+    color-mix(in srgb, var(--sn-surface) var(--sn-ch-opacity), transparent) 74%,
+    var(--sn-bg)
+  );
+  --sn-ch-rule: var(--sn-line);
+  --sn-ch-radius: 12px;
+}
+.sn-ch-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.sn-ch-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  box-sizing: border-box;
+  cursor: pointer;
+  font: 600 14px var(--sn-font);
+  color: var(--sn-text);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  border-radius: var(--sn-ch-radius);
+  -webkit-app-region: no-drag;
+}
+.sn-ch-button:hover {
+  background: var(--sn-ch-hover);
+}
+.sn-ch-button:focus-visible {
+  outline: 2px solid var(--sn-ch-blue);
+  outline-offset: -2px;
+}
+.TopBar[data-sn-header][data-sn-history-menu] .SuperNav > svg.Arrow {
+  display: none;
+}
+.sn-ch-menu-extras .sn-ch-button:disabled {
+  opacity: 0.42;
+  cursor: default;
+  background: transparent;
+}
+.TopBar[data-sn-header] .NotificationsButton .BellIcon {
+  width: 19px;
+  height: 19px;
+}
+html .OuterFrame > .TopBar[data-sn-header] {
+  position: relative;
+  z-index: 8;
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  box-sizing: border-box;
+  gap: clamp(4px, 0.7vw, 14px);
+  padding: 0 clamp(6px, 1vw, 18px);
+  height: var(--sn-ch-top);
+  min-height: var(--sn-ch-top);
+  flex: none;
+  background: var(--sn-ch-glass) !important;
+  backdrop-filter: blur(var(--sn-ch-blur));
+  border-bottom: 1px solid var(--sn-ch-rule);
+  color: var(--sn-text);
+  font-family: var(--sn-font);
+  overflow: visible;
+}
+.ForceOpaqueBackground[data-sn-web-overlay] {
+  background: transparent !important;
+}
+.TopBar[data-sn-header] > :is(.TitleBar, .SuperNavBar) {
+  display: contents !important;
+}
+.TopBar[data-sn-header] .sn-ch-brand {
+  order: 0;
+  flex: none;
+  padding: 7px 6px;
+  gap: 10px;
+  font-size: clamp(15px, 1.25vw, 20px);
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+.sn-ch-brand .sn-ch-steam {
+  width: 32px;
+  height: 32px;
+  fill: currentColor;
+}
+.sn-ch-brand .sn-ch-steam path {
+  fill: currentColor;
+}
+.TopBar[data-sn-header] .RootMenuBar {
+  display: none !important;
+}
+.TopBar[data-sn-header][data-sn-menu] .RootMenuBar {
+  display: flex !important;
+  position: absolute;
+  top: calc(100% - 3px);
+  left: 8px;
+  z-index: 10;
+  flex-direction: column;
+  align-items: stretch;
+  margin: 0;
+  padding: 6px;
+  gap: 1px;
+  width: max-content;
+  height: auto;
+  overflow: visible;
+}
+.TopBar[data-sn-header][data-sn-menu] .RootMenuBar > .RootMenuButton,
+.sn-ch-menu-extras .sn-ch-button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0;
+  cursor: pointer;
+}
+.TopBar[data-sn-header] .RootMenuButton .SteamButton svg {
+  display: none;
+}
+.TopBar[data-sn-header][data-sn-menu] .RootMenuBar > .RootMenuButton::before {
+  content: "";
+  width: var(--sn-menu-icon);
+  height: var(--sn-menu-icon);
+  flex: none;
+  background: currentColor;
+  mask: var(--sn-ch-root-glyph, none) center / contain no-repeat;
+}
+.RootMenuBar > .RootMenuButton:nth-child(1) {
+  --sn-ch-root-glyph: var(--sn-ch-root-glyph-1);
+}
+.RootMenuBar > .RootMenuButton:nth-child(2) {
+  --sn-ch-root-glyph: var(--sn-ch-root-glyph-2);
+}
+.RootMenuBar > .RootMenuButton:nth-child(3) {
+  --sn-ch-root-glyph: var(--sn-ch-root-glyph-3);
+}
+.RootMenuBar > .RootMenuButton:nth-child(4) {
+  --sn-ch-root-glyph: var(--sn-ch-root-glyph-4);
+}
+.RootMenuBar > .RootMenuButton:nth-child(5) {
+  --sn-ch-root-glyph: var(--sn-ch-root-glyph-5);
+}
+.TopBar[data-sn-header] .RootMenuButton::after {
+  content: "›";
+  margin-left: auto;
+  color: var(--sn-muted);
+}
+.sn-ch-menu-extras {
+  display: grid;
+  border-top: 1px solid var(--sn-line);
+  padding-top: 4px;
+  margin-top: 3px;
+}
+.sn-ch-menu-extras kbd {
+  margin-inline-start: auto;
+  padding: 1px 4px;
+  border: 1px solid var(--sn-line);
+  border-radius: 4px;
+  color: var(--sn-muted);
+  font: 500 10px var(--sn-font);
+}
+.TopBar[data-sn-header] .SuperNav {
+  order: 1;
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: clamp(1px, 0.4vw, 8px);
+  min-width: 0;
+  height: 100%;
+}
+.TopBar[data-sn-header] .SuperNav > .Arrow {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 24px;
+  margin: 0 1px;
+  opacity: 0.7;
+}
+.TopBar[data-sn-header] .SuperNav > .Arrow.Disabled {
+  opacity: 0.26;
+}
+.TopBar[data-sn-header] .SuperNavMenu {
+  height: auto;
+  min-width: 0;
+  padding: 0;
+  align-self: center;
+}
+html .TopBar[data-sn-header] .SuperNavMenu > .MenuButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  box-sizing: border-box;
+  height: clamp(36px, calc(var(--sn-ch-top) - 16px), 50px);
+  border-radius: 14px;
+  padding: 0 clamp(8px, 1.05vw, 18px);
+  margin: 0;
+  font: 600 clamp(13px, 0.95vw, 16px) var(--sn-font);
+  text-transform: none;
+  letter-spacing: normal;
+  white-space: nowrap;
+  color: var(--sn-text);
+  background: transparent;
+  transition:
+    background var(--sn-ch-time),
+    color var(--sn-ch-time);
+}
+.TopBar[data-sn-header] .SuperNavMenu .MenuButton:hover {
+  background: var(--sn-ch-hover);
+}
+html .TopBar[data-sn-header] .SuperNavMenu.Selected .MenuButton {
+  background: var(--sn-ch-selected);
+  color: var(--sn-text);
+}
+html .TopBar[data-sn-header] .SuperNavMenu .MenuButton::after {
+  content: "";
+  position: absolute;
+  inset: auto 15% 0;
+  width: auto;
+  height: 2px;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: none;
+}
+html .TopBar[data-sn-header] .SuperNavMenu.Selected .MenuButton::after {
+  background: var(--sn-ch-blue);
+}
+.TopBar[data-sn-header] .SuperNavMenu.Selected .sn-ch-icon {
+  color: var(--sn-ch-blue);
+}
+.sn-ch-avatar {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.TopBar[data-sn-header] .DragArea {
+  order: 2;
+  flex: 1 1 120px;
+  min-width: 12px;
+  height: 100%;
+  -webkit-app-region: drag;
+}
+.sn-ch-search {
+  order: 3;
+  flex: 0 1 250px;
+  min-width: 34px;
+}
+.sn-ch-search > .sn-ch-button {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  justify-content: flex-start;
+  border: 1px solid var(--sn-ch-rule);
+  border-radius: 24px;
+  background: var(--sn-surface);
+  color: var(--sn-muted);
+  font-size: 13px;
+  font-weight: 450;
+  white-space: nowrap;
+}
+.sn-ch-search-panel {
+  position: fixed;
+  inset: auto;
+  width: min(360px, calc(100vw - 16px));
+  margin: 0;
+  padding: 8px;
+  max-height: calc(100vh - 100px);
+  overflow: auto;
+}
+.sn-ch-search-panel label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--sn-menu-row);
+  padding: 5px 10px;
+  box-sizing: border-box;
+  background: var(--sn-menu-bg);
+  border: 1px solid var(--sn-line);
+  border-radius: 9px;
+  color: var(--sn-muted);
+}
+.sn-ch-search-panel label:focus-within {
+  border-color: color-mix(in srgb, var(--sn-ch-blue) 55%, var(--sn-line));
+}
+.sn-ch-search-panel input {
+  color: var(--sn-text);
+  background: transparent;
+  border: 0;
+  outline: 0 !important;
+  min-width: 0;
+  width: 100%;
+  font: 500 15px var(--sn-font);
+}
+.sn-ch-results {
+  display: grid;
+  padding-top: 4px;
+}
+.sn-ch-results button {
+  justify-content: flex-start;
+  text-align: left;
+  min-height: 38px;
+  padding: 6px 9px;
+}
+.sn-ch-results button > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sn-ch-meta {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--sn-muted);
+  max-width: 40%;
+}
+.TopBar[data-sn-header] .TitleBarControls {
+  order: 4;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  height: auto;
+}
+.TopBar[data-sn-header] .TitleBarControls > .tool-tip-source:has(.AnnouncementsButton, .GamepadUIToggle) {
+  display: none;
+}
+.TopBar[data-sn-header] .TitleBarControls :is(.NotificationsButton, .AccountMenu),
+.sn-ch-head-friends {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  margin: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  animation: none !important;
+  background: transparent !important;
+  color: var(--sn-text);
+  position: relative;
+}
+.TopBar[data-sn-header] .TitleBarControls :is(.NotificationsButton, .AccountMenu):hover {
+  background: var(--sn-ch-hover) !important;
+}
+.TopBar[data-sn-header] .NotificationsButton.HasNew::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: var(--sn-ch-blue);
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+}
+.TopBar[data-sn-header] .AccountMenu > :not(.avatarHolder) {
+  display: none;
+}
+.TopBar[data-sn-header] .AccountMenu .avatarHolder,
+.TopBar[data-sn-header] .AccountMenu .avatarHolder img {
+  width: 29px;
+  height: 29px;
+  border-radius: 8px;
+}
+.TopBar[data-sn-header] .WindowControls {
+  order: 5;
+  align-self: center;
+  flex: none;
+  height: 36px;
+  width: 96px;
+  margin: 0;
+  border-left: 1px solid var(--sn-ch-rule);
+  -webkit-app-region: no-drag;
+}
+.TopBar[data-sn-header] .WindowControls .window-controls {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  flex-direction: row-reverse;
+}
+.TopBar[data-sn-header] .WindowControls .title-area-icon {
+  box-sizing: border-box;
+  width: 30px;
+  height: 32px;
+  border-radius: 8px;
+}
+[data-sn-ch-no-console] .TopBar[data-sn-header] .SuperNavMenu:has([data-sn-dest="console"]) {
+  display: none;
+}
+html[data-sn-ch-symbols] .TopBar[data-sn-header] .SuperNavMenu > .MenuButton {
+  font-size: 0;
+  gap: 0;
+}
+html[data-sn-ch-symbols] .TopBar[data-sn-header] .MenuButton > span {
+  display: none;
+}
+@media (max-width: 1250px) {
+  .sn-ch-search {
+    flex-basis: 180px;
+  }
+  .TopBar[data-sn-header] .DragArea {
+    flex-basis: 26px;
+  }
+}
+@media (max-width: 1040px) {
+  .sn-ch-brand > span {
+    display: none;
+  }
+  .sn-ch-search {
+    flex-basis: 38px;
+  }
+  .sn-ch-search > .sn-ch-button {
+    justify-content: center;
+    padding: 0;
+  }
+  .sn-ch-search > .sn-ch-button > span {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  html .TopBar[data-sn-header] .SuperNavMenu > .MenuButton {
+    font-size: 0;
+    gap: 0;
+    padding-inline: 9px;
+  }
+  .TopBar[data-sn-header] .MenuButton > span {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .TopBar[data-sn-header] .SuperNav {
+    gap: 0;
+  }
+  .TopBar[data-sn-header] .sn-ch-brand {
+    padding: 0;
+  }
+  .sn-ch-brand .sn-ch-steam {
+    width: 24px;
+    height: 24px;
+  }
+  .TopBar[data-sn-header] .DragArea {
+    min-width: 8px;
+    flex-basis: 8px;
+  }
+  .TopBar[data-sn-header] .TitleBarControls {
+    gap: 0;
+  }
+  .TopBar[data-sn-header] .WindowControls {
+    width: 76px;
+  }
+  .TopBar[data-sn-header] .WindowControls .title-area-icon {
+    width: 24px;
+  }
+  .TopBar[data-sn-header] .SuperNav > .Arrow {
+    width: 13px;
+  }
+  .TopBar[data-sn-header] .sn-ch-head-friends {
+    width: 27px;
+  }
+  html .TopBar[data-sn-header] .SuperNavMenu > .MenuButton {
+    padding-inline: 5px;
+  }
+  .TopBar[data-sn-header] .TitleBarControls :is(.NotificationsButton, .AccountMenu) {
+    width: 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    --sn-ch-time: 0ms !important;
+  }
+}
+.TopBar[data-sn-header] .SuperNav {
+  width: auto;
+  flex: 0 1 auto;
+}
+.sn-ch-search > .sn-ch-button > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sn-ch-button,
+.TopBar[data-sn-header] .WindowControls .title-area-icon {
+  transition:
+    background-color var(--sn-ch-time),
+    color var(--sn-ch-time);
+}
