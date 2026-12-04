@@ -1,7 +1,5 @@
 # Steam Next
 
-![Steam Next logo](docs/assets/logo.svg)
-
 ![Steam Next banner](docs/assets/banner.svg)
 
 [![Version 1.8.0 · Windows 10 and 11 · Millennium 3.6.3+](docs/assets/badges.svg)](../../releases/latest)
