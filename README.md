@@ -2,7 +2,7 @@
 
 ![Steam Next banner](docs/assets/banner.svg)
 
-[![Version 1.8.1 · Windows 10 and 11 · Millennium 3.6.3+](docs/assets/badges.svg)](../../releases/latest)
+[![Version 1.9.0 · Windows 10 and 11 · Millennium 3.6.3+](docs/assets/badges.svg)](../../releases/latest)
 
 [Português brasileiro](README.pt-BR.md) · [Download](../../releases/latest) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
@@ -20,7 +20,7 @@ Steam Next is a complete visual overhaul of the Steam desktop client powered by 
 | Individual game pages | Game Page 4.0 with integrated artwork, editorial feed and news cards, and responsive side panels |
 | Desktop controls | Unified header and footer, library and Store search, and a consistent treatment of supported native menus |
 | Downloads and Windows tray | Restyled download queue and chart, live metrics supplied by Steam, and a compact tray menu |
-| Friends, groups and chat | Social 3.0, presence filters, two conversation styles, and refreshed emoji and attachment pickers |
+| Friends, groups and chat | Presence filters, redesigned Modern and Bubble chat layouts, and Chat Studio with private and group profiles |
 | Appearance | Modern Library, Cinematic Mode, Compact Mode and OLED Black, plus colors, density, motion and performance options |
 
 The theme uses the Steam client’s library data, artwork, account features and native actions. Available cards and controls depend on the Steam build, title or account.
@@ -71,7 +71,7 @@ Open **Steam Next Settings** from the library. Appearance, layout, launcher chro
 
 ## Changelog, contributions and credits
 
-**1.8.1** fixes the main menu’s submenu placement and includes the redesigned **Steam Next Setup 2.0**. [Changelog](CHANGELOG.md)
+**1.9.0** introduces Chat 4.0 and includes **Steam Next Setup 2.0.1**, which fixes repaint glitches in the installer controls. [Changelog](CHANGELOG.md)
 
 Contributions and compatibility reports are welcome. [Development and testing](CONTRIBUTING.md) · [Third-party licenses](THIRD-PARTY-NOTICES.md)
 

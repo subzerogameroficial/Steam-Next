@@ -2,7 +2,7 @@
 
 ![Banner do Steam Next](docs/assets/banner.svg)
 
-[![Versão 1.8.1 · Windows 10 e 11 · Millennium 3.6.3+](docs/assets/badges.svg)](../../releases/latest)
+[![Versão 1.9.0 · Windows 10 e 11 · Millennium 3.6.3+](docs/assets/badges.svg)](../../releases/latest)
 
 [English](README.md) · [Download](../../releases/latest) · [Histórico](CHANGELOG.md) · [Como contribuir](CONTRIBUTING.md)
 
@@ -20,7 +20,7 @@ O Steam Next moderniza a interface desktop da Steam com o Millennium. A bibliote
 | Página individual | Game Page 4.0 com arte integrada, feed em cartões e painéis responsivos |
 | Barras e menus do Windows | Cabeçalho e rodapé unificados, busca na biblioteca e na Loja, menus nativos conhecidos e bandeja compacta |
 | Downloads | Nova apresentação para gráfico, fila e métricas fornecidas pela Steam |
-| Amigos, grupos e conversas | Social 3.0, filtros de presença, dois modos de conversa e seletores atualizados |
+| Amigos, grupos e conversas | Filtros de presença, Modern Chat e Bubble Chat redesenhados e Chat Studio com perfis para conversas privadas e grupos |
 | Personalização | Modern Library, Cinematic Mode, Compact Mode e OLED Black, além de cores, densidade, animações e desempenho |
 
 A Steam fornece os dados, as artes e as ações. Os campos e controles disponíveis variam conforme o cliente, a conta e o jogo.
@@ -45,6 +45,8 @@ Abra **Steam Next** pelo menu Iniciar e selecione **Verificar atualizações**. 
 ## Configurações e atalhos
 
 Abra **Steam Next Settings** na biblioteca para ajustar aparência, layout, barras, densidade, desempenho e animações. Os controles de **Sistema** permitem exportar e importar as preferências em JSON e restaurar padrões. **Ctrl+K** abre a busca. **Ctrl+Alt+N** alterna a personalização enquanto o tema estiver selecionado no Millennium.
+
+Na lista de amigos ou no cabeçalho da conversa, abra **Aparência do chat → Chat Studio 4.0** para configurar o modelo, a tipografia e a densidade. [Guia do Chat 4.0](docs/CHAT-4.0.md)
 
 ## Solução de problemas
 

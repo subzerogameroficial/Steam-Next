@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.0
+
+- Chat 4.0 rebuilds the presentation of private and group messages with aligned text and avatars in Modern Chat, and individual, content-sized bubbles in Bubble Chat.
+- Chat Studio adds persistent presets, independent private and group profiles, and controls for typography, density, timestamps, avatars, and bubble colors.
+- The chat uses Steam’s message groups, composer, and actions. It retains the visible message when changing the layout and derives supplemental timestamps from native message metadata.
+- **Steam Next Setup 2.0.1** fixes duplicated text, black bands, and stray edges when the installer repaint occurs on Windows.
+
 ## 1.8.1
 
 - Steam Next opens native main-menu submenus beside their parent, with screen-edge fitting.
