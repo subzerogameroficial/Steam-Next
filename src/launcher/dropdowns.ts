@@ -2,6 +2,7 @@ import { button, span } from "./dom";
 import type { IconName } from "../ui/icons";
 import { iconMask } from "../menu/icons";
 import { menuFocus } from "../menu/position";
+import { placeRootMenus } from "./rootMenuPlacement";
 
 export function mainMenu(bar: HTMLElement, menus: HTMLElement, logo: SVGSVGElement, onLibrary: () => void, onToggle: () => void) {
   const brand = button("Menu principal da Steam", "menu", toggle);
@@ -65,6 +66,7 @@ export function mainMenu(bar: HTMLElement, menus: HTMLElement, logo: SVGSVGEleme
     if (original) extra(title, name, () => original.click());
   }
   menus.append(extras);
+  const removePlacement = placeRootMenus(menus);
   function toggle() {
     if (bar.hasAttribute("data-sn-menu")) close();
     else {
@@ -114,6 +116,7 @@ export function mainMenu(bar: HTMLElement, menus: HTMLElement, logo: SVGSVGEleme
   document.addEventListener("keydown", key);
   return () => {
     close();
+    removePlacement?.();
     bar.removeAttribute("data-sn-history-menu");
     brand.remove();
     extras.remove();
