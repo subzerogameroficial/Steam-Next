@@ -3,7 +3,7 @@ import { conversation } from "./conversation";
 
 const roots = ".friendlist, .chatWindow";
 const chatParts =
-  ".chatHeader,.chatEntry,.chatHistory,.chatRoomGroupControls,.MemberListColumn,.chatRoomTextChannelsGroup,.chatRoomVoiceChannelsGroup";
+  ".chatHeader,.chatEntry,.chatTextarea,.chatHistory,.ScrollToBottomButton,.chatRoomGroupControls,.MemberListColumn,.chatRoomTextChannelsGroup,.chatRoomVoiceChannelsGroup";
 const structure = [
   roots,
   ".FriendsListContent",

@@ -91,6 +91,7 @@ interface Props {
   chatView?: ChatView;
   friend?: Friend;
   messages?: { unAccountID?: number }[];
+  msg?: { rtTimestamp?: number };
 }
 interface Fiber {
   return?: Fiber;

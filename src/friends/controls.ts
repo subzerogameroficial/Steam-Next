@@ -1,14 +1,7 @@
 import { availability, type Friend } from "./native";
 import { menuFocus, positionMenu } from "../menu/position";
-export const prefKey = "steam-next.social.v3";
-export type Mode = "modern" | "bubble";
-export function readMode(): Mode {
-  try {
-    return localStorage.getItem(prefKey) === "bubble" ? "bubble" : "modern";
-  } catch {
-    return "modern";
-  }
-}
+import { chatProfile, updateChat, type ChatScope } from "./chat-preferences";
+import { chatStudio } from "./chat-studio";
 const paths = {
   search: "M21 21l-5-5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0",
   style: "M4 7h9m4 0h3M4 17h3m4 0h9 M13 4v6 M7 14v6",
@@ -74,25 +67,38 @@ export function avatar(person: Friend) {
   }
   return av;
 }
-export function preferences() {
+export function preferences(scope: ChatScope = "global") {
   const wrap = el("div", "sns-preferences");
   const panel = el("div", "sns-mode-panel sn-menu-surface");
   panel.popover = "auto";
   panel.setAttribute("aria-label", "Aparência do chat");
-  panel.append(el("strong", "", "Aparência do chat"));
+  const quick = el("div", "sns-mode-quick");
+  quick.append(
+    el("strong", "", "Aparência do chat"),
+    el("p", "sns-mode-hint", "Escolha o visual das mensagens nas conversas."),
+  );
+  let studio: HTMLElement | undefined;
+  function position() {
+    if (!panel.matches(":popover-open")) return;
+    panel.style.maxHeight = "";
+    positionMenu(panel, trigger.getBoundingClientRect());
+  }
   const trigger = button("Aparência do chat", "style", () => {
     if (panel.matches(":popover-open")) {
       panel.hidePopover();
       return;
     }
-    for (const item of panel.querySelectorAll<HTMLElement>("[data-mode]"))
+    studio?.remove();
+    studio = undefined;
+    quick.hidden = false;
+    panel.removeAttribute("data-sns-studio-open");
+    for (const item of quick.querySelectorAll<HTMLElement>("[data-mode]"))
       item.setAttribute(
         "aria-pressed",
-        String(item.dataset.mode === document.documentElement.dataset.snsMode),
+        String(item.dataset.mode === chatProfile(scope).mode),
       );
-    panel.style.maxHeight = "";
     panel.showPopover();
-    positionMenu(panel, trigger.getBoundingClientRect());
+    position();
     panel.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus();
   });
   trigger.setAttribute("aria-haspopup", "dialog");
@@ -101,26 +107,39 @@ export function preferences() {
     ["modern", "Modern Chat"],
     ["bubble", "Bubble Chat"],
   ] as const) {
-    const item = el("button", "sns-choice sn-menu-item", title);
+    const item = el("button", "sns-choice sn-menu-item");
     item.type = "button";
     item.dataset.mode = key;
+    const preview = el("span", "sns-mode-preview");
+    preview.setAttribute("aria-hidden", "true");
+    preview.append(el("span", ""), el("span", ""));
+    item.append(preview, el("span", "", title));
     item.onclick = () => {
-      try {
-        localStorage.setItem(prefKey, key);
-      } catch {}
-      document.documentElement.dataset.snsMode = key;
+      updateChat(scope, { mode: key });
       panel.hidePopover();
       trigger.focus();
     };
-    panel.append(item);
+    quick.append(item);
   }
+  const settings = el("button", "sns-choice sn-menu-item sns-open-studio", "Chat Studio 4.0");
+  settings.type = "button";
+  settings.onclick = () => {
+    studio = chatStudio(scope, position);
+    quick.hidden = true;
+    panel.dataset.snsStudioOpen = "yes";
+    panel.append(studio);
+    position();
+    studio.querySelector("select")?.focus();
+  };
+  quick.append(settings);
+  panel.append(quick);
   panel.addEventListener("toggle", () => {
     const open = panel.matches(":popover-open");
     trigger.setAttribute("aria-expanded", String(open));
   });
-  panel.addEventListener("keydown", (event) =>
-    menuFocus(event, [...panel.querySelectorAll("button")]),
-  );
+  panel.addEventListener("keydown", (event) => {
+    if (!studio) menuFocus(event, [...quick.querySelectorAll("button")]);
+  });
   wrap.append(trigger, panel);
   return wrap;
 }

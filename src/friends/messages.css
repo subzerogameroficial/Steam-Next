@@ -1,0 +1,415 @@
+html[data-sns="social"] .chatWindow[data-sns-chat] {
+  --sns-compact-space: 4px;
+  --sns-dense-space: 6px;
+  --sns-small-space: 8px;
+  --sns-space: 12px;
+  --sns-section-space: 16px;
+  --sns-wide-space: 24px;
+  --sns-density-avatar: 36px;
+  --sns-density-row: 4px;
+  --sns-density-group: 12px;
+  --sns-avatar: var(--sns-avatar-size, var(--sns-density-avatar));
+  --sns-gap: var(--sns-row-gap, var(--sns-density-row));
+  --sns-between: var(--sns-group-gap, var(--sns-density-group));
+  --sns-avatar-gutter: calc(var(--sns-avatar) + var(--sns-avatar-gap, 12px));
+  --sns-message-edge: var(--sns-small-space);
+  --sns-message-text: var(--sns-background-text, #f1f4f8);
+  --sns-time-color: color-mix(in srgb, var(--soc-secondary) var(--sns-time-contrast, 70%), var(--sns-bg, var(--soc-bg)));
+  --sns-history-bg: color-mix(in srgb, var(--sns-bg, var(--soc-bg)) var(--sns-opacity, 100%), var(--soc-base));
+  --sns-message-font: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --sns-round-avatar: 50%;
+  --sns-chat-transition: min(180ms, var(--soc-motion));
+}
+html[data-sns="social"] .chatWindow[data-sns-density="compact"] {
+  --sns-density-avatar: 28px;
+  --sns-density-row: 3px;
+  --sns-density-group: 8px;
+}
+html[data-sns="social"] .chatWindow[data-sns-density="spacious"] {
+  --sns-density-avatar: 42px;
+  --sns-density-row: 6px;
+  --sns-density-group: 16px;
+}
+html[data-sns="social"] .chatWindow[data-sns-shape="rounded"] {
+  --sns-round-avatar: 28%;
+}
+html[data-sns="social"] .chatWindow[data-sns-motion="false"] {
+  --sns-chat-transition: 0ms;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] :is(.ChatHistoryContainer, .chatHistoryScroll, .chatHistory) {
+  background: var(--sns-history-bg) !important;
+  min-block-size: 0;
+  min-inline-size: 0;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .chatHistoryScroll {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  overflow: auto;
+  overscroll-behavior-y: contain;
+  padding: var(--sns-small-space) clamp(8px, 2vw, 22px);
+  scroll-padding-block: var(--sns-section-space);
+}
+html[data-sns="social"] .chatWindow[data-sns-scrollbar="thin"] .chatHistoryScroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--soc-secondary) 32%, transparent) transparent;
+}
+html[data-sns="social"] .chatWindow[data-sns-scrollbar="thin"] .chatHistoryScroll:hover {
+  scrollbar-color: color-mix(in srgb, var(--soc-secondary) 58%, transparent) transparent;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .chatHistory {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 0 var(--sns-section-space);
+  font-family: var(--sns-message-font);
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .ChatMessageBlock {
+  position: relative;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  margin: var(--sns-between) 0 0;
+  padding: 0 var(--sns-message-edge) 0 calc(var(--sns-message-edge) + var(--sns-avatar-gutter));
+  border-radius: 10px;
+  color: var(--sns-message-text);
+  line-height: var(--sns-leading, 1.5);
+  text-align: start;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .ChatMessageBlock:first-child {
+  margin-block-start: 0;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .ChatMessageBlock > .ChatSpeaker {
+  position: static;
+  min-inline-size: 0;
+  margin: 0 0 var(--sns-compact-space);
+  padding: 0;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .ChatSpeaker .speaker {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sns-small-space);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .ChatSpeaker .speakerHoverArea {
+  display: flex;
+  align-items: baseline;
+  position: static;
+  min-inline-size: 0;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .ChatSpeaker .speakerAvatar {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: var(--sns-message-edge);
+  inline-size: var(--sns-avatar);
+  block-size: var(--sns-avatar);
+  margin: 0;
+  border-radius: var(--sns-round-avatar);
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .ChatSpeaker .speakerAvatar :is(.avatarHolder, img) {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .ChatSpeaker .speakerStatus {
+  position: absolute;
+  inset-block-start: calc(var(--sns-avatar) - 9px);
+  inset-inline-start: calc(var(--sns-message-edge) + var(--sns-avatar) - 9px);
+  z-index: 1;
+  inline-size: 9px;
+  block-size: 9px;
+  margin: 0;
+  border: 1px solid var(--sns-history-bg);
+  border-radius: 50%;
+}
+html[data-sns="social"] .chatWindow[data-sns-presence="false"] .ChatSpeaker .speakerStatus {
+  visibility: hidden;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .ChatSpeaker .speakerName {
+  min-inline-size: 0;
+  max-inline-size: none;
+  margin: 0;
+  color: var(--sns-message-text);
+  font-size: var(--sns-name-size, 14px);
+  font-weight: 650;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .ChatMessageBlock > .msg:not(.ChatMsgSlashEmote) {
+  position: relative;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  color: var(--sns-message-text);
+  font-size: var(--sns-text-size, 14px);
+  font-weight: var(--sns-weight, 400);
+  line-height: var(--sns-leading, 1.5);
+  overflow-wrap: anywhere;
+}
+html[data-sns="social"] .chatWindow[data-sns-grouped="true"] .ChatMessageBlock > .msg + .msg {
+  margin-block-start: var(--sns-gap);
+}
+html[data-sns="social"] .chatWindow[data-sns-grouped="false"] .ChatMessageBlock > .msg + .msg {
+  margin-block-start: var(--sns-between);
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .ChatMessageBlock > .msg:not(.ChatMsgSlashEmote) .msgText {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin-inline: 0;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .chatHistory a {
+  color: var(--soc-blue);
+  overflow-wrap: anywhere;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .chatHistory :is(pre, code) {
+  max-inline-size: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .ChatMessageBlock :is(.speakerTimeStamp, .FriendChatTimeStamp, .sns-msg-time) {
+  min-inline-size: 0;
+  color: var(--sns-time-color);
+  font-size: var(--sns-time-size, 11px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .ChatSpeaker .speakerTimeStamp {
+  flex: 0 0 auto;
+  max-inline-size: 44%;
+  align-self: baseline;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .ChatMessageBlock > .msg:not(.ChatMsgSlashEmote) :is(.FriendChatTimeStamp, .sns-msg-time) {
+  position: static;
+  inset: auto;
+  inline-size: auto !important;
+  order: 2;
+  align-self: end;
+  margin: 0;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  opacity: 1;
+}
+html[data-sns="social"] .chatWindow[data-sns-times="hidden"] .ChatMessageBlock :is(.speakerTimeStamp, .FriendChatTimeStamp, .sns-msg-time) {
+  display: none !important;
+}
+html[data-sns="social"] .chatWindow[data-sns-times="hover"] .ChatMessageBlock:not(:hover, :focus-within)
+  :is(.speakerTimeStamp, .FriendChatTimeStamp, .sns-msg-time) {
+  opacity: 0;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .ChatMessageBlock > .msg:not(.ChatMsgSlashEmote) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--sns-small-space);
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .ChatMessageBlock > .msg > :is(.msgText, :has(> .msgText)) {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .ChatMessageBlock > .msg > :is(.ChatMessageErrorSendingAlert, .ChatMessageErrorPermissionDeniedAlert) {
+  flex-basis: 100%;
+}
+html[data-sns="social"] .chatWindow[data-sns-mode="modern"] .ChatMessageBlock {
+  min-block-size: var(--sns-avatar);
+  padding-block: var(--sns-compact-space);
+  transition: background-color var(--sns-chat-transition);
+}
+html[data-sns="social"] .chatWindow[data-sns-mode="modern"] .ChatSpeaker .speakerAvatar {
+  inset-block-start: var(--sns-compact-space);
+}
+html[data-sns="social"] .chatWindow[data-sns-mode="modern"] .ChatSpeaker .speakerStatus {
+  inset-block-start: calc(var(--sns-compact-space) + var(--sns-avatar) - 9px);
+}
+html[data-sns="social"] .chatWindow[data-sns-mode="modern"][data-sns-avatar-align="center"] .ChatSpeaker .speakerAvatar {
+  inset-block: 0;
+  margin-block: auto;
+}
+html[data-sns="social"] .chatWindow[data-sns-mode="modern"][data-sns-avatar-align="center"] .ChatSpeaker .speakerStatus {
+  inset-block-start: calc(50% + var(--sns-avatar) / 2 - 9px);
+}
+html[data-sns="social"] .chatWindow[data-sns-mode="modern"][data-sns-compact-head="true"] .ChatMessageBlock > .ChatSpeaker {
+  margin-block-end: 0;
+}
+html[data-sns="social"] .chatWindow[data-sns-mode="modern"][data-sns-hover="true"] .ChatMessageBlock:is(:hover, :focus-within) {
+  background-color: color-mix(in srgb, var(--soc-hover) 50%, transparent);
+}
+html[data-sns="social"] .chatWindow[data-sns-mode="modern"][data-sns-own-highlight="true"] .ChatMessageBlock[data-sns-own] {
+  box-shadow: inset 2px 0 var(--soc-blue);
+}
+html[data-sns="social"] .chatWindow[data-sns-mode="modern"] .ChatMessageBlock > .msg:not(.ChatMsgSlashEmote) .sns-msg-time {
+  margin-inline-start: var(--sns-dense-space);
+}
+html[data-sns="social"] .chatWindow[data-sns-mode="modern"] .ChatMessageBlock > .ChatSpeaker + .msg .sns-msg-time {
+  display: none;
+}
+html[data-sns="social"] .chatWindow[data-sns-mode="bubble"] .ChatMessageBlock {
+  --sns-bubble-bg: var(--sns-incoming, #1b202a);
+  --sns-bubble-text: var(--sns-incoming-text, #f1f4f8);
+  --sns-bubble-start: 5px;
+  --sns-bubble-end: var(--sns-bubble-radius, 14px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+html[data-sns="social"] .chatWindow[data-sns-mode="bubble"] .ChatMessageBlock[data-sns-own] {
+  --sns-bubble-bg: var(--sns-outgoing, #163047);
+  --sns-bubble-text: var(--sns-outgoing-text, #f1f4f8);
+  --sns-bubble-start: var(--sns-bubble-radius, 14px);
+  --sns-bubble-end: 5px;
+  align-items: flex-end;
+  padding-inline: var(--sns-message-edge) calc(var(--sns-message-edge) + var(--sns-avatar-gutter));
+}
+html[data-sns="social"] .chatWindow[data-sns-mode="bubble"] .ChatMessageBlock[data-sns-own] .ChatSpeaker :is(.speakerAvatar, .speakerStatus) {
+  inset-inline-start: auto;
+  inset-inline-end: var(--sns-message-edge);
+}
+html[data-sns="social"] .chatWindow[data-sns-mode="bubble"] .ChatMessageBlock[data-sns-own] .ChatSpeaker .speakerStatus {
+  inset-inline-end: calc(var(--sns-message-edge) + var(--sns-avatar) - 9px);
+}
+html[data-sns="social"] .chatWindow[data-sns-mode="bubble"] .ChatMessageBlock > .ChatSpeaker {
+  max-inline-size: var(--sns-bubble-width, 72%);
+  padding-inline: var(--sns-bubble-x, 12px);
+}
+html[data-sns="social"] .chatWindow[data-sns-mode="bubble"] .ChatSpeaker .speakerName {
+  color: var(--soc-secondary);
+}
+html[data-sns="social"] .chatWindow[data-sns-mode="bubble"] .ChatSpeaker .speakerTimeStamp {
+  display: none;
+}
+html[data-sns="social"] .chatWindow[data-sns-mode="bubble"] .ChatMessageBlock > .ChatSpeaker:has(+ .msg:not(:has(.FriendChatTimeStamp, .sns-msg-time))) .speakerTimeStamp {
+  display: inline;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat="private"][data-sns-mode="bubble"][data-sns-own-avatar="false"] .ChatMessageBlock[data-sns-own] {
+  padding-inline-end: var(--sns-message-edge);
+}
+html[data-sns="social"] .chatWindow[data-sns-chat="private"][data-sns-mode="bubble"][data-sns-own-avatar="false"] .ChatMessageBlock[data-sns-own] .ChatSpeaker :is(.speakerAvatar, .speakerStatus) {
+  display: none;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat="private"][data-sns-mode="bubble"][data-sns-private-names="false"] .ChatMessageBlock:not([data-sns-own]) > .ChatSpeaker,
+html[data-sns="social"] .chatWindow[data-sns-chat="private"][data-sns-mode="bubble"][data-sns-own-name="false"] .ChatMessageBlock[data-sns-own] > .ChatSpeaker {
+  margin: 0;
+  padding: 0;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat="private"][data-sns-mode="bubble"][data-sns-private-names="false"] .ChatMessageBlock:not([data-sns-own]) .ChatSpeaker .speakerName,
+html[data-sns="social"] .chatWindow[data-sns-chat="private"][data-sns-mode="bubble"][data-sns-own-name="false"] .ChatMessageBlock[data-sns-own] .ChatSpeaker .speakerName {
+  display: none;
+}
+html[data-sns="social"] .chatWindow[data-sns-mode="bubble"] .ChatMessageBlock > .msg:not(.ChatMsgSlashEmote) {
+  inline-size: fit-content;
+  max-inline-size: var(--sns-bubble-width, 72%);
+  padding: var(--sns-bubble-y, 8px) var(--sns-bubble-x, 12px);
+  border: 1px solid var(--soc-line);
+  color: var(--sns-bubble-text);
+  background: color-mix(in srgb, var(--sns-bubble-bg) var(--sns-opacity, 100%), var(--sns-history-bg));
+  border-start-start-radius: var(--sns-bubble-radius, 14px);
+  border-start-end-radius: var(--sns-bubble-radius, 14px);
+  border-end-start-radius: var(--sns-bubble-start);
+  border-end-end-radius: var(--sns-bubble-end);
+  transition: background-color var(--sns-chat-transition);
+}
+html[data-sns="social"] .chatWindow[data-sns-mode="bubble"] .ChatMessageBlock > .msg :is(.FriendChatTimeStamp, .sns-msg-time) {
+  color: color-mix(in srgb, var(--sns-bubble-text) var(--sns-time-contrast, 70%), var(--sns-bubble-bg));
+}
+html[data-sns="social"] .chatWindow[data-sns-mode="bubble"][data-sns-grouped="true"] .ChatMessageBlock > .msg + .msg {
+  border-start-start-radius: var(--sns-bubble-start);
+  border-start-end-radius: var(--sns-bubble-end);
+}
+html[data-sns="social"] .chatWindow[data-sns-mode="bubble"][data-sns-time-position="bottom"]
+  .ChatMessageBlock > .msg > :is(.msgText, :has(> .msgText)) {
+  flex-basis: 100%;
+}
+html[data-sns="social"] .chatWindow[data-sns-mode="bubble"] .ChatMessageBlock.ChatMessageBlock_SuspiciousSender {
+  padding-block: var(--sns-small-space);
+  border-inline-start: 2px solid var(--soc-away);
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .ChatMessageBlock :is(.chatImage, .ChatLargeImageContainer_Image, .chatVideoContainer, .BBCodeResizableElement, video, iframe) {
+  max-inline-size: min(100%, 520px);
+  border-radius: 10px;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .ChatMessageBlock :is(.chatImage, .ChatLargeImageContainer_Image, video) {
+  max-block-size: min(320px, 50vh);
+  block-size: auto;
+  object-fit: contain;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .chatHistory .msg.serverMsg {
+  margin: var(--sns-space) 0;
+  padding: 0;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .chatHistory .serverMsg .msgText {
+  margin: 0;
+  color: var(--soc-secondary);
+  font-size: 12px;
+  text-align: center;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .chatHistory .msg.timeDivision {
+  align-items: center;
+  gap: var(--sns-small-space);
+  min-block-size: 18px;
+  block-size: auto;
+  margin: var(--sns-section-space) 0 var(--sns-space);
+  padding: 0;
+  color: var(--soc-secondary);
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 1.4;
+  text-align: center;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .timeDivision :is(.horizDivider, .preHorizDivider) {
+  flex: 1;
+  min-inline-size: 6px;
+  background: var(--soc-line);
+}
+html[data-sns="social"] .chatWindow[data-sns-separators="false"] .timeDivision :is(.horizDivider, .preHorizDivider) {
+  visibility: hidden;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .chatHistory .msg.timeDivision.new_messages {
+  color: var(--soc-blue);
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .timeDivision.new_messages :is(.horizDivider, .preHorizDivider) {
+  background: color-mix(in srgb, var(--soc-blue) 32%, transparent);
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .ScrollToBottomButton > span {
+  margin-block-end: var(--sns-small-space);
+  padding: var(--sns-dense-space) var(--sns-space);
+  border: 1px solid var(--soc-line);
+  border-radius: 14px;
+  background: var(--soc-raised);
+  color: var(--soc-text);
+  box-shadow: var(--soc-shadow);
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .ScrollToBottomButton.Hidden > span {
+  pointer-events: none;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .ScrollToBottomButton.Hidden { visibility: hidden; }
+html[data-sns="social"] .chatWindow[data-sns-chat] .ScrollToBottomButton:focus-visible > span {
+  outline: 2px solid var(--soc-blue);
+  outline-offset: -2px;
+}
+@media (max-width: 480px) {
+  html[data-sns="social"] .chatWindow[data-sns-chat] {
+    --sns-message-edge: 0px;
+    --sns-avatar-gutter: calc(var(--sns-avatar) + min(8px, var(--sns-avatar-gap, 12px)));
+  }
+  html[data-sns="social"] .chatWindow[data-sns-mode="bubble"] .ChatMessageBlock > :is(.ChatSpeaker, .msg:not(.ChatMsgSlashEmote)) {
+    max-inline-size: clamp(68%, var(--sns-bubble-width, 72%), 90%);
+  }
+}

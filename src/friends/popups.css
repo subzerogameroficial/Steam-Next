@@ -2,19 +2,107 @@ html[data-sns="social"] .sns-mode-panel {
   position: fixed;
   inset: auto;
   margin: 0;
-  width: 178px;
+  width: min(222px, calc(100vw - 16px));
 }
 .sns-mode-panel strong {
   display: block;
   color: var(--soc-secondary);
   font-size: 12px;
-  padding: 7px 9px;
+  padding: 7px 9px 2px;
 }
-html[data-sns="social"] .sns-choice {
+.sns-mode-hint {
+  margin: 0;
+  padding: 0 9px 8px;
+  color: var(--soc-secondary);
+  font-size: 11px;
+  line-height: 1.4;
+}
+html[data-sns="social"] .sns-mode-panel .sns-choice {
   width: 100%;
   text-align: left;
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 9px;
   font-size: 13px;
+}
+.sns-mode-preview {
+  display: grid;
+  flex: 0 0 36px;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid var(--soc-line);
+  border-radius: 6px;
+  background: var(--soc-bg);
+  box-sizing: border-box;
+}
+.sns-mode-preview > span {
+  height: 4px;
+  width: 100%;
+  border-radius: 3px;
+  background: var(--soc-secondary);
+}
+.sns-open-studio {
+  margin-block-start: 4px;
+  border-top: 1px solid var(--soc-line);
+}
+html[data-sns="social"] .sns-mode-panel[data-sns-studio-open] {
+  width: min(376px, calc(100vw - 16px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sns-studio {
+  display: grid;
+  gap: 4px;
+  padding: 4px;
+}
+.sns-studio :is(details, .sns-studio-field) {
+  min-inline-size: 0;
+}
+.sns-studio details {
+  margin-block: 4px;
+  border: 1px solid var(--soc-line);
+  border-radius: 8px;
+  background: var(--soc-base);
+}
+.sns-studio summary {
+  padding: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sns-studio-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-block-size: 34px;
+  padding: 4px 8px;
+  color: var(--soc-text);
+  font-size: 12px;
+  box-sizing: border-box;
+}
+.sns-studio-field > span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.sns-studio-field :is(select, input[type="number"], input[type="color"]) {
+  min-inline-size: 0;
+  max-inline-size: min(55%, 180px);
+  min-block-size: 26px;
+  color: var(--soc-text);
+  background: var(--soc-raised);
+  border: 1px solid var(--soc-line);
+  border-radius: 5px;
+}
+.sns-studio-field input[type="number"] { inline-size: 55px; }
+.sns-studio-field input[type="checkbox"] { accent-color: var(--soc-blue); }
+.sns-studio-reset { margin-block-start: 6px; }
+.sns-choice[data-mode="bubble"] .sns-mode-preview > span {
+  width: 66%;
+  height: 6px;
+}
+.sns-choice[data-mode="bubble"] .sns-mode-preview > span:last-child {
+  justify-self: end;
+  background: var(--soc-blue);
 }
 html[data-sns="social"] .sns-choice[aria-pressed="true"] {
   background: var(--soc-selected);

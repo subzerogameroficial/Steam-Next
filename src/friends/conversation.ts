@@ -1,33 +1,8 @@
 import { avatar, button, el, icon, preferences } from "./controls";
-import { availability, openProfile, prop, service } from "./native";
+import { availability, openProfile, prop } from "./native";
 import { reactive } from "../launcher/compatibility";
-
-function identify(block: Element) {
-  const id = prop(block, "messages")?.[0]?.unAccountID,
-    own = service()?.FriendStore?.self?.accountid;
-  if (typeof id === "number" && typeof own === "number")
-    block.toggleAttribute("data-sns-own", id === own);
-}
-function observeMessages(root: HTMLElement) {
-  const history = root.querySelector(".chatHistory");
-  if (!history) return;
-  history.querySelectorAll(".ChatMessageBlock").forEach(identify);
-  const observer = new MutationObserver((records) => {
-    for (const change of records)
-      for (const n of change.addedNodes) {
-        if (!(n instanceof Element)) continue;
-        if (n.matches(".ChatMessageBlock")) identify(n);
-        else n.querySelectorAll(".ChatMessageBlock").forEach(identify);
-      }
-  });
-  observer.observe(history, { subtree: true, childList: true });
-  return () => {
-    observer.disconnect();
-    history
-      .querySelectorAll("[data-sns-own]")
-      .forEach((el) => el.removeAttribute("data-sns-own"));
-  };
-}
+import { styleChat } from "./chat-preferences";
+import { enhanceHistory } from "./history";
 export function conversation(root: HTMLElement) {
   const header = root.querySelector<HTMLElement>(".chatHeader"),
     composer = root.querySelector<HTMLElement>(".chatEntry");
@@ -37,9 +12,18 @@ export function conversation(root: HTMLElement) {
   const group = view.IsChatRoom(),
     controls = el("div", "sns-chat-tools");
   const remove: (() => void)[] = [];
-  const markMessages = observeMessages(root);
+  const textarea = composer.querySelector<HTMLTextAreaElement>("textarea.chatTextarea");
+  if (textarea && !textarea.hasAttribute("placeholder")) {
+    const placeholder = "Escreva uma mensagem";
+    textarea.placeholder = placeholder;
+    remove.push(() => { if (textarea.placeholder === placeholder) textarea.removeAttribute("placeholder"); });
+  }
+  const markMessages = enhanceHistory(root);
   if (markMessages) remove.push(markMessages);
-  root.dataset.snsChat = group ? "group" : "private";
+  const scope = group ? "group" : "private";
+  root.dataset.snsChat = scope;
+  styleChat(root, scope);
+  remove.push(() => styleChat(root));
   if (group) {
     const actions = header.querySelector(".chatRoomGroupControls");
     if (actions) actions.append(controls);
@@ -190,7 +174,7 @@ export function conversation(root: HTMLElement) {
     else update();
     remove.push(() => placeholder.remove());
   }
-  controls.append(preferences());
+  controls.append(preferences(scope));
   return () => {
     remove.forEach((fn) => fn());
     controls.remove();

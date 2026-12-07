@@ -1,6 +1,6 @@
 import { applyTokens, clearTokens } from "../theme/tokens";
 import { key, readPrefs } from "../settings/preferences";
-import { readMode, prefKey } from "./controls";
+import { applyChatProfiles, chatPrefKey, legacyModeKey, refreshChatProfiles, styleChat } from "./chat-preferences";
 import { socialWindows } from "./runtime";
 import { nativeMenus } from "../menu/native";
 const html = document.documentElement;
@@ -19,7 +19,7 @@ if (social || popup || toast) {
     removeMenus = undefined;
     clearTokens(html);
     delete html.dataset.sns;
-    delete html.dataset.snsMode;
+    styleChat(html);
   }
   function sync() {
     if (
@@ -35,7 +35,7 @@ if (social || popup || toast) {
     applyTokens(html, p);
     html.dataset.snActive = "yes";
     html.dataset.sns = toast ? "toast" : "social";
-    html.dataset.snsMode = readMode();
+    applyChatProfiles();
     if (!toast && document.body) {
       if (popup) {
         html.style.setProperty(
@@ -53,7 +53,8 @@ if (social || popup || toast) {
       dispose = socialWindows();
   }
   const changed = (e: StorageEvent) => {
-    if (e.key === null || e.key === prefKey || e.key === key) sync();
+    if (e.key === null || e.key === chatPrefKey || e.key === legacyModeKey) refreshChatProfiles();
+    if (e.key === null || e.key === key) sync();
   };
   sync();
   document.addEventListener("DOMContentLoaded", sync, { once: true });

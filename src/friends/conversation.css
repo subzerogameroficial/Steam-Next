@@ -9,6 +9,13 @@ html[data-sns="social"] .ChatTab {
   border: 0 !important;
   box-shadow: none !important;
   transition: background var(--soc-motion);
+  min-inline-size: 0;
+}
+html[data-sns="social"] .ChatTab .labelHolder {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 html[data-sns="social"] .ChatTab:is(.Active, :hover) {
   background: var(--soc-hover) !important;
@@ -18,6 +25,7 @@ html[data-sns="social"] .ChatTab.Active {
 }
 html[data-sns="social"] .ChatTab .CloseButton {
   border-radius: 6px;
+  flex: none;
 }
 html[data-sns="social"] :is(.ChatTabUnread, .chatTabUnreadBadge) {
   border-radius: 12px;
@@ -27,6 +35,7 @@ html[data-sns="social"] .chatHeader {
   background: var(--soc-base) !important;
   border-bottom: 1px solid var(--soc-line);
   flex: none;
+  min-inline-size: 0;
 }
 html[data-sns="social"] .chatHeaderGradient {
   background: none !important;
@@ -42,6 +51,13 @@ html[data-sns="social"] .chatHeaderGradient {
   background: linear-gradient(105deg, var(--soc-raised), var(--soc-base) 70%);
   position: relative;
   z-index: 1;
+}
+html[data-sns="social"] .chatWindow[data-sns-compact-head="true"] .sns-private-head {
+  min-height: 48px;
+  padding-block: 4px;
+}
+html[data-sns="social"] .chatWindow[data-sns-presence="false"] .sns-person .sns-avatar::after {
+  visibility: hidden;
 }
 .sns-person {
   display: flex;
@@ -73,6 +89,10 @@ html[data-sns="social"] .chatHeaderGradient {
   align-items: center;
   gap: 3px;
   flex: none;
+}
+.sns-chat-tools .sns-btn:focus-visible {
+  outline: 2px solid var(--soc-blue);
+  outline-offset: -2px;
 }
 html[data-sns="social"] .chatRoomHeader {
   background: linear-gradient(
@@ -191,65 +211,6 @@ html[data-sns="social"]
   background: var(--soc-bg) !important;
   min-width: 0;
 }
-html[data-sns="social"] .chatHistory {
-  padding-inline: clamp(8px, 2vw, 28px);
-  box-sizing: border-box;
-}
-html[data-sns="social"] .ChatMessageBlock {
-  color: var(--soc-text);
-  padding: 5px 9px;
-  margin: 2px 0;
-  border-radius: 10px;
-  line-height: 1.45;
-  overflow-wrap: anywhere;
-}
-html[data-sns="social"] .ChatMessageBlock:hover {
-  background: var(--soc-base);
-}
-html[data-sns="social"] :is(.speakerName, .ChatSpeaker) {
-  font-weight: 650;
-}
-html[data-sns="social"]
-  :is(.speakerTimeStamp, .FriendChatTimeStamp, .FriendChatTypingNotification) {
-  font-size: 11px;
-  color: var(--soc-secondary);
-}
-html[data-sns="social"] :is(.msgText, .chatHistory .msg) {
-  color: var(--soc-text);
-}
-html[data-sns="social"] .chatHistory a {
-  color: var(--soc-blue);
-}
-html[data-sns="social"]
-  :is(.chatImage, .ChatLargeImageContainer_Image, .chatFileUploadPreview) {
-  border-radius: 9px;
-  max-width: 100%;
-}
-html[data-sns-mode="bubble"] .chatHistory .ChatMessageBlock {
-  width: fit-content;
-  min-width: min(135px, 100%);
-  max-width: 86%;
-  box-sizing: border-box;
-  background: var(--soc-raised);
-  border: 1px solid var(--soc-line);
-  margin: 5px auto 5px 0;
-  padding: 8px 12px;
-  border-radius: 14px 14px 14px 4px;
-}
-html[data-sns-mode="bubble"] .chatHistory .ChatMessageBlock[data-sns-own] {
-  margin-left: auto;
-  margin-right: 0;
-  background: var(--soc-selected);
-  border-radius: 14px 14px 4px 14px;
-}
-html[data-sns="social"] .msg.timeDivision {
-  color: var(--soc-secondary);
-  font-size: 11px;
-  background: transparent;
-}
-html[data-sns="social"] .msg.new_messages {
-  color: var(--soc-blue);
-}
 .sns-empty {
   pointer-events: none;
   position: absolute;
@@ -303,12 +264,16 @@ html[data-sns="social"] textarea.chatTextarea {
   color: var(--soc-text);
   min-width: 0;
   field-sizing: content;
-  max-height: min(150px, 30vh);
-  min-height: 29px;
-  line-height: 1.4;
-  padding: 5px;
+  max-height: min(144px, 30vh);
+  min-height: 34px;
+  line-height: var(--sns-leading, 1.5);
+  padding: 6px 8px;
+  font-family: var(--sns-message-font, inherit);
+  font-size: var(--sns-text-size, 14px);
+  overflow-y: auto;
   box-sizing: border-box;
 }
+html[data-sns="social"] textarea.chatTextarea::placeholder { color: var(--soc-secondary); opacity: .78; }
 html[data-sns="social"] .chatSubmitButton {
   background: transparent !important;
   color: var(--soc-secondary);
@@ -333,10 +298,12 @@ html[data-sns="social"] .chatUploadContainer {
 }
 /* A moldura reúne o formulário, as ferramentas de mídia e a voz, que são três nós nativos. */
 html[data-sns="social"] .chatWindow .chatEntry {
-  margin: 6px 9px 9px;
-  padding: 5px;
-  gap: 3px;
-  align-items: center;
+  margin: 6px 8px 8px;
+  padding: 6px;
+  gap: 4px;
+  align-items: flex-end;
+  min-block-size: 50px;
+  flex: none;
   background: var(--soc-surface) !important;
   border: 1px solid var(--soc-line);
   border-radius: 15px;
@@ -346,9 +313,9 @@ html[data-sns="social"] .chatWindow .chatEntry:focus-within {
 }
 html[data-sns="social"] .chatWindow .chatEntryControls {
   flex: 1 1 auto;
-  padding: 2px 3px 2px 6px;
-  min-height: 35px;
-  align-items: center;
+  padding: 0;
+  min-height: 36px;
+  align-items: flex-end;
   margin: 0;
   border: none !important;
   background: transparent !important;
@@ -374,7 +341,7 @@ html[data-sns="social"] .chatEntry :is(.chatSubmitButton, .VoiceToggle) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  align-self: center;
+  align-self: end;
   width: 34px;
   height: 34px;
   min-width: 32px;
@@ -399,7 +366,7 @@ html[data-sns="social"] .chatEntry :is(.chatSubmitButton, .VoiceToggle) svg {
   height: 19px;
 }
 html[data-sns="social"] .chatEntry .chatEntryActionsContainer {
-  align-self: center;
+  align-self: end;
   margin: 0;
 }
 html[data-sns="social"] .chatEntry .chatEntryActionsGroup {
@@ -452,9 +419,16 @@ html[data-sns="social"]
 }
 html[data-sns="social"]
   .chatEntry
-  .chatSubmitButton:has(.SVGIcon_Submit):enabled:not(.disabled) {
+  form button.chatSubmitButton[type="submit"]:enabled:not(.disabled) {
   background: var(--soc-blue) !important;
   color: var(--soc-bg);
+}
+html[data-sns="social"] .chatEntry form button.chatSubmitButton[type="submit"]:disabled {
+  opacity: .45;
+  cursor: default;
+}
+html[data-sns="social"] .chatEntry form button.chatSubmitButton[type="submit"]:enabled:not(.disabled):hover {
+  background: color-mix(in srgb, var(--soc-blue) 84%, var(--soc-text)) !important;
 }
 html[data-sns="social"] .chatEntry .chatFileUploadPreviewContainer {
   max-width: 100%;

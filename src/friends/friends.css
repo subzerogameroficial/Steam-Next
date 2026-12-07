@@ -2,6 +2,7 @@
 @import "../theme/base.css";
 @import "./directory.css";
 @import "./conversation.css";
+@import "./messages.css";
 @import "./popups.css";
 
 html[data-sns] {
