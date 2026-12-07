@@ -2,7 +2,7 @@
 
 ![Steam Next banner](docs/assets/banner.svg)
 
-[![Version 1.9.0 · Windows 10 and 11 · Millennium 3.6.3+](docs/assets/badges.svg)](../../releases/latest)
+[![Version 1.9.1 · Windows 10 and 11 · Millennium 3.6.3+](docs/assets/badges.svg)](../../releases/latest)
 
 [Português brasileiro](README.pt-BR.md) · [Download](../../releases/latest) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
@@ -71,7 +71,7 @@ Open **Steam Next Settings** from the library. Appearance, layout, launcher chro
 
 ## Changelog, contributions and credits
 
-**1.9.0** introduces Chat 4.0 and includes **Steam Next Setup 2.0.1**, which fixes repaint glitches in the installer controls. [Changelog](CHANGELOG.md)
+**1.9.1** aligns your Modern Chat messages to the right and received messages to the left. The release includes **Steam Next Setup 2.0.1**. [Changelog](CHANGELOG.md)
 
 Contributions and compatibility reports are welcome. [Development and testing](CONTRIBUTING.md) · [Third-party licenses](THIRD-PARTY-NOTICES.md)
 

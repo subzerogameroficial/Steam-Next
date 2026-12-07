@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.1
+
+- Modern Chat aligns your messages and avatar to the right and received messages to the left, preserving the existing typography, timestamps, and flat message rows.
+
 ## 1.9.0
 
 - Chat 4.0 rebuilds the presentation of private and group messages with aligned text and avatars in Modern Chat, and individual, content-sized bubbles in Bubble Chat.

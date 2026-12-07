@@ -2,7 +2,7 @@
 
 Abra **Aparência do chat → Chat Studio 4.0** no cabeçalho da conversa ou na lista de amigos. As mudanças aparecem enquanto a conversa está aberta. Pela lista de amigos, o modelo rápido é aplicado ao perfil global. Pelo cabeçalho, o modelo é aplicado ao tipo da conversa ativa.
 
-- **Modern Chat** usa uma coluna de texto e o cabeçalho nativo de cada grupo de mensagens, com nome e horário na mesma linha.
+- **Modern Chat** mantém as mensagens em linhas abertas, com as suas à direita e as recebidas à esquerda. Cada grupo mantém o cabeçalho nativo com nome e horário na mesma linha.
 - **Bubble Chat** aplica uma superfície a cada mensagem. Os avatares ficam do lado de fora e o horário fica ao lado do texto quando couber. Horários suplementares usam o timestamp do próprio componente da Steam.
 - Os perfis **Global**, **Privado** e **Grupo** podem ter seu próprio modelo, densidade e preferências. Um campo sem substituição acompanha o perfil global. Os presets incluem Modern Default, Modern Compact, Bubble Premium, Bubble Minimal e OLED Chat.
 

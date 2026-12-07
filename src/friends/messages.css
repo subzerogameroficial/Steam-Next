@@ -76,6 +76,9 @@ html[data-sns="social"] .chatWindow[data-sns-chat] .ChatMessageBlock {
 html[data-sns="social"] .chatWindow[data-sns-chat] .ChatMessageBlock:first-child {
   margin-block-start: 0;
 }
+html[data-sns="social"] .chatWindow[data-sns-chat] .ChatMessageBlock[data-sns-own] {
+  padding-inline: var(--sns-message-edge) calc(var(--sns-message-edge) + var(--sns-avatar-gutter));
+}
 html[data-sns="social"] .chatWindow[data-sns-chat] .ChatMessageBlock > .ChatSpeaker {
   position: static;
   min-inline-size: 0;
@@ -121,6 +124,14 @@ html[data-sns="social"] .chatWindow[data-sns-chat] .ChatSpeaker .speakerStatus {
   margin: 0;
   border: 1px solid var(--sns-history-bg);
   border-radius: 50%;
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .ChatMessageBlock[data-sns-own] .ChatSpeaker .speakerAvatar {
+  inset-inline-start: auto;
+  inset-inline-end: var(--sns-message-edge);
+}
+html[data-sns="social"] .chatWindow[data-sns-chat] .ChatMessageBlock[data-sns-own] .ChatSpeaker .speakerStatus {
+  inset-inline-start: auto;
+  inset-inline-end: calc(var(--sns-message-edge) + var(--sns-avatar) - 9px);
 }
 html[data-sns="social"] .chatWindow[data-sns-presence="false"] .ChatSpeaker .speakerStatus {
   visibility: hidden;
@@ -233,6 +244,13 @@ html[data-sns="social"] .chatWindow[data-sns-mode="modern"] .ChatMessageBlock {
   padding-block: var(--sns-compact-space);
   transition: background-color var(--sns-chat-transition);
 }
+html[data-sns="social"] .chatWindow[data-sns-mode="modern"] .ChatMessageBlock[data-sns-own]
+  :is(.ChatSpeaker .speaker, .msg:not(.ChatMsgSlashEmote)) {
+  flex-direction: row-reverse;
+}
+html[data-sns="social"] .chatWindow[data-sns-mode="modern"] .ChatMessageBlock[data-sns-own] .msgText {
+  text-align: end;
+}
 html[data-sns="social"] .chatWindow[data-sns-mode="modern"] .ChatSpeaker .speakerAvatar {
   inset-block-start: var(--sns-compact-space);
 }
@@ -253,6 +271,9 @@ html[data-sns="social"] .chatWindow[data-sns-mode="modern"][data-sns-hover="true
   background-color: color-mix(in srgb, var(--soc-hover) 50%, transparent);
 }
 html[data-sns="social"] .chatWindow[data-sns-mode="modern"][data-sns-own-highlight="true"] .ChatMessageBlock[data-sns-own] {
+  box-shadow: inset -2px 0 var(--soc-blue);
+}
+html[data-sns="social"] .chatWindow[data-sns-mode="modern"][data-sns-own-highlight="true"] .ChatMessageBlock[data-sns-own]:dir(rtl) {
   box-shadow: inset 2px 0 var(--soc-blue);
 }
 html[data-sns="social"] .chatWindow[data-sns-mode="modern"] .ChatMessageBlock > .msg:not(.ChatMsgSlashEmote) .sns-msg-time {
@@ -276,14 +297,6 @@ html[data-sns="social"] .chatWindow[data-sns-mode="bubble"] .ChatMessageBlock[da
   --sns-bubble-start: var(--sns-bubble-radius, 14px);
   --sns-bubble-end: 5px;
   align-items: flex-end;
-  padding-inline: var(--sns-message-edge) calc(var(--sns-message-edge) + var(--sns-avatar-gutter));
-}
-html[data-sns="social"] .chatWindow[data-sns-mode="bubble"] .ChatMessageBlock[data-sns-own] .ChatSpeaker :is(.speakerAvatar, .speakerStatus) {
-  inset-inline-start: auto;
-  inset-inline-end: var(--sns-message-edge);
-}
-html[data-sns="social"] .chatWindow[data-sns-mode="bubble"] .ChatMessageBlock[data-sns-own] .ChatSpeaker .speakerStatus {
-  inset-inline-end: calc(var(--sns-message-edge) + var(--sns-avatar) - 9px);
 }
 html[data-sns="social"] .chatWindow[data-sns-mode="bubble"] .ChatMessageBlock > .ChatSpeaker {
   max-inline-size: var(--sns-bubble-width, 72%);
