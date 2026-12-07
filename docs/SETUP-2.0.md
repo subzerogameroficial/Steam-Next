@@ -2,7 +2,7 @@
 
 O gerenciador Windows tem versão **2.0.1**. O pacote **1.9.2** inclui o tema atualizado. A interface está em português brasileiro.
 
-![Steam Next Setup 2.0 no Windows com uma pasta de teste](assets/setup-2.0.png)
+![Steam Next Setup no Windows com uma pasta de teste, Millennium detectado e o botão Instalar tema](assets/steam-next-windows-setup.png)
 
 A versão 2.0.1 corrige a duplicação de texto, as faixas pretas e os resíduos nas bordas ao redesenhar as opções. A correção foi conferida na janela visível do instalador no Windows 11.
 

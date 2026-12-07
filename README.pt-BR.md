@@ -1,64 +1,92 @@
-# Steam Next
+# Steam Next — Redesign moderno da interface Steam
 
-![Banner do Steam Next](docs/assets/banner.svg)
+![Marca Steam Next em um banner azul com crédito ao Millennium](docs/assets/banner.svg)
 
-[![Versão 1.9.2 · Windows 10 e 11 · Millennium 3.6.3+](docs/assets/badges.svg)](../../releases/latest)
+[![Steam Next v1.9.2 para Windows 10 e 11 com Millennium 3.6.3 ou posterior da série 3.x](docs/assets/badges.svg)](https://github.com/subzerogameroficial/Steam-Next/releases/latest)
 
-[English](README.md) · [Download](../../releases/latest) · [Histórico](CHANGELOG.md) · [Como contribuir](CONTRIBUTING.md)
+[Baixar última versão](https://github.com/subzerogameroficial/Steam-Next/releases/latest) · [Instalação](#instalação) · [Site oficial do projeto](https://subzerogameroficial.github.io/Steam-Next/pt-br/) · [Perguntas frequentes](#perguntas-frequentes) · [English](README.md)
 
-O Steam Next moderniza a interface desktop da Steam com o Millennium. A biblioteca, as páginas dos jogos, os downloads e os recursos sociais continuam dentro do cliente.
+**Steam Next é um tema de código aberto para o cliente Steam no Windows, desenvolvido com o Millennium.** Ele moderniza a Biblioteca, as páginas dos jogos, a navegação, os downloads e as conversas dentro do cliente que você já usa. O tema é gratuito e distribuído sob a [licença MIT](LICENSE).
 
-![Biblioteca Steam Next no cliente Windows com arte original de demonstração](docs/assets/library.png)
+## Antes e depois da biblioteca Steam
 
-*Captura feita no cliente Windows em execução. Os dados da conta e as artes dos jogos foram substituídos por conteúdo original de demonstração para esta imagem.*
-
-## Funcionalidades
-
-| Interface padrão | Steam Next |
+| Antes · Steam padrão | Depois · Steam Next |
 | --- | --- |
-| Início e prateleiras da biblioteca | Banner cinematográfico, jogos recentes, capas redimensionáveis, filtros inteligentes e volta à biblioteca clássica |
-| Página individual | Game Page 4.0 com arte integrada, feed em cartões e painéis responsivos |
-| Barras e menus do Windows | Cabeçalho e rodapé unificados, busca na biblioteca e na Loja, menus nativos conhecidos e bandeja compacta |
-| Downloads | Nova apresentação para gráfico, fila e métricas fornecidas pela Steam |
-| Amigos, grupos e conversas | Filtros de presença, Modern Chat e Bubble Chat redesenhados e Chat Studio com perfis para conversas privadas e grupos |
-| Personalização | Modern Library, Cinematic Mode, Compact Mode e OLED Black, além de cores, densidade, animações e desempenho |
+| ![Biblioteca padrão da Steam no Windows com lista de jogos à esquerda, novidades e prateleiras à direita](docs/assets/steam-library-default-before.webp) | ![Biblioteca Steam Next com banner cinematográfico, atalhos, cartões de conquistas e jogos recentes](docs/assets/steam-next-library-redesign.webp) |
+| A lista de jogos e a busca ficam à esquerda. Novidades e prateleiras ocupam a área principal. | A navegação agrupa os atalhos da biblioteca. O destaque reúne informações do jogo e ações como Jogar e Detalhes. |
 
-A Steam fornece os dados, as artes e as ações. Os campos e controles disponíveis variam conforme o cliente, a conta e o jogo.
+*As duas capturas foram feitas no cliente Windows. A primeira oculta dados da conta e conteúdo da biblioteca pessoal. A segunda usa artes originais e dados de demonstração.*
 
-## Requisitos e instalação
+## O que muda com o tema Steam Next
 
-Use Windows 10 a partir da compilação 17763, ou Windows 11, com o cliente Steam. O tema requer Millennium 3.6.3 ou posterior da série 3.x. A verificação local usou a Steam build **1794536281** e o Millennium **3.6.3**.
+Além das cores e barras que costumam mudar nas skins da Steam, o Steam Next reorganiza os atalhos, as páginas de jogos e os painéis sociais com os controles que a Steam já fornece.
 
-1. Instale o Millennium pela distribuição oficial e abra a Steam uma vez. [Instalação oficial do Millennium](https://docs.steambrew.app/users/getting-started/installation)
-2. Baixe **SteamNext-Setup.exe**. O **SteamNext.zip** também contém o instalador e o pacote offline. [Versões no GitHub](../../releases/latest)
-3. Confirme a pasta da Steam e clique em **Instalar tema**. O instalador pede autorização antes de fechar o cliente.
-4. Reabra a Steam e acesse **Biblioteca → Início**.
+| Área | Steam Next |
+| --- | --- |
+| Biblioteca Steam | Jogos em destaque, sessões recentes, capas redimensionáveis, busca, filtros, favoritos, coleções e acesso à biblioteca clássica |
+| Páginas dos jogos | Arte integrada, cartões de atividade e painéis responsivos para conquistas, DLCs e amigos |
+| Navegação do cliente | Cabeçalho e rodapé unificados, busca na Loja e biblioteca, menus contextuais compatíveis e bandeja compacta |
+| Downloads | Gráfico e fila redesenhados com métricas fornecidas pela Steam |
+| Amigos e Chat | Filtros de presença, Modern Chat, Bubble Chat e perfis independentes para conversas e grupos no Chat Studio |
+| Personalização | Biblioteca moderna, Modo cinematográfico, Modo compacto e Preto OLED, com ajustes de cores, densidade e animações |
 
-O instalador está sem assinatura Authenticode. Os hashes dos arquivos da release ficam em **SHA256SUMS.txt**.
+Os controles e dados disponíveis variam de acordo com a versão do cliente, a conta e o jogo. [Guia do Chat 4.0](docs/CHAT-4.0.md) · [Histórico de versões](CHANGELOG.md)
 
-## Atualizar, restaurar e desinstalar
+## Requisitos do Windows e do Millennium
 
-Abra **Steam Next** pelo menu Iniciar e selecione **Verificar atualizações**. O gerenciador consulta o GitHub Releases, pede sua aprovação antes de baixar e instalar, valida o SHA-256 do ZIP e verifica os arquivos do tema. Uma falha durante a instalação restaura a versão e a configuração anteriores. Notificações ao entrar no Windows e atualizações automáticas são opcionais. Baixe o EXE atual para atualizar o próprio gerenciador.
+- Steam desktop no Windows 10 a partir da compilação 17763, ou no Windows 11.
+- Millennium **3.6.3 ou posterior da série 3.x**, instalado no cliente Steam.
+- Permissão para alterar os arquivos do tema na pasta da Steam. O Setup usa o .NET Framework incluído no Windows.
 
-**Usar Steam padrão** restaura a aparência padrão e mantém o pacote instalado. **Desinstalar** remove o Steam Next e restaura a aparência padrão. Use **Mais ações → Restaurar backup** para voltar ao ponto de restauração quando disponível. [Guia do Setup 2.0](docs/SETUP-2.0.md)
+As atualizações do cliente podem mudar as partes da interface disponíveis ao Millennium.
 
-## Configurações e atalhos
+## Instalação
 
-Abra **Steam Next Settings** na biblioteca para ajustar aparência, layout, barras, densidade, desempenho e animações. Os controles de **Sistema** permitem exportar e importar as preferências em JSON e restaurar padrões. **Ctrl+K** abre a busca. **Ctrl+Alt+N** alterna a personalização enquanto o tema estiver selecionado no Millennium.
+1. Instale o Millennium pela [distribuição oficial](https://docs.steambrew.app/users/getting-started/installation). Abra a Steam uma vez para inicializar o Millennium.
+2. Baixe e execute **SteamNext-Setup.exe**. O **SteamNext.zip** contém o mesmo instalador e o pacote do tema para uso offline. [Última versão e checksums](https://github.com/subzerogameroficial/Steam-Next/releases/latest)
+3. Confirme a pasta que contém **steam.exe**. Selecione **Instalar tema** e confirme quando o Setup pedir para fechar a Steam.
+4. Reabra a Steam e entre em **Biblioteca → Início**. Se necessário, selecione **Steam Next** em **Millennium → Temas**.
 
-Na lista de amigos ou no cabeçalho da conversa, abra **Aparência do chat → Chat Studio 4.0** para configurar o modelo, a tipografia e a densidade. [Guia do Chat 4.0](docs/CHAT-4.0.md)
+![Instalador Steam Next para Windows com Steam e Millennium 3.6.3 detectados, pronto para instalar](docs/assets/steam-next-windows-setup.png)
 
-## Solução de problemas
+O instalador está sem assinatura Authenticode. O arquivo **SHA256SUMS.txt** da versão permite conferir o SHA-256 antes de executá-lo. [Guia do Setup 2.0](docs/SETUP-2.0.md)
 
-- **Pasta incorreta.** Selecione a pasta que contém **steam.exe**.
-- **Millennium ausente.** Confira a versão, use o instalador oficial e abra a Steam uma vez.
-- **Steam ou jogo em execução.** Feche o jogo e saia da Steam pela bandeja antes de repetir a instalação.
-- **Tema invisível.** Confira o tema selecionado no Millennium, a opção de personalização e o modo de biblioteca clássica.
-- **Arquivos modificados.** Guarde suas alterações separadamente antes de atualizar ou desinstalar.
-- **Problema após atualização da Steam.** Volte à aparência padrão e informe as versões da Steam, do Millennium e a área afetada.
+### Atualizar, restaurar e desinstalar
 
-## Roadmap, contribuição e créditos
+Abra **Steam Next** no menu Iniciar e clique em **Verificar atualizações**. O Setup consulta as versões no GitHub e valida o pacote e seus arquivos. Para atualizar o próprio gerenciador, baixe o EXE atual.
 
-Os próximos passos incluem ampliar a matriz de compatibilidade, adicionar traduções e automatizar verificações de interface. [Histórico de versões](CHANGELOG.md) · [Guia de contribuição](CONTRIBUTING.md) · [Licenças das dependências](THIRD-PARTY-NOTICES.md)
+Use **Usar Steam padrão** para restaurar a aparência original. **Desinstalar** remove o tema. Quando houver um ponto de restauração, **Mais ações → Restaurar backup** volta ao estado salvo. Seus jogos e o Millennium permanecem instalados.
 
-O Steam Next é um projeto comunitário não oficial, sem associação com a Valve. Steam e suas marcas pertencem a seus respectivos titulares. O tema é possível graças aos contribuidores do Steam Client Homebrew. [Millennium](https://github.com/SteamClientHomebrew/Millennium) · [Licença MIT](LICENSE)
+## Perguntas frequentes
+
+### Preciso abrir outro launcher para usar o Steam Next?
+
+Continue abrindo a Steam pelo atalho de sempre. O Millennium aplica o Steam Next dentro do cliente original, que continua gerenciando a biblioteca, a Loja, os downloads, os amigos e o chat.
+
+### O instalador já inclui o Millennium?
+
+O Millennium é um requisito instalado separadamente. O Setup detecta se ele está presente e aponta para a distribuição oficial quando necessário. [Instalação do Millennium](https://docs.steambrew.app/users/getting-started/installation)
+
+### O tema escuro tem um modo totalmente preto?
+
+Sim. Escolha **Preto OLED** em **Configurações → Aparência**. Amigos e Chat acompanham o modo de visualização, com prioridade para os ajustes que você definiu no Chat Studio.
+
+### A Steam ainda mostra a biblioteca antiga. Como volto ao tema?
+
+Confira se **Steam Next** está selecionado em **Millennium → Temas** e se a **Lista tradicional** está ativa. **Ctrl+Alt+N** alterna a interface personalizada. Use **Ctrl+K** para abrir a busca da biblioteca.
+
+### Como troco o idioma da Steam?
+
+No Steam Next, abra **Configurações → Sistema → Idioma da Steam**. O atalho abre o seletor original do cliente, com português do Brasil e os demais idiomas suportados pela Steam.
+
+### E se o Setup não encontrar a Steam?
+
+Escolha a pasta que contém **steam.exe**. Se o Setup pedir para fechar o cliente, saia dos jogos em execução e encerre a Steam pela bandeja antes de tentar de novo. [Solução de problemas do Setup](docs/SETUP-2.0.md)
+
+## Como contribuir com o Steam Next
+
+O [guia para contribuidores](CONTRIBUTING.md) explica como compilar e testar o tema. O projeto recebe relatos de compatibilidade, traduções, correções de acessibilidade e melhorias nos componentes nativos. Ao relatar um erro, inclua as versões do Windows, Steam, Millennium e Steam Next e os passos para reproduzir. Oculte dados da conta e mensagens privadas das capturas. [GitHub Issues](https://github.com/subzerogameroficial/Steam-Next/issues)
+
+O roadmap inclui ampliar a compatibilidade com Steam e Millennium, melhorar traduções e tornar os testes visuais reproduzíveis. [Histórico de versões](CHANGELOG.md) · [Licenças das dependências](THIRD-PARTY-NOTICES.md)
+
+O Steam Next é um projeto comunitário independente e sem associação com a Valve. Steam e suas marcas pertencem aos respectivos titulares. Obrigado aos contribuidores do Steam Client Homebrew pelo [Millennium](https://github.com/SteamClientHomebrew/Millennium). [Licença MIT](LICENSE)

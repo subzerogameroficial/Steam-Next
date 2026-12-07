@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /Steam-Next/
+
+Sitemap: https://subzerogameroficial.github.io/Steam-Next/sitemap.xml

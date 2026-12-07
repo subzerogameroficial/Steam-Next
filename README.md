@@ -1,78 +1,88 @@
-# Steam Next
+# Steam Next — Modern Steam UI Redesign & Client Overhaul
 
-![Steam Next banner](docs/assets/banner.svg)
+![Steam Next wordmark on a blue graphic banner with Millennium attribution](docs/assets/banner.svg)
 
-[![Version 1.9.2 · Windows 10 and 11 · Millennium 3.6.3+](docs/assets/badges.svg)](../../releases/latest)
+[![Steam Next v1.9.2 for Windows 10 and 11 with Millennium 3.6.3 or later in the 3.x series](docs/assets/badges.svg)](https://github.com/subzerogameroficial/Steam-Next/releases/latest)
 
-[Português brasileiro](README.pt-BR.md) · [Download](../../releases/latest) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+[Download the latest release](https://github.com/subzerogameroficial/Steam-Next/releases/latest) · [Install](#install) · [Project website](https://subzerogameroficial.github.io/Steam-Next/) · [FAQ](#faq) · [Português brasileiro](README.pt-BR.md)
 
-Steam Next is a complete visual overhaul of the Steam desktop client powered by Millennium. It modernizes the library, game pages, downloads and social surfaces inside the Steam client.
+**Steam Next is an open-source Steam theme for Windows, powered by Millennium.** It applies a modern Steam UI inside the original desktop client. Open Steam as usual to use the redesigned library, game pages, navigation, downloads, Friends, and Chat with your existing games and Steam account. Steam Next is free to use and released under the [MIT License](LICENSE).
 
-![Steam Next library in the Windows Steam client with original showcase art](docs/assets/library.png)
+## Before and after the Steam library redesign
 
-*Captured in the running Windows client. Account details and game art were replaced with original showcase content for this image.*
-
-## Features and comparison
-
-| Standard Steam | Steam Next |
+| Before · Standard Steam | After · Steam Next |
 | --- | --- |
-| Library home and shelves | Cinematic hero, recently played row, resizable covers, smart filters and a shortcut to the classic library |
-| Individual game pages | Game Page 4.0 with integrated artwork, editorial feed and news cards, and responsive side panels |
-| Desktop controls | Unified header and footer, library and Store search, and a consistent treatment of supported native menus |
-| Downloads and Windows tray | Restyled download queue and chart, live metrics supplied by Steam, and a compact tray menu |
-| Friends, groups and chat | Presence filters, redesigned Modern and Bubble chat layouts, and Chat Studio with private and group profiles |
-| Appearance | Modern Library, Cinematic Mode, Compact Mode and OLED Black, plus colors, density, motion and performance options |
+| ![Stock Steam library on Windows with a text list, news strip, and horizontal game shelves](docs/assets/steam-library-default-before.webp) | ![Steam Next library with a cinematic game banner, shortcuts, achievement cards, and a recently played row](docs/assets/steam-next-library-redesign.webp) |
+| Search and game list on the left, with news and shelves on the right. | Dedicated library navigation, game actions in the banner, and play history within reach. |
 
-The theme uses the Steam client’s library data, artwork, account features and native actions. Available cards and controls depend on the Steam build, title or account.
+*Both images were captured in the Windows client. The first hides account details and private library content. The second uses original demonstration artwork and data.*
 
-## Requirements
+## What this Millennium Steam theme changes
 
-- Windows 10 build 17763 or newer, or Windows 11, with the Steam desktop client.
-- Millennium 3.6.3 or newer in the 3.x series. Open Steam once after installing it. [Official Millennium installation](https://docs.steambrew.app/users/getting-started/installation)
-- Permission to change the theme files in the selected Steam folder. Setup uses the .NET Framework included with Windows.
+Conventional Steam skins often focus on colors and window chrome. Steam Next also reorganizes the library, game pages, and social panels around the controls already provided by Steam.
 
-The local release checks used Steam build **1794536281** and Millennium **3.6.3**. Client updates can change the native elements available to a theme.
+| Area | Steam Next |
+| --- | --- |
+| Steam library | Featured games, recent sessions, resizable covers, search, filters, favorites, collections, and a shortcut to the classic library |
+| Game pages | Integrated game artwork, activity cards, and responsive panels for achievements, add-ons, and friends |
+| Client navigation | Unified header and footer, Steam and Library search, compact tray menu, and a consistent style for supported context menus |
+| Downloads | Restyled graph and queue with live metrics from Steam |
+| Friends and Chat | Presence filters, Modern and Bubble layouts, and separate Chat Studio profiles for private chats and groups |
+| Steam customization | Modern, Cinematic, Compact, and OLED Black presets, with controls for density, color, and motion |
+
+The available controls and data depend on the version of Steam, the account, and the game. [Chat Studio guide](docs/CHAT-4.0.md) · [Changelog](CHANGELOG.md)
+
+## Windows and Millennium requirements
+
+- Steam desktop on Windows 10 build 17763 or newer, or Windows 11.
+- Millennium **3.6.3 or later in the 3.x series**, installed in the Steam client.
+- Permission to change theme files in the selected Steam folder. Setup uses the .NET Framework included with Windows.
+
+Steam client updates can change the parts of the interface available to Millennium.
 
 ## Install
 
-1. Install Millennium from its official Windows distribution and open Steam once.
-2. Download and run **SteamNext-Setup.exe**. **SteamNext.zip** includes the same installer and the offline theme payload. [GitHub Releases](../../releases/latest)
-3. Confirm the detected Steam folder and select **Instalar tema** (Install theme). Setup offers to close Steam before changing the theme.
-4. Reopen Steam and go to **Library → Home**.
+1. Install Millennium using its [official Windows instructions](https://docs.steambrew.app/users/getting-started/installation). Open Steam once so Millennium can initialize.
+2. Download **SteamNext-Setup.exe** and run it. Choose **SteamNext.zip** for the offline bundle with the same installer and the theme payload. [Latest release and checksums](https://github.com/subzerogameroficial/Steam-Next/releases/latest)
+3. Confirm the folder containing **steam.exe**. Select **Instalar tema** (Install theme) and confirm when Setup asks to close Steam.
+4. Reopen Steam and open **Library → Home**. If needed, select **Steam Next** in **Millennium → Themes**.
 
-The installer is unsigned. **SHA256SUMS.txt** contains the release file hashes.
+![Steam Next Windows installer detecting the Steam folder and Millennium 3.6.3, ready to install the theme](docs/assets/steam-next-windows-setup.png)
 
-## Update, restore or uninstall
+Setup is unsigned. The release includes **SHA256SUMS.txt** so you can compare the SHA-256 checksum of the installer before running it. The Setup interface is in Brazilian Portuguese. [Windows Setup guide](docs/SETUP-2.0.md)
 
-Open **Steam Next** from the Windows Start menu and select **Verificar atualizações** (Check for updates). The manager checks GitHub Releases, asks for approval, verifies the ZIP against GitHub’s SHA-256, then validates each theme file. A failed transaction restores the previous package and configuration. Sign-in notifications and automatic updates are opt-in. Download the current EXE to upgrade the manager itself.
+### Update, restore, or uninstall
 
-Choose **Usar Steam padrão** (Use Steam default) to restore the stock appearance while keeping Steam Next available. Choose **Desinstalar** (Uninstall) to remove Steam Next and restore the stock appearance. **Mais ações → Restaurar backup** restores the local checkpoint if available. Millennium and games remain installed. [Setup 2.0 guide in Brazilian Portuguese](docs/SETUP-2.0.md)
+Open **Steam Next** from the Windows Start menu and choose **Verificar atualizações** (Check for updates). Setup uses the release on GitHub and validates the downloaded archive and theme files. To update the manager itself, download the latest EXE.
 
-## Settings
+Select **Usar Steam padrão** (Use Steam default) to return to the default appearance. Choose **Desinstalar** (Uninstall) to remove the theme. When a checkpoint is available, **Mais ações → Restaurar backup** restores it. Your games and Millennium remain installed.
 
-Open **Steam Next Settings** from the library. Appearance, layout, launcher chrome, animations and performance settings are applied independently. The **System** panel exports and imports library preferences as JSON. **Ctrl+K** searches the library. **Ctrl+Alt+N** toggles customization while the theme is selected in Millennium.
+## FAQ
 
-## Troubleshooting
+### Does Steam Next replace the Steam launcher?
 
-| Symptom | What to check |
-| --- | --- |
-| Steam folder was not found | Browse to the folder containing **steam.exe**. |
-| Millennium was not detected | Open Steam after the official installation and verify the Millennium version. |
-| Steam remains open or a game is running | Exit the game and close Steam from the notification area before retrying. |
-| Steam shows its standard layout | Select Steam Next in Millennium’s **Themes** page and reopen Library. Check **Classic library** and the customization toggle. |
-| Setup reports unexpected or changed files | Save local customizations separately before replacing the theme. |
-| A Steam update changes a surface | Switch to the default appearance from the manager or Millennium. Include both versions and the affected surface in an issue. |
+Open your existing Steam desktop app. Millennium applies Steam Next inside that app, while Steam handles your library, Store, downloads, friends list, and conversations.
 
-## Roadmap
+### Does the Steam Next installer include Millennium?
 
-- Expand compatibility coverage across Steam and Millennium versions.
-- Add more installer and theme translations.
-- Improve reproducible UI checks for native client surfaces.
+Millennium is a separate prerequisite. Setup detects it and links to the official installer when needed. [Millennium installation](https://docs.steambrew.app/users/getting-started/installation)
 
-## Changelog, contributions and credits
+### Is this a Steam dark theme? Does it have a true-black option?
 
-**1.9.2** fixes the Compact Mode carousel, applies the appearance modes to Friends and Chat, and adds a shortcut to Steam’s language settings. The release includes **Steam Next Setup 2.0.1**. [Changelog](CHANGELOG.md)
+Yes. Choose the **OLED Black** appearance mode for black surfaces. Friends and Chat follow the selected appearance mode, with explicit Chat Studio settings taking precedence.
 
-Contributions and compatibility reports are welcome. [Development and testing](CONTRIBUTING.md) · [Third-party licenses](THIRD-PARTY-NOTICES.md)
+### Why does Steam still show its standard library?
 
-Steam Next is an unofficial community project with no affiliation with Valve. Steam and its associated marks belong to their respective owners. The project is based on the work of the Steam Client Homebrew contributors. [Millennium](https://github.com/SteamClientHomebrew/Millennium) · [MIT License](LICENSE)
+Open **Millennium → Themes** and make sure **Steam Next** is selected. In the Library, check whether **Classic library** is active. **Ctrl+Alt+N** toggles the redesigned interface. **Ctrl+K** opens the library search.
+
+### What should I do if Setup cannot detect Steam?
+
+Choose the folder containing **steam.exe**. If Setup asks you to close Steam, quit any running game and exit Steam from the Windows notification area before retrying. [Setup troubleshooting](docs/SETUP-2.0.md)
+
+## Contribute to Steam Next
+
+Start with the [contribution guide](CONTRIBUTING.md) to build and test the theme. Compatibility reports, translations, accessibility fixes, and improvements to native Steam surfaces are welcome. For a bug report, include your Windows, Steam, Millennium, and Steam Next versions and steps to reproduce it. Redact account details and private messages from screenshots. [GitHub Issues](https://github.com/subzerogameroficial/Steam-Next/issues)
+
+The roadmap includes broader Steam and Millennium compatibility, more translations, and repeatable visual checks. [Changelog](CHANGELOG.md) · [Third-party notices](THIRD-PARTY-NOTICES.md)
+
+Steam Next is an independent community project with no affiliation with Valve. Steam and the associated marks belong to their respective owners. Thanks to the Steam Client Homebrew contributors for [Millennium](https://github.com/SteamClientHomebrew/Millennium). [MIT License](LICENSE)
