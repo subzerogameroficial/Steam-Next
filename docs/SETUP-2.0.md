@@ -1,8 +1,10 @@
 # Steam Next Setup 2.0
 
-O gerenciador Windows tem versão **2.0.0**. A versão do tema incluído é **1.8.1**. A interface está em português brasileiro.
+O gerenciador Windows tem versão **2.0.1**. A versão do tema incluído é **1.9.0**. A interface está em português brasileiro.
 
 ![Steam Next Setup 2.0 no Windows com uma pasta de teste](assets/setup-2.0.png)
+
+A versão 2.0.1 corrige a duplicação de texto, as faixas pretas e os resíduos nas bordas ao redesenhar as opções. A correção foi conferida na janela visível do instalador no Windows 11.
 
 A janela principal ajusta suas dimensões à área de trabalho na abertura e mantém esse tamanho durante o uso. Arraste a barra de título para mover a janela. Os controles **Minimizar** e **Fechar** ficam disponíveis. **Maximizar** aparece desativado. Em telas menores, role a área de conteúdo para acessar as opções avançadas.
 
@@ -40,6 +42,8 @@ npm.cmd test
 ```
 
 O script compila a interface, valida o pacote, executa os testes de manutenção e gera `dist/SteamNext-Setup.exe`, `dist/SteamNext.zip` e `dist/SHA256SUMS.txt`. `-CaptureUi` gera também quatro PNGs em `dist/capturas/`. O CI existente chama o mesmo script. Para gerar o ZIP de código a partir de uma tag, execute em um checkout que corresponda à tag oficial do tema e passe `-SourceRef vX.Y.Z`.
+
+Use `-OutputDirectory dist/setup-2.0.1 -VersionedInstaller` para gerar o EXE com a versão no nome e manter builds anteriores separados.
 
 ## Validação e limites
 

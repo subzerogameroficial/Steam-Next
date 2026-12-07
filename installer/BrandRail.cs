@@ -5,18 +5,21 @@ using System.Windows.Forms;
 
 namespace SteamNext.Setup
 {
-    internal sealed class BrandRail : Panel
+    internal sealed class BrandRail : Panel, ISetupBackdrop
     {
         private Bitmap backdrop;
 
         internal BrandRail()
         {
             BackColor = Palette.Rail;
-            DoubleBuffered = true;
+            SetStyle(SetupPaint.NativeBuffer, false);
+            SetStyle(SetupPaint.OwnerPaint, true);
             ResizeRedraw = true;
         }
 
-        protected override void OnPaintBackground(PaintEventArgs e)
+        protected override void OnPaint(PaintEventArgs e) { PaintBackdrop(e.Graphics); }
+
+        public void PaintBackdrop(Graphics graphics)
         {
             if (Width < 3 || Height < 3) return;
             if (backdrop == null || backdrop.Size != ClientSize)
@@ -25,7 +28,7 @@ namespace SteamNext.Setup
                 backdrop = new Bitmap(Width, Height);
                 using (var g = Graphics.FromImage(backdrop)) PaintArt(g);
             }
-            e.Graphics.DrawImageUnscaled(backdrop, 0, 0);
+            graphics.DrawImage(backdrop, ClientRectangle, ClientRectangle, GraphicsUnit.Pixel);
         }
 
         private void PaintArt(Graphics g)

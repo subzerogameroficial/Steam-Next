@@ -65,7 +65,7 @@ namespace SteamNext.Setup
         }
     }
 
-    internal sealed class SetupCaption : Panel
+    internal sealed class SetupCaption : Panel, ISetupBackdrop
     {
         private readonly Form window;
         private Point? grab;
@@ -75,7 +75,8 @@ namespace SteamNext.Setup
             this.window = window;
             Height = 49;
             Dock = DockStyle.Top;
-            DoubleBuffered = true;
+            SetStyle(SetupPaint.NativeBuffer, false);
+            SetStyle(SetupPaint.OwnerPaint, true);
             ResizeRedraw = true;
             BackColor = Palette.Background;
 
@@ -84,9 +85,9 @@ namespace SteamNext.Setup
             title.Location = new Point(55, 1);
             title.Size = new Size(310, 46);
 
-            var actions = new FlowLayoutPanel {
+            var actions = new SetupFlow {
                 Dock = DockStyle.Right, FlowDirection = FlowDirection.LeftToRight, WrapContents = false,
-                BackColor = Color.Transparent, Padding = new Padding(0, 3, 6, 0), Width = 150
+                BackColor = Palette.Background, Padding = new Padding(0, 3, 6, 0), Width = 150
             };
             actions.Controls.Add(new CaptionButton(SetupGlyph.Minimize, "Minimizar", () => window.WindowState = FormWindowState.Minimized));
             actions.Controls.Add(new CaptionButton(SetupGlyph.Maximize, "Maximizar (desativado)") { Enabled = false, TabStop = false });
@@ -101,12 +102,15 @@ namespace SteamNext.Setup
             }
         }
 
-        protected override void OnPaintBackground(PaintEventArgs e)
+        protected override void OnPaint(PaintEventArgs e) { PaintBackdrop(e.Graphics); }
+
+        public void PaintBackdrop(Graphics graphics)
         {
+            if (Width <= 0 || Height <= 0) return;
             using (var brush = new LinearGradientBrush(ClientRectangle, Color.FromArgb(20, 46, 73), Palette.Background, 0f))
-                e.Graphics.FillRectangle(brush, ClientRectangle);
+                graphics.FillRectangle(brush, ClientRectangle);
             using (var line = new Pen(Palette.Border))
-                e.Graphics.DrawLine(line, 0, Height - 1, Width, Height - 1);
+                graphics.DrawLine(line, 0, Height - 1, Width, Height - 1);
         }
 
         private void BeginDrag(object sender, MouseEventArgs e)
@@ -148,31 +152,34 @@ namespace SteamNext.Setup
                 Margin = new Padding(2, 0, 2, 0);
                 FlatStyle = FlatStyle.Flat;
                 FlatAppearance.BorderSize = 0;
-                SetStyle(ControlStyles.SupportsTransparentBackColor | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint, true);
-                BackColor = Color.Transparent;
+                SetStyle(SetupPaint.NativeBuffer, false);
+                SetStyle(SetupPaint.OwnerPaint, true);
+                BackColor = Palette.Background;
                 if (click != null) Click += (s, e) => click();
             }
 
             protected override void OnMouseEnter(EventArgs e) { base.OnMouseEnter(e); hover = true; Invalidate(); }
             protected override void OnMouseLeave(EventArgs e) { base.OnMouseLeave(e); hover = false; Invalidate(); }
 
-            protected override void OnPaint(PaintEventArgs e)
+            protected override void OnPaint(PaintEventArgs e) { SetupPaint.Draw(this, e.Graphics, DrawFace); }
+
+            private void DrawFace(Graphics graphics)
             {
-                e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+                graphics.SmoothingMode = SmoothingMode.AntiAlias;
                 using (var shape = Palette.Rounded(Rectangle.Inflate(ClientRectangle, -2, -4), 8))
                 {
                     if (Enabled && (hover || Focused))
                     {
                         using (var fill = new SolidBrush(icon == SetupGlyph.Close && hover ? Color.FromArgb(159, 43, 62) : Palette.Hover))
-                            e.Graphics.FillPath(fill, shape);
+                            graphics.FillPath(fill, shape);
                     }
                     if (Focused && ShowFocusCues)
                     {
-                        using (var focus = new Pen(Palette.Cyan)) e.Graphics.DrawPath(focus, shape);
+                        using (var focus = new Pen(Palette.Cyan)) graphics.DrawPath(focus, shape);
                     }
                 }
                 var color = Enabled ? Palette.Text : Palette.Disabled;
-                Glyphs.Draw(e.Graphics, icon, new RectangleF((Width - 18) / 2f, (Height - 18) / 2f, 18, 18), color);
+                Glyphs.Draw(graphics, icon, new RectangleF((Width - 18) / 2f, (Height - 18) / 2f, 18, 18), color);
             }
         }
     }

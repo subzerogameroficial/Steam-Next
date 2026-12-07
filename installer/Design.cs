@@ -24,9 +24,9 @@ namespace SteamNext.Setup
 
         internal static Label Label(string value, float size = 10, bool strong = false, Color? color = null)
         {
-            return new Label {
+            return new SetupLabel {
                 Text = value, ForeColor = color ?? Text, Font = new Font("Segoe UI", size, strong ? FontStyle.Bold : FontStyle.Regular),
-                TextAlign = ContentAlignment.MiddleLeft, AutoEllipsis = false, BackColor = Color.Transparent
+                TextAlign = ContentAlignment.MiddleLeft, AutoEllipsis = false, BackColor = Background
             };
         }
 
@@ -81,25 +81,28 @@ namespace SteamNext.Setup
         }
     }
 
-    internal class SurfaceCard : Panel
+    internal class SurfaceCard : Panel, ISetupBackdrop
     {
         internal bool Gradient;
         internal bool Bare;
+        internal bool InheritBackdrop;
         internal Color? Accent;
         internal SurfaceCard()
         {
-            DoubleBuffered = true;
-            SetStyle(ControlStyles.SupportsTransparentBackColor, true);
+            SetStyle(SetupPaint.NativeBuffer, false);
+            SetStyle(SetupPaint.OwnerPaint, true);
             BackColor = Palette.Background;
             ResizeRedraw = true;
         }
 
-        protected override void OnPaintBackground(PaintEventArgs e)
+        protected override void OnPaint(PaintEventArgs e) { PaintBackdrop(e.Graphics); }
+
+        public void PaintBackdrop(Graphics graphics)
         {
-            if (BackColor == Color.Transparent) base.OnPaintBackground(e);
-            else e.Graphics.Clear(BackColor);
+            if (InheritBackdrop) SetupPaint.Backdrop(this, graphics);
+            else SetupPaint.Fill(graphics, ClientRectangle, BackColor);
             if (Bare || Width < 3 || Height < 3) return;
-            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            graphics.SmoothingMode = SmoothingMode.AntiAlias;
             var bounds = Rectangle.Inflate(ClientRectangle, -1, -1);
             using (var shape = Palette.Rounded(bounds, 13))
             using (Brush brush = Gradient || Accent.HasValue
@@ -108,8 +111,8 @@ namespace SteamNext.Setup
                 : new SolidBrush(Palette.Surface))
             using (var border = new Pen(Accent.HasValue ? Color.FromArgb(130, Accent.Value) : Palette.Border))
             {
-                e.Graphics.FillPath(brush, shape);
-                e.Graphics.DrawPath(border, shape);
+                graphics.FillPath(brush, shape);
+                graphics.DrawPath(border, shape);
             }
         }
     }
@@ -136,8 +139,9 @@ namespace SteamNext.Setup
             Height = 38;
             Margin = new Padding(0, 0, 8, 7);
             Padding = new Padding(13, 0, 13, 0);
-            SetStyle(ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw | ControlStyles.SupportsTransparentBackColor, true);
-            BackColor = Color.Transparent;
+            SetStyle(SetupPaint.NativeBuffer, false);
+            SetStyle(SetupPaint.OwnerPaint, true);
+            BackColor = Palette.Background;
         }
 
         protected override void OnMouseEnter(EventArgs e) { base.OnMouseEnter(e); hover = true; Invalidate(); }
@@ -145,11 +149,13 @@ namespace SteamNext.Setup
         protected override void OnGotFocus(EventArgs e) { base.OnGotFocus(e); Invalidate(); }
         protected override void OnLostFocus(EventArgs e) { base.OnLostFocus(e); Invalidate(); }
 
-        protected override void OnPaint(PaintEventArgs e)
+        protected override void OnPaint(PaintEventArgs e) { SetupPaint.Draw(this, e.Graphics, DrawFace); }
+
+        private void DrawFace(Graphics graphics)
         {
-            if (Width < 3 || Height < 3) return;
-            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-            var r = Rectangle.Inflate(ClientRectangle, -1, -1);
+            if (Width < 4 || Height < 4) return;
+            graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            var r = new Rectangle(1, 1, Width - 3, Height - 3);
             Color fill = !Enabled ? Palette.Surface : Primary ? (hover ? Color.FromArgb(21, 164, 245) : Color.FromArgb(7, 127, 234)) :
                 hover ? Palette.Hover : Palette.Raised;
             Color ink = !Enabled ? Palette.Disabled : Destructive ? Palette.Red : Palette.Text;
@@ -157,20 +163,20 @@ namespace SteamNext.Setup
             using (var bg = new LinearGradientBrush(r, fill, Primary && Enabled ? Color.FromArgb(8, 71, 190) : Color.FromArgb(13, 29, 46), 62f))
             using (var stroke = new Pen(Focused && ShowFocusCues ? Palette.Cyan : Primary && Enabled ? Palette.Blue : Palette.Border, Primary && Enabled ? 1.6f : 1f))
             {
-                e.Graphics.FillPath(bg, path);
-                e.Graphics.DrawPath(stroke, path);
+                graphics.FillPath(bg, path);
+                graphics.DrawPath(stroke, path);
             }
             const int iconWidth = 18, gap = 9, gutter = 11;
             var flags = TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding;
             var iconSpace = Glyph == SetupGlyph.None ? 0 : iconWidth + gap;
             var endSpace = EndGlyph == SetupGlyph.None ? 0 : iconWidth + gap;
-            var textWidth = TextRenderer.MeasureText(e.Graphics, Text, Font, new Size(32767, Height), flags).Width + 2;
+            var textWidth = TextRenderer.MeasureText(graphics, Text, Font, new Size(32767, Height), flags).Width + 2;
             var used = Math.Min(Width - gutter * 2 - endSpace, textWidth + iconSpace);
             var start = AlignLeft ? gutter : Math.Max(gutter, (Width - used) / 2);
             var label = new Rectangle(start + iconSpace, 0, Math.Max(1, Width - start - iconSpace - gutter - endSpace), Height);
-            Glyphs.Draw(e.Graphics, Glyph, new RectangleF(start, (Height - iconWidth) / 2f, iconWidth, iconWidth), ink);
-            Glyphs.Draw(e.Graphics, EndGlyph, new RectangleF(Width - gutter - iconWidth, (Height - iconWidth) / 2f, iconWidth, iconWidth), ink);
-            TextRenderer.DrawText(e.Graphics, Text, Font, label, ink, flags | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+            Glyphs.Draw(graphics, Glyph, new RectangleF(start, (Height - iconWidth) / 2f, iconWidth, iconWidth), ink);
+            Glyphs.Draw(graphics, EndGlyph, new RectangleF(Width - gutter - iconWidth, (Height - iconWidth) / 2f, iconWidth, iconWidth), ink);
+            TextRenderer.DrawText(graphics, Text, Font, label, ink, flags | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
         }
     }
 }

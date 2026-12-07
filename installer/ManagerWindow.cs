@@ -34,7 +34,7 @@ namespace SteamNext.Setup
         {
             this.uninstallMode = uninstallMode;
             options = initialOptions ?? SetupOptions.Read();
-            Text = "Steam Next Setup 2.0";
+            Text = "Steam Next Setup " + BuildInfo.SetupVersion;
             Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
             Font = new Font("Segoe UI", 10f);
             BackColor = Palette.Background;
@@ -47,7 +47,7 @@ namespace SteamNext.Setup
             page = new Panel { Dock = DockStyle.Fill, AutoScroll = true, BackColor = Palette.Background,
                 Padding = new Padding(19, 13, 19, 3) };
             var rail = new BrandRail { Dock = DockStyle.Left, Width = 283 };
-            var footer = new TableLayoutPanel { Dock = DockStyle.Bottom, Height = 30, ColumnCount = 3,
+            var footer = new SetupTable { Dock = DockStyle.Bottom, Height = 30, ColumnCount = 3,
                 Padding = new Padding(17, 0, 17, 0), BackColor = Palette.Background };
             footer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             footer.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
@@ -90,7 +90,7 @@ namespace SteamNext.Setup
             Stretch(title, hero, 5);
             var subtitle = Place(hero, Palette.Label("Instale, gerencie e personalize o tema da Steam com facilidade.", 11.5f, false, Palette.Muted), 7, 49, 550, 27);
             Stretch(subtitle, hero, 5);
-            var statuses = Place(hero, new TableLayoutPanel { ColumnCount = 3, RowCount = 1, BackColor = Color.Transparent }, 0, 87, 530, 44);
+            var statuses = Place(hero, new SetupTable { ColumnCount = 3, RowCount = 1, BackColor = Palette.Background }, 0, 87, 530, 44);
             Stretch(statuses, hero, 0);
             var icons = new[] { SetupGlyph.Steam, SetupGlyph.Millennium, SetupGlyph.Brand };
             var weights = new[] { 27, 34, 39 };
@@ -105,7 +105,7 @@ namespace SteamNext.Setup
             var folderIcon = Place(folder, new GlyphView(SetupGlyph.Folder) { Tile = true }, 15, 15, 43, 43);
             var folderTitle = Place(folder, Palette.Label("Pasta da Steam", 11.5f, true), 68, 11, 220, 25);
             hint = Place(folder, Palette.Label("", 9, false, Palette.Muted), 68, 34, 235, 23);
-            var frame = Place(folder, new SurfaceCard { BackColor = Color.Transparent }, 310, 16, 300, 39);
+            var frame = Place(folder, new SurfaceCard { InheritBackdrop = true }, 310, 16, 300, 39);
             browse = Place(folder, new ActionButton("Procurar", Browse) { Glyph = SetupGlyph.Folder }, 622, 16, 125, 39);
             folder.Resize += (s, e) =>
             {
@@ -127,7 +127,7 @@ namespace SteamNext.Setup
             steamStatus = Requirement(requirements, SetupGlyph.Steam, 45);
             framework = Requirement(requirements, SetupGlyph.Millennium, 76);
             theme = Requirement(requirements, SetupGlyph.Brand, 107);
-            statebox = Place(requirements, new SurfaceCard { BackColor = Color.Transparent, Accent = Palette.Green }, 390, 38, 360, 101);
+            statebox = Place(requirements, new SurfaceCard { InheritBackdrop = true, Accent = Palette.Green }, 390, 38, 360, 101);
             var stateIcon = Place(statebox, new GlyphView(SetupGlyph.Millennium) { ForeColor = Palette.Green }, 13, 13, 39, 39);
             heading = Place(statebox, Palette.Label("", 11.5f, true), 65, 8, 245, 25);
             detail = Place(statebox, Palette.Label("", 9, false, Palette.Muted), 65, 34, 245, 54);
@@ -150,7 +150,7 @@ namespace SteamNext.Setup
 
             var actions = Card(91);
             actions.Bare = true;
-            var row = Place(actions, new FlowLayoutPanel { BackColor = Color.Transparent, WrapContents = true }, 0, 0, 740, 105);
+            var row = Place(actions, new SetupFlow { BackColor = Palette.Background, WrapContents = true }, 0, 0, 740, 105);
             primary = AddAction(row, "Instalar tema", SetupGlyph.Download, (s, e) => PrimaryAction(), true);
             update = AddAction(row, "Verificar atualizações", SetupGlyph.Refresh, (s, e) => CheckUpdates(false));
             stock = AddAction(row, "Usar Steam padrão", SetupGlyph.Restore, (s, e) => UseStock());
@@ -194,7 +194,7 @@ namespace SteamNext.Setup
             Stretch(expand, advanced, 11);
             var separator = Place(advanced, new Panel { BackColor = Palette.Border }, 15, 48, 500, 1);
             Stretch(separator, advanced, 15);
-            advancedDetails = Place(advanced, new TableLayoutPanel { ColumnCount = 2, RowCount = 3, BackColor = Color.Transparent }, 15, 54, 515, 139);
+            advancedDetails = Place(advanced, new SetupTable { ColumnCount = 2, RowCount = 3, BackColor = Palette.Surface }, 15, 54, 515, 139);
             advancedDetails.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
             advancedDetails.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
             for (int i = 0; i < 3; i++) advancedDetails.RowStyles.Add(new RowStyle(SizeType.Percent, 100 / 3f));

@@ -58,6 +58,7 @@ namespace SteamNext.Setup
                     advanced.PerformClick();
                     if (!backup.Visible) throw new InvalidOperationException("Advanced options did not expand.");
                     Page(form).AutoScrollPosition = Point.Empty;
+                    VerifyRepaint(form);
                     Save(form, output, "02-instalado-preferencias.png");
                 }
 
@@ -103,6 +104,50 @@ namespace SteamNext.Setup
                 form.DrawToBitmap(image, new Rectangle(Point.Empty, image.Size));
                 image.Save(Path.Combine(output, file), ImageFormat.Png);
             }
+        }
+
+        private static Bitmap Render(Form form)
+        {
+            var image = new Bitmap(form.Width, form.Height);
+            form.DrawToBitmap(image, new Rectangle(Point.Empty, image.Size));
+            return image;
+        }
+
+        private static void VerifyRepaint(Form form)
+        {
+            var sensitive = Descendants(form).Where(control => control is SwitchButton || control is ActionButton ||
+                control is Button && (control.AccessibleName == "Minimizar" || control.AccessibleName == "Fechar"));
+            using (var clean = Render(form))
+                foreach (var control in sensitive.Where(item => item.Visible && item.Enabled))
+                {
+                    var action = control as ActionButton;
+                    PaintMouse(control, "OnMouseEnter");
+                    using (var hovered = Render(form))
+                    {
+                        var area = form.RectangleToClient(control.RectangleToScreen(control.ClientRectangle));
+                        AssertPixels(clean, hovered, area);
+                        if (action != null && clean.GetPixel(area.Left + 11, area.Top + 5) == hovered.GetPixel(area.Left + 11, area.Top + 5))
+                            throw new InvalidOperationException("The hover fixture did not change the action's own fill.");
+                    }
+                    PaintMouse(control, "OnMouseLeave");
+                    using (var restored = Render(form)) AssertPixels(clean, restored, Rectangle.Empty);
+                }
+        }
+
+        private static void PaintMouse(Control control, string eventName)
+        {
+            control.GetType().GetMethod(eventName, BindingFlags.NonPublic | BindingFlags.Instance)
+                .Invoke(control, new object[] { EventArgs.Empty });
+            control.Refresh();
+            Application.DoEvents();
+        }
+
+        private static void AssertPixels(Bitmap first, Bitmap second, Rectangle allowedChange)
+        {
+            for (var y = 4; y < first.Height; y += 5)
+                for (var x = 4; x < first.Width; x += 5)
+                    if (!allowedChange.Contains(x, y) && first.GetPixel(x, y) != second.GetPixel(x, y))
+                        throw new InvalidOperationException("Hover repainted an unrelated area at " + x + ", " + y + ".");
         }
 
         private static void VerifyAction(Form form, string label, bool expected)

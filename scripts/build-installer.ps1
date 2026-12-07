@@ -3,19 +3,21 @@ param(
   [ValidatePattern('^[A-Za-z0-9_.-]+/Steam-Next$')]
   [string]$Repository = 'subzerogameroficial/Steam-Next',
   [string]$SourceRef,
-  [switch]$CaptureUi
+  [switch]$CaptureUi,
+  [string]$OutputDirectory = 'dist',
+  [switch]$VersionedInstaller
 )
 
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
-$dist = Join-Path $root 'dist'
+$dist = Join-Path $root $OutputDirectory
 $obj = Join-Path $dist 'obj'
 $theme = Join-Path $root 'theme'
 foreach ($dir in $dist, $obj) { $null = New-Item -Path $dir -ItemType Directory -Force }
 $sourcesDir = Join-Path $root 'installer'
 $package = Get-Content -Raw -LiteralPath (Join-Path $theme 'manifest.json') | ConvertFrom-Json
 $version = $package.version
-$setupVersion = '2.0.0'
+$setupVersion = '2.0.1'
 if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Build the theme first.' }
 if ($package.id -ne 'steam-next-library') { throw 'Unexpected theme package ID.' }
 if ($SourceRef -and $SourceRef -ne "v$version") { throw "Expected release tag v$version." }
@@ -55,7 +57,7 @@ Archive $embedded $entries
 $metadata = Join-Path $obj 'BuildInfo.cs'
 @"
 using System.Reflection;
-[assembly: AssemblyTitle("Steam Next Setup 2.0")]
+[assembly: AssemblyTitle("Steam Next Setup $setupVersion")]
 [assembly: AssemblyCompany("Steam Next contributors")]
 [assembly: AssemblyProduct("Steam Next Setup")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 Steam Next contributors")]
@@ -72,7 +74,7 @@ namespace SteamNext.Setup {
 
 $references = @('/r:System.Windows.Forms.dll','/r:System.Drawing.dll','/r:System.IO.Compression.dll','/r:System.Web.Extensions.dll')
 $sources = @(Get-ChildItem -LiteralPath $sourcesDir -Filter '*.cs' -File | ForEach-Object FullName)
-$installer = Join-Path $dist 'SteamNext-Setup.exe'
+$installer = Join-Path $dist $(if ($VersionedInstaller) { "SteamNext-Setup-$setupVersion.exe" } else { 'SteamNext-Setup.exe' })
 $manifest = Join-Path $sourcesDir 'app.manifest'
 $icon = Join-Path $sourcesDir 'SteamNext.ico'
 $license = Join-Path $root 'LICENSE'

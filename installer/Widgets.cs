@@ -14,8 +14,9 @@ namespace SteamNext.Setup
         internal StatusChip(SetupGlyph icon)
         {
             this.icon = icon;
-            SetStyle(ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
-            BackColor = Color.Transparent;
+            SetStyle(SetupPaint.NativeBuffer, false);
+            SetStyle(SetupPaint.OwnerPaint, true);
+            BackColor = Palette.Background;
             Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
         }
 
@@ -26,36 +27,38 @@ namespace SteamNext.Setup
             Invalidate();
         }
 
-        protected override void OnPaint(PaintEventArgs e)
+        protected override void OnPaint(PaintEventArgs e) { SetupPaint.Draw(this, e.Graphics, DrawChip); }
+
+        private void DrawChip(Graphics graphics)
         {
             if (Width < 3 || Height < 3) return;
-            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            graphics.SmoothingMode = SmoothingMode.AntiAlias;
             var bounds = Rectangle.Inflate(ClientRectangle, -1, -1);
             using (var shape = Palette.Rounded(bounds, 11))
             using (var fill = new LinearGradientBrush(bounds, tint == Palette.Green ? Color.FromArgb(13, 48, 52) : Palette.Surface, Palette.Background, 19f))
             using (var edge = new Pen(Color.FromArgb(150, tint)))
             using (var point = new SolidBrush(tint))
             {
-                e.Graphics.FillPath(fill, shape);
-                e.Graphics.DrawPath(edge, shape);
+                graphics.FillPath(fill, shape);
+                graphics.DrawPath(edge, shape);
                 if (icon == SetupGlyph.None)
                 {
-                    TextRenderer.DrawText(e.Graphics, Text, Font, ClientRectangle, Palette.Text,
+                    TextRenderer.DrawText(graphics, Text, Font, ClientRectangle, Palette.Text,
                         TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
                     return;
                 }
                 var iconSize = Width >= 142 ? 23 : 18;
-                Glyphs.Draw(e.Graphics, icon, new RectangleF(10, (Height - iconSize) / 2f, iconSize, iconSize), Palette.Text);
+                Glyphs.Draw(graphics, icon, new RectangleF(10, (Height - iconSize) / 2f, iconSize, iconSize), Palette.Text);
                 var left = 15 + iconSize;
                 if (Width >= 142)
                 {
-                    e.Graphics.FillEllipse(point, left, (Height - 14) / 2f, 14, 14);
-                    Glyphs.Draw(e.Graphics, tint == Palette.Green ? SetupGlyph.Check : SetupGlyph.Info,
+                    graphics.FillEllipse(point, left, (Height - 14) / 2f, 14, 14);
+                    Glyphs.Draw(graphics, tint == Palette.Green ? SetupGlyph.Check : SetupGlyph.Info,
                         new RectangleF(left + 1, (Height - 12) / 2f, 12, 12), Palette.Background);
                     left += 21;
                 }
                 var text = new Rectangle(left, 0, Math.Max(1, Width - left - 6), Height);
-                TextRenderer.DrawText(e.Graphics, Text, Font, text, Palette.Text, TextFormatFlags.Left |
+                TextRenderer.DrawText(graphics, Text, Font, text, Palette.Text, TextFormatFlags.Left |
                     TextFormatFlags.VerticalCenter | TextFormatFlags.WordBreak | TextFormatFlags.EndEllipsis |
                     TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
             }
@@ -68,15 +71,18 @@ namespace SteamNext.Setup
         internal bool Square;
         internal SwitchButton()
         {
-            SetStyle(ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
-            BackColor = Color.Transparent;
+            SetStyle(SetupPaint.NativeBuffer, false);
+            SetStyle(SetupPaint.OwnerPaint, true);
+            BackColor = Palette.Background;
             Cursor = Cursors.Hand;
             Font = new Font("Segoe UI", 9f);
         }
 
-        protected override void OnPaint(PaintEventArgs e)
+        protected override void OnPaint(PaintEventArgs e) { SetupPaint.Draw(this, e.Graphics, DrawSwitch); }
+
+        private void DrawSwitch(Graphics graphics)
         {
-            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            graphics.SmoothingMode = SmoothingMode.AntiAlias;
             var h = Math.Max(17, Font.Height + 2);
             var y = String.IsNullOrEmpty(Detail) ? (Height - h) / 2 : 4;
             var track = new Rectangle(2, y, Square ? h : 2 * h, h);
@@ -85,17 +91,17 @@ namespace SteamNext.Setup
             using (var edge = new Pen(Focused ? Palette.Cyan : Palette.Border))
             using (var knob = new SolidBrush(Checked && Enabled ? Palette.Text : Palette.Muted))
             {
-                e.Graphics.FillPath(fill, shape);
-                e.Graphics.DrawPath(edge, shape);
-                if (!Square) e.Graphics.FillEllipse(knob, track.Left + (Checked ? h + 3 : 3), y + 3, h - 6, h - 6);
-                else if (Checked) Glyphs.Draw(e.Graphics, SetupGlyph.Check, new RectangleF(track.X + 1, y + 1, h - 2, h - 2), Palette.Background);
+                graphics.FillPath(fill, shape);
+                graphics.DrawPath(edge, shape);
+                if (!Square) graphics.FillEllipse(knob, track.Left + (Checked ? h + 3 : 3), y + 3, h - 6, h - 6);
+                else if (Checked) Glyphs.Draw(graphics, SetupGlyph.Check, new RectangleF(track.X + 1, y + 1, h - 2, h - 2), Palette.Background);
             }
             var width = Math.Max(1, Width - track.Right - 13);
             var r = new Rectangle(track.Right + 9, 0, width, String.IsNullOrEmpty(Detail) ? Height : 21);
-            TextRenderer.DrawText(e.Graphics, Text, Font, r, Enabled ? Palette.Text : Palette.Disabled,
+            TextRenderer.DrawText(graphics, Text, Font, r, Enabled ? Palette.Text : Palette.Disabled,
                 TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
             if (!String.IsNullOrEmpty(Detail))
-                TextRenderer.DrawText(e.Graphics, Detail, Font, new Rectangle(r.X, 20, width, Height - 20), Palette.Muted,
+                TextRenderer.DrawText(graphics, Detail, Font, new Rectangle(r.X, 20, width, Height - 20), Palette.Muted,
                     TextFormatFlags.Left | TextFormatFlags.Top | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
         }
     }
@@ -136,7 +142,7 @@ namespace SteamNext.Setup
             MaximizeBox = false;
             ShowInTaskbar = false;
 
-            var layout = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 4, ColumnCount = 1, Padding = new Padding(22, 12, 22, 8) };
+            var layout = new SetupTable { Dock = DockStyle.Fill, RowCount = 4, ColumnCount = 1, Padding = new Padding(22, 12, 22, 8) };
             layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 47));
             layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 34));
             layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
@@ -154,7 +160,7 @@ namespace SteamNext.Setup
                 BorderStyle = BorderStyle.None, AccessibleName = title + " — texto completo" };
             frame.Controls.Add(reader);
             layout.Controls.Add(frame, 0, 2);
-            var buttons = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.RightToLeft,
+            var buttons = new SetupFlow { Dock = DockStyle.Fill, FlowDirection = FlowDirection.RightToLeft,
                 WrapContents = false, Padding = new Padding(0, 9, 0, 0) };
             var accept = new ActionButton(confirm, (s, e) => DialogResult = DialogResult.OK, true) { Width = 169 };
             var close = new ActionButton("Voltar", (s, e) => DialogResult = DialogResult.Cancel) { Width = 86 };

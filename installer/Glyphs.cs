@@ -111,16 +111,19 @@ namespace SteamNext.Setup
         internal GlyphView(SetupGlyph glyph)
         {
             Glyph = glyph;
-            SetStyle(ControlStyles.SupportsTransparentBackColor | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint, true);
-            BackColor = Color.Transparent;
+            SetStyle(SetupPaint.NativeBuffer, false);
+            SetStyle(SetupPaint.OwnerPaint, true);
+            BackColor = Palette.Background;
             ForeColor = Palette.Text;
             TabStop = false;
         }
 
-        protected override void OnPaint(PaintEventArgs e)
+        protected override void OnPaint(PaintEventArgs e) { SetupPaint.Draw(this, e.Graphics, DrawGlyph); }
+
+        private void DrawGlyph(Graphics graphics)
         {
             if (Width < 3 || Height < 3) return;
-            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            graphics.SmoothingMode = SmoothingMode.AntiAlias;
             int size = Math.Min(Width, Height) - (Tile ? 18 : 0);
             if (Tile)
             {
@@ -128,11 +131,11 @@ namespace SteamNext.Setup
                 using (var fill = new SolidBrush(Palette.Raised))
                 using (var edge = new Pen(Palette.Border))
                 {
-                    e.Graphics.FillPath(fill, shape);
-                    e.Graphics.DrawPath(edge, shape);
+                    graphics.FillPath(fill, shape);
+                    graphics.DrawPath(edge, shape);
                 }
             }
-            Glyphs.Draw(e.Graphics, Glyph, new RectangleF((Width - size) / 2f, (Height - size) / 2f, size, size), ForeColor);
+            Glyphs.Draw(graphics, Glyph, new RectangleF((Width - size) / 2f, (Height - size) / 2f, size, size), ForeColor);
         }
     }
 }

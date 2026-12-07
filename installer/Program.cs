@@ -21,7 +21,7 @@ namespace SteamNext.Setup
             if (!Desktop.WindowsSupported())
             {
                 MessageBox.Show("É necessário Windows 10 (build 17763 ou superior) ou Windows 11.",
-                    "Steam Next Setup 2.0", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    "Steam Next Setup " + BuildInfo.SetupVersion, MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
             if (args.Length == 1 && args[0] == "--notify")
