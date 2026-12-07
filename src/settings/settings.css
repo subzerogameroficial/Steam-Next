@@ -83,6 +83,25 @@
   max-width: 54%;
   background: var(--sn-raised);
 }
+.sn-language-field {
+  margin-block-end: 14px;
+  padding-block: 8px 12px;
+}
+.sn-language-field small {
+  display: block;
+  margin-block-start: 3px;
+  color: var(--sn-muted);
+}
+.sn-app .sn-language-field button {
+  flex: none;
+  padding: 7px 10px;
+  border: 1px solid var(--sn-line);
+  border-radius: 8px;
+  background: var(--sn-raised);
+}
+.sn-app .sn-language-field button:hover {
+  background: var(--sn-wash);
+}
 .sn-field input[type="color"] {
   width: 43px;
   height: 26px;

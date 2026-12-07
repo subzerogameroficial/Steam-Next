@@ -1,6 +1,6 @@
 # Steam Next Setup 2.0
 
-O gerenciador Windows tem versão **2.0.1**. O pacote **1.9.1** inclui o tema atualizado. A interface está em português brasileiro.
+O gerenciador Windows tem versão **2.0.1**. O pacote **1.9.2** inclui o tema atualizado. A interface está em português brasileiro.
 
 ![Steam Next Setup 2.0 no Windows com uma pasta de teste](assets/setup-2.0.png)
 

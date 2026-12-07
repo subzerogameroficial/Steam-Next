@@ -35,7 +35,7 @@ if (social || popup || toast) {
     applyTokens(html, p);
     html.dataset.snActive = "yes";
     html.dataset.sns = toast ? "toast" : "social";
-    applyChatProfiles();
+    applyChatProfiles(p);
     if (!toast && document.body) {
       if (popup) {
         html.style.setProperty(

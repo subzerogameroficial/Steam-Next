@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9.2
+
+- The Compact Mode carousel keeps game actions and navigation arrows accessible when the banner needs more room for its content.
+- Friends and Chat follow the Steam Next palette and density. OLED Black uses black backgrounds, and existing Chat Studio customizations take precedence.
+- Steam Next settings display the appearance modes in Brazilian Portuguese and link to Steam’s native client language selector.
+
 ## 1.9.1
 
 - Modern Chat aligns your messages and avatar to the right and received messages to the left, preserving the existing typography, timestamps, and flat message rows.

@@ -163,7 +163,7 @@ export function updateLabel(status?: number) {
 export function navigate(url: string) {
   const api = shared().SteamClient?.URL;
   if (
-    !/^(?:steam:\/\/(?:run|install)\/[1-9]\d*|steam:\/\/nav\/games\/details\/[1-9]\d*|steam:\/\/open\/(?:downloads|friends|library))$/.test(
+    !/^(?:steam:\/\/(?:run|install)\/[1-9]\d*|steam:\/\/nav\/games\/details\/[1-9]\d*|steam:\/\/open\/(?:downloads|friends|library)|steam:\/\/settings\/interface)$/.test(
       url,
     )
   )

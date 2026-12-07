@@ -1,9 +1,15 @@
 import { React } from "../compatibility/contracts";
-import type { Game } from "../compatibility/library";
-import { bounds, choices, decode, defaults, encode, save, type Field, type Prefs } from "./preferences";
+import { navigate, type Game } from "../compatibility/library";
+import { bounds, choices, decode, defaults, encode, presets, save, type Field, type Prefs } from "./preferences";
 import { Icon } from "../ui/icons";
 import { LauncherSettings } from "../launcher/LauncherSettings";
 import { MenuSelect } from "../menu/MenuSelect";
+const presetOptions = {
+  "Modern Library": "Biblioteca moderna",
+  "Cinematic Mode": "Modo cinematográfico",
+  "Compact Mode": "Modo compacto",
+  "OLED Black": "Preto OLED",
+};
 const categories: Record<string, [Field, string][]> = {
   Aparência: [
     ["preset", "Modo de visualização"],
@@ -86,7 +92,9 @@ export function Settings({ p, games, close }: { p: Prefs; games: Game[]; close: 
       control = (
         <MenuSelect id={id} label={title} value={String(v)}
           onChange={(value) => save({ [k]: value })}
-          groups={[{ options: choices[k]!.map((value) => [value, value]) }]} />
+          groups={[{ options: k === "preset"
+            ? presets.map((value) => [value, presetOptions[value]])
+            : choices[k]!.map((value) => [value, value]) }]} />
       );
     else if (typeof v === "boolean")
       control = (
@@ -166,7 +174,7 @@ export function Settings({ p, games, close }: { p: Prefs; games: Game[]; close: 
     >
       <div className="sn-dialog-head">
         <div>
-          <h2 id="sn-settings-title">Steam Next Settings</h2>
+          <h2 id="sn-settings-title">Configurações do Steam Next</h2>
         </div>
         <button className="sn-iconbtn" title="Fechar" aria-label="Fechar configurações" onClick={close}>
           <Icon name="close" />
@@ -186,6 +194,16 @@ export function Settings({ p, games, close }: { p: Prefs; games: Game[]; close: 
           {categories[tab].map(([k, t]) => field(k, t))}
           {tab === "Sistema" && (
             <>
+              <div className="sn-field sn-language-field">
+                <div>
+                  <strong>Idioma da Steam</strong>
+                  <small>Escolha português do Brasil ou outro idioma na interface da Steam.</small>
+                </div>
+                <button type="button" onClick={() => navigate("steam://settings/interface")}>
+                  Alterar idioma
+                  <Icon name="right" size={14} />
+                </button>
+              </div>
               <p>
                 As preferências ficam neste cliente Steam. O atalho Ctrl+Alt+N permite reativar a interface.
               </p>

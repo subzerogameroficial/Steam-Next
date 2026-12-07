@@ -363,6 +363,24 @@ html[data-sns="social"] .ChatRoomListGroupItem_header:hover {
 .friend:is(:hover, :focus-within) > .sns-quick {
   display: flex;
 }
+html[data-sns="social"][data-sn-preset="Compact Mode"] .sns-directory {
+  padding-block: 6px;
+}
+html[data-sns="social"][data-sn-preset="Compact Mode"] .sns-search {
+  height: 31px;
+}
+html[data-sns="social"][data-sn-preset="Compact Mode"] .sns-filters {
+  margin-block-start: 5px;
+}
+html[data-sns="social"][data-sn-preset="Compact Mode"] .friendsContainer > .friend {
+  margin-block: 0;
+}
+html[data-sns="social"][data-sn-preset="Cinematic Mode"] .sns-directory {
+  padding-block: 14px 12px;
+}
+html[data-sns="social"][data-sn-preset="Cinematic Mode"] .sns-search {
+  height: 40px;
+}
 @media (max-width: 380px) {
   .sns-directory {
     padding-inline: 8px;

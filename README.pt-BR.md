@@ -2,7 +2,7 @@
 
 ![Banner do Steam Next](docs/assets/banner.svg)
 
-[![Versão 1.9.1 · Windows 10 e 11 · Millennium 3.6.3+](docs/assets/badges.svg)](../../releases/latest)
+[![Versão 1.9.2 · Windows 10 e 11 · Millennium 3.6.3+](docs/assets/badges.svg)](../../releases/latest)
 
 [English](README.md) · [Download](../../releases/latest) · [Histórico](CHANGELOG.md) · [Como contribuir](CONTRIBUTING.md)
 

@@ -1,5 +1,7 @@
 import { preserveChatPosition } from "./history";
 import { ink } from "../theme/colors";
+import { effective } from "../theme/tokens";
+import { defaults, type Prefs } from "../settings/preferences";
 
 export const legacyModeKey = "steam-next.social.v3";
 export const chatPrefKey = "steam-next.chat.v4";
@@ -20,7 +22,7 @@ export const chatDefaults = {
 export type ChatPrefs = typeof chatDefaults;
 export type ChatField = keyof ChatPrefs;
 export type ChatProfiles = {
-  global: ChatPrefs;
+  global: Partial<ChatPrefs>;
   private?: Partial<ChatPrefs>;
   group?: Partial<ChatPrefs>;
 };
@@ -41,6 +43,13 @@ export const chatChoices: Partial<Record<ChatField, Readonly<Record<string, stri
   scrollbar: { thin: "Fina", auto: "Padrão do sistema" },
 };
 const colors = new Set<ChatField>(["background", "incoming", "outgoing"]);
+
+const viewDefaults: Record<string, Partial<ChatPrefs>> = {
+  "Cinematic Mode": { density: "spacious" },
+  "Compact Mode": { density: "compact", compactHeader: true },
+  "OLED Black": { incoming: "#141414", outgoing: "#102234" },
+};
+const inheritedFields = ["background", "density", "compactHeader", "incoming", "outgoing"] as const;
 
 export const chatPresets = {
   "Modern Default": {},
@@ -73,11 +82,19 @@ export function sanitizeChat(raw: unknown): Partial<ChatPrefs> {
 
 export function decodeChat(raw: unknown, legacy?: string | null): ChatProfiles {
   const source = raw && typeof raw === "object" ? raw as Record<string, unknown> : {};
-  const data: ChatProfiles = {
-    global: { ...chatDefaults, mode: legacy === "bubble" ? "bubble" : "modern", ...sanitizeChat(source.global) },
-  };
+  const global = sanitizeChat(source.global);
+  if (source.version !== 2) {
+    // Older saves included every default. Keep customized values and let the theme supply the defaults.
+    for (const field of inheritedFields)
+      if (global[field] === chatDefaults[field]) delete global[field];
+    global.mode ??= legacy === "bubble" ? "bubble" : "modern";
+  }
+  const data: ChatProfiles = { global };
   for (const scope of ["private", "group"] as const) {
     const override = sanitizeChat(source[scope]);
+    if (source.version !== 2 && Object.keys(override).length === Object.keys(chatDefaults).length)
+      for (const field of inheritedFields)
+        if (override[field] === chatDefaults[field]) delete override[field];
     if (Object.keys(override).length) data[scope] = override;
   }
   return data;
@@ -94,9 +111,20 @@ function readChat(): ChatProfiles {
 }
 
 let profiles = readChat();
+let appearance = defaults;
+
+export function resolveChatProfile(data: ChatProfiles, theme: Prefs, scope: ChatScope): ChatPrefs {
+  return {
+    ...chatDefaults,
+    background: effective(theme).bg,
+    ...viewDefaults[theme.preset],
+    ...data.global,
+    ...(scope === "global" ? undefined : data[scope]),
+  };
+}
 
 export function chatProfile(scope: ChatScope = "global"): ChatPrefs {
-  return scope === "global" ? profiles.global : { ...profiles.global, ...profiles[scope] };
+  return resolveChatProfile(profiles, appearance, scope);
 }
 
 export function hasOverride(scope: ChatScope) {
@@ -104,10 +132,10 @@ export function hasOverride(scope: ChatScope) {
 }
 
 export function updateChat(scope: ChatScope, patch: Partial<ChatPrefs> | null, replace = false) {
-  if (scope === "global") profiles.global = { ...(replace ? chatDefaults : profiles.global), ...sanitizeChat(patch) };
+  if (scope === "global") profiles.global = { ...(replace ? undefined : profiles.global), ...sanitizeChat(patch) };
   else if (!patch) delete profiles[scope];
   else profiles[scope] = { ...(replace ? null : profiles[scope]), ...sanitizeChat(patch) };
-  try { localStorage.setItem(chatPrefKey, JSON.stringify(profiles)); } catch { /* Session preferences still apply. */ }
+  try { localStorage.setItem(chatPrefKey, JSON.stringify({ version: 2, ...profiles })); } catch { /* Session preferences still apply. */ }
   applyChatProfiles();
 }
 
@@ -158,7 +186,8 @@ export function styleChat(element: HTMLElement, scope?: ChatScope) {
   }
 }
 
-export function applyChatProfiles() {
+export function applyChatProfiles(theme = appearance) {
+  appearance = theme;
   const html = document.documentElement;
   if (html.dataset.sns !== "social") return;
   preserveChatPosition(() => {

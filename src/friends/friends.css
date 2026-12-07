@@ -6,27 +6,39 @@
 @import "./popups.css";
 
 html[data-sns] {
-  --soc-bg: #0d0f14;
-  --soc-base: #11141a;
-  --soc-surface: #161a22;
-  --soc-raised: #1c222c;
-  --soc-hover: #252d38;
-  --soc-blue: #38a9ff;
-  --soc-text: #f5f7fa;
-  --soc-secondary: #a1a9b7;
+  --soc-bg: var(--sn-bg);
+  --soc-base: color-mix(in srgb, var(--sn-bg) 55%, var(--sn-surface));
+  --soc-surface: var(--sn-surface);
+  --soc-raised: var(--sn-raised);
+  --soc-hover: color-mix(in srgb, var(--soc-raised) 94%, var(--soc-text));
+  --soc-blue: var(--sn-accent);
+  --soc-text: var(--sn-text);
+  --soc-secondary: var(--sn-muted);
   --soc-online: #4ade80;
   --soc-playing: #8bd450;
   --soc-away: #fbbf24;
   --soc-busy: #ef4444;
   --soc-offline: #707887;
-  --soc-line: rgba(255, 255, 255, 0.07);
+  --soc-line: color-mix(in srgb, var(--soc-text) 8%, transparent);
   --soc-selected: color-mix(in srgb, var(--soc-blue) 13%, var(--soc-base));
-  --soc-shadow: 0 8px 26px rgb(0 0 0 / 0.23);
-  --soc-motion: 180ms;
+  --soc-shadow: 0 8px 26px rgb(0 0 0 / var(--sn-shadow));
+  --soc-motion: var(--sn-duration);
+  --sn-menu-bg: var(--soc-surface);
+  --sn-menu-raised: var(--soc-raised);
+  --sn-menu-hover: var(--soc-hover);
+  --sn-menu-accent: var(--soc-blue);
+  --sn-menu-text: var(--soc-text);
+  --sn-menu-muted: var(--soc-secondary);
   color-scheme: dark;
 }
-html[data-sns][data-sn-motion="false"] {
-  --soc-motion: 0ms;
+html[data-sns][data-sn-preset="Cinematic Mode"] {
+  --soc-base: color-mix(in srgb, var(--sn-surface) 95%, var(--soc-blue));
+  --soc-surface: color-mix(in srgb, var(--sn-surface) 91%, var(--soc-blue));
+  --soc-raised: color-mix(in srgb, var(--sn-raised) 88%, var(--soc-blue));
+}
+html[data-sns][data-sn-preset="OLED Black"] {
+  --soc-surface: var(--sn-raised);
+  --soc-raised: color-mix(in srgb, var(--sn-raised) 96%, var(--soc-text));
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-sns] {

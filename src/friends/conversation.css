@@ -56,6 +56,9 @@ html[data-sns="social"] .chatWindow[data-sns-compact-head="true"] .sns-private-h
   min-height: 48px;
   padding-block: 4px;
 }
+html[data-sns="social"] .chatWindow[data-sns-density="spacious"][data-sns-compact-head="false"] .sns-private-head {
+  min-height: 64px;
+}
 html[data-sns="social"] .chatWindow[data-sns-presence="false"] .sns-person .sns-avatar::after {
   visibility: hidden;
 }

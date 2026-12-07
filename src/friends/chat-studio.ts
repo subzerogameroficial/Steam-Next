@@ -70,7 +70,8 @@ export function chatStudio(initialScope: ChatScope, onResize: () => void) {
     }, "");
     presetInput.options[0].disabled = true;
     presetInput.onchange = () => {
-      updateChat(scope, { ...chatDefaults, ...chatPresets[presetInput.value as keyof typeof chatPresets] }, true);
+      const preset = chatPresets[presetInput.value as keyof typeof chatPresets];
+      updateChat(scope, { ...(scope === "global" ? { mode: "modern" } : chatDefaults), ...preset }, true);
       render();
       content.querySelector("select")?.focus();
       onResize();
@@ -79,7 +80,7 @@ export function chatStudio(initialScope: ChatScope, onResize: () => void) {
     model.onchange = () => updateChat(scope, { mode: model.value as ChatPrefs["mode"] });
     const density = select(chatChoices.density!, p.density);
     density.onchange = () => updateChat(scope, { density: density.value });
-    const state = make("p", scope === "global" ? "Aplicado às conversas sem ajustes próprios." :
+    const state = make("p", scope === "global" ? "Os campos sem ajustes acompanham o modo de visualização do Steam Next." :
       hasOverride(scope) ? "Ajustes próprios deste tipo de conversa." : "Este tipo acompanha os ajustes globais até você mudar um valor.");
     state.className = "sns-mode-hint";
     content.replaceChildren(labeled("Presets", presetInput), labeled("Modelo", model), labeled("Densidade", density), state);
