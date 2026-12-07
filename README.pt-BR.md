@@ -2,7 +2,7 @@
 
 ![Banner do Steam Next](docs/assets/banner.svg)
 
-[![Versão 1.8.0 · Windows 10 e 11 · Millennium 3.6.3+](docs/assets/badges.svg)](../../releases/latest)
+[![Versão 1.8.1 · Windows 10 e 11 · Millennium 3.6.3+](docs/assets/badges.svg)](../../releases/latest)
 
 [English](README.md) · [Download](../../releases/latest) · [Histórico](CHANGELOG.md) · [Como contribuir](CONTRIBUTING.md)
 
@@ -31,16 +31,16 @@ Use Windows 10 a partir da compilação 17763, ou Windows 11, com o cliente Stea
 
 1. Instale o Millennium pela distribuição oficial e abra a Steam uma vez. [Instalação oficial do Millennium](https://docs.steambrew.app/users/getting-started/installation)
 2. Baixe **SteamNext-Setup.exe**. O **SteamNext.zip** também contém o instalador e o pacote offline. [Versões no GitHub](../../releases/latest)
-3. Confirme a pasta da Steam e clique em **Install**. O instalador pede autorização antes de fechar o cliente.
+3. Confirme a pasta da Steam e clique em **Instalar tema**. O instalador pede autorização antes de fechar o cliente.
 4. Reabra a Steam e acesse **Biblioteca → Início**.
 
 O instalador está sem assinatura Authenticode. Os hashes dos arquivos da release ficam em **SHA256SUMS.txt**.
 
 ## Atualizar, restaurar e desinstalar
 
-Abra **Steam Next** pelo menu Iniciar e selecione **Check for updates**. O gerenciador consulta o GitHub Releases, pede sua aprovação antes de baixar e instalar, valida o SHA-256 do ZIP e verifica os arquivos do tema. Uma falha durante a instalação restaura a versão e a configuração anteriores. A opção de notificar atualizações ao entrar no Windows começa desativada.
+Abra **Steam Next** pelo menu Iniciar e selecione **Verificar atualizações**. O gerenciador consulta o GitHub Releases, pede sua aprovação antes de baixar e instalar, valida o SHA-256 do ZIP e verifica os arquivos do tema. Uma falha durante a instalação restaura a versão e a configuração anteriores. Notificações ao entrar no Windows e atualizações automáticas são opcionais. Baixe o EXE atual para atualizar o próprio gerenciador.
 
-**Use Steam default** restaura a aparência padrão e mantém o pacote instalado. **Uninstall**, disponível no gerenciador e em **Configurações → Aplicativos**, remove o Steam Next. Se ele ainda estiver selecionado, o gerenciador restaura o tema registrado na instalação ou a aparência padrão quando o tema anterior estiver indisponível.
+**Usar Steam padrão** restaura a aparência padrão e mantém o pacote instalado. **Desinstalar** remove o Steam Next e restaura a aparência padrão. Use **Mais ações → Restaurar backup** para voltar ao ponto de restauração quando disponível. [Guia do Setup 2.0](docs/SETUP-2.0.md)
 
 ## Configurações e atalhos
 

@@ -2,7 +2,7 @@
   "name": "Steam Next — Library 2.0",
   "author": "Steam Next",
   "description": "Biblioteca cinematográfica, coleções, navegação e preferências para a Steam desktop.",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "Patches": [
     { "MatchRegexString": "^Steam$", "TargetCss": "library.css", "TargetJs": "library.js" },
     { "MatchRegexString": ".ContextMenuPopupBody", "TargetCss": "library.css", "TargetJs": "library.js" },

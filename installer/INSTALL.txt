@@ -1,12 +1,22 @@
-Steam Next setup for Windows
+Steam Next Setup 2.0 for Windows / para Windows
 
-1. Install Millennium from its official distribution and open Steam once
-   https://docs.steambrew.app/users/getting-started/installation
-2. Run SteamNext-Setup.exe. If you downloaded SteamNext.zip, extract it first.
-3. Verify the detected Steam folder and click Install.
-4. Allow Setup to close Steam, then reopen Steam when prompted.
-5. Open Steam Next from the Windows Start menu to check for updates,
-   restore the default look, or uninstall the theme.
+Português
+1. Execute SteamNext-Setup.exe. Se baixou SteamNext.zip, extraia o ZIP primeiro.
+2. Confira a pasta da Steam. Se faltar o Millennium, siga o link oficial
+   exibido no Setup, instale o Millennium e abra a Steam uma vez.
+3. Escolha Instalar tema. Autorize o encerramento da Steam se ela estiver aberta.
+4. Reabra a Steam. Use o atalho Steam Next no menu Iniciar para gerenciar o tema.
+5. Use Mais ações para restaurar backups, abrir pastas e acessar a documentação.
 
-The ZIP also contains the theme payload for the built-in updater.
+English
+1. Run SteamNext-Setup.exe. Extract SteamNext.zip first if you downloaded it.
+2. Confirm the Steam folder. If Millennium is missing, follow the official link
+   in Setup, install Millennium, and start Steam once.
+3. Choose Instalar tema (Install theme). If required, allow Setup to close Steam.
+4. Reopen Steam. The Steam Next shortcut in Start opens the Windows manager.
+5. Open Mais ações (More actions) for backups, folders, and documentation.
+
+Official Millennium instructions / Instruções oficiais do Millennium
+https://docs.steambrew.app/users/getting-started/installation
+
 Steam Next is an unofficial community project and is not affiliated with Valve.

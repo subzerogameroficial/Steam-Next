@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.1
+
+- Steam Next opens native main-menu submenus beside their parent, with screen-edge fitting.
+- **Steam Next Setup 2.0** adds a dark navy interface, a fixed-size custom window, compatibility and integrity indicators, and expandable preferences.
+- The Windows manager can repair recognized installations, switch appearances, restore a local checkpoint, and opt into verified automatic updates while Steam is closed.
+
 ## 1.8.0
 
 - First public distribution of Steam Next, with English and Brazilian Portuguese documentation.

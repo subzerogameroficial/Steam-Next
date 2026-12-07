@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Security;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
@@ -19,23 +20,37 @@ namespace SteamNext.Setup
         private static readonly string MenuDir = Environment.GetFolderPath(Environment.SpecialFolder.Programs);
         internal static readonly string ManagerPath = Path.Combine(ManagerDir, "SteamNext.exe");
         internal const string MillenniumHelp = "https://docs.steambrew.app/users/getting-started/installation";
+        internal const string MillenniumDownload = "https://github.com/SteamClientHomebrew/Installer/releases/latest/download/MillenniumInstaller-Windows.exe";
 
         internal static bool WindowsSupported()
         {
-            var buildText = Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion",
-                "CurrentBuildNumber", "") as string;
+            const string windows = @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion";
+            var buildText = ReadSetting(windows, "CurrentBuildNumber") as string;
             int build;
-            var edition = Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion",
-                "InstallationType", "") as string;
+            var edition = ReadSetting(windows, "InstallationType") as string;
             return Int32.TryParse(buildText, out build) && build >= 17763 && edition == "Client";
         }
 
-        internal static bool CloseSteam(IWin32Window owner, SteamFolder steam)
+        internal static object ReadSetting(string location, string name)
+        {
+            try { return Registry.GetValue(location, name, null); }
+            catch (SecurityException) { return null; }
+            catch (UnauthorizedAccessException) { return null; }
+        }
+
+        internal static bool SteamRunning()
+        {
+            var processes = Process.GetProcessesByName("steam");
+            foreach (var process in processes) process.Dispose();
+            return processes.Length != 0;
+        }
+
+        internal static void ShutdownSteam(SteamFolder steam)
         {
             var running = Process.GetProcessesByName("steam");
             try
             {
-                if (running.Length == 0) return true;
+                if (running.Length == 0) return;
                 foreach (var process in Process.GetProcesses())
                 {
                     using (process)
@@ -44,19 +59,19 @@ namespace SteamNext.Setup
                         {
                             if (process.MainModule.FileName.IndexOf(@"\steamapps\common\",
                                 StringComparison.OrdinalIgnoreCase) >= 0)
-                                throw new IOException("A game is running. Close it before changing the theme.");
+                                throw new IOException("Feche os jogos abertos antes de alterar o tema.");
                         }
                         catch (System.ComponentModel.Win32Exception) { }
                         catch (InvalidOperationException) { }
                         catch (NotSupportedException) { }
                     }
                 }
-                if (MessageBox.Show(owner, "Steam is running. Close it so the theme can be changed?",
-                    "Close Steam", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return false;
-                Process.Start(new ProcessStartInfo(steam.Exe, "-shutdown") { UseShellExecute = false, CreateNoWindow = true });
                 foreach (var process in running)
-                    if (!process.WaitForExit(12000)) throw new IOException("Steam is still running. Exit it from the tray and retry.");
-                return true;
+                    if (!String.Equals(process.MainModule.FileName, steam.Exe, StringComparison.OrdinalIgnoreCase))
+                        throw new IOException("Outra instalação da Steam está aberta. Feche a Steam pelo ícone na bandeja e tente de novo.");
+                using (Process.Start(new ProcessStartInfo(steam.Exe, "-shutdown") { UseShellExecute = false, CreateNoWindow = true })) { }
+                foreach (var process in running)
+                    if (!process.WaitForExit(12000)) throw new IOException("A Steam continua aberta. Feche-a pelo ícone na bandeja e tente de novo.");
             }
             finally
             {
@@ -89,7 +104,7 @@ namespace SteamNext.Setup
 
         internal static bool NotificationsEnabled()
         {
-            return Registry.GetValue(@"HKEY_CURRENT_USER\" + RunKey, "Steam Next", null) as string ==
+            return ReadSetting(@"HKEY_CURRENT_USER\" + RunKey, "Steam Next") as string ==
                 Quote(ManagerPath) + " --notify";
         }
 

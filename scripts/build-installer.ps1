@@ -2,7 +2,8 @@
 param(
   [ValidatePattern('^[A-Za-z0-9_.-]+/Steam-Next$')]
   [string]$Repository = 'subzerogameroficial/Steam-Next',
-  [string]$SourceRef
+  [string]$SourceRef,
+  [switch]$CaptureUi
 )
 
 $ErrorActionPreference = 'Stop'
@@ -14,6 +15,7 @@ foreach ($dir in $dist, $obj) { $null = New-Item -Path $dir -ItemType Directory 
 $sourcesDir = Join-Path $root 'installer'
 $package = Get-Content -Raw -LiteralPath (Join-Path $theme 'manifest.json') | ConvertFrom-Json
 $version = $package.version
+$setupVersion = '2.0.0'
 if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Build the theme first.' }
 if ($package.id -ne 'steam-next-library') { throw 'Unexpected theme package ID.' }
 if ($SourceRef -and $SourceRef -ne "v$version") { throw "Expected release tag v$version." }
@@ -53,15 +55,16 @@ Archive $embedded $entries
 $metadata = Join-Path $obj 'BuildInfo.cs'
 @"
 using System.Reflection;
-[assembly: AssemblyTitle("Steam Next Setup")]
+[assembly: AssemblyTitle("Steam Next Setup 2.0")]
 [assembly: AssemblyCompany("Steam Next contributors")]
-[assembly: AssemblyProduct("Steam Next")]
+[assembly: AssemblyProduct("Steam Next Setup")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 Steam Next contributors")]
-[assembly: AssemblyVersion("$version.0")]
-[assembly: AssemblyFileVersion("$version.0")]
+[assembly: AssemblyVersion("$setupVersion.0")]
+[assembly: AssemblyFileVersion("$setupVersion.0")]
 namespace SteamNext.Setup {
     internal static class BuildInfo {
         internal const string Version = "$version";
+        internal const string SetupVersion = "$setupVersion";
         internal const string Repository = "$Repository";
     }
 }
@@ -71,14 +74,22 @@ $references = @('/r:System.Windows.Forms.dll','/r:System.Drawing.dll','/r:System
 $sources = @(Get-ChildItem -LiteralPath $sourcesDir -Filter '*.cs' -File | ForEach-Object FullName)
 $installer = Join-Path $dist 'SteamNext-Setup.exe'
 $manifest = Join-Path $sourcesDir 'app.manifest'
+$icon = Join-Path $sourcesDir 'SteamNext.ico'
 $license = Join-Path $root 'LICENSE'
 $common = @('/nologo','/codepage:65001','/optimize+','/warnaserror+',"/resource:$embedded,SteamNext.Theme",
-  "/resource:$license,SteamNext.License","/win32manifest:$manifest")
+  "/resource:$license,SteamNext.License","/win32manifest:$manifest","/win32icon:$icon")
 & $compiler @common @references /target:winexe "/out:$installer" $metadata @sources
 if ($LASTEXITCODE -ne 0) { throw 'The Windows installer did not compile.' }
 
 $testExe = Join-Path $obj 'InstallerTests.exe'
 $testSource = Join-Path $root 'tests\InstallerTests.cs'
+foreach ($fixture in @{ TestMillennium = '3.6.3.0'; TestMillenniumUnsupported = '3.5.0.0' }.GetEnumerator()) {
+  $fixtureSource = Join-Path $obj ($fixture.Key + '.cs')
+  "[assembly: System.Reflection.AssemblyFileVersion(`"$($fixture.Value)`")]" | Set-Content -LiteralPath $fixtureSource -Encoding utf8
+  $fixtureDll = Join-Path $obj ($fixture.Key + '.dll')
+  & $compiler /nologo /target:library "/out:$fixtureDll" $fixtureSource
+  if ($LASTEXITCODE -ne 0) { throw 'A test fixture did not compile.' }
+}
 & $compiler @common @references /target:exe /main:SteamNext.Setup.Tests "/out:$testExe" $metadata @sources $testSource
 if ($LASTEXITCODE -ne 0) { throw 'The installer tests did not compile.' }
 $entries['SteamNext-Setup.exe'] = $installer
@@ -88,6 +99,15 @@ $releaseZip = Join-Path $dist 'SteamNext.zip'
 Archive $releaseZip $entries
 & $testExe $releaseZip
 if ($LASTEXITCODE -ne 0) { throw 'The installer tests failed.' }
+
+if ($CaptureUi) {
+  $captureExe = Join-Path $obj 'SetupCaptures.exe'
+  $captureSource = Join-Path $root 'tests\SetupCaptures.cs'
+  & $compiler @common @references /target:exe /main:SteamNext.Setup.Captures "/out:$captureExe" $metadata @sources $captureSource
+  if ($LASTEXITCODE -ne 0) { throw 'The UI capture harness did not compile.' }
+  & $captureExe (Join-Path $dist 'capturas')
+  if ($LASTEXITCODE -ne 0) { throw 'The UI capture harness failed.' }
+}
 
 $assets = @($installer, $releaseZip)
 if ($SourceRef) {

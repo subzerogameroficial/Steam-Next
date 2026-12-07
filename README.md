@@ -2,7 +2,7 @@
 
 ![Steam Next banner](docs/assets/banner.svg)
 
-[![Version 1.8.0 · Windows 10 and 11 · Millennium 3.6.3+](docs/assets/badges.svg)](../../releases/latest)
+[![Version 1.8.1 · Windows 10 and 11 · Millennium 3.6.3+](docs/assets/badges.svg)](../../releases/latest)
 
 [Português brasileiro](README.pt-BR.md) · [Download](../../releases/latest) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
@@ -37,16 +37,16 @@ The local release checks used Steam build **1794536281** and Millennium **3.6.3*
 
 1. Install Millennium from its official Windows distribution and open Steam once.
 2. Download and run **SteamNext-Setup.exe**. **SteamNext.zip** includes the same installer and the offline theme payload. [GitHub Releases](../../releases/latest)
-3. Confirm the detected Steam folder and select **Install**. Setup offers to close Steam before changing the theme.
+3. Confirm the detected Steam folder and select **Instalar tema** (Install theme). Setup offers to close Steam before changing the theme.
 4. Reopen Steam and go to **Library → Home**.
 
 The installer is unsigned. **SHA256SUMS.txt** contains the release file hashes.
 
 ## Update, restore or uninstall
 
-Open **Steam Next** from the Windows Start menu and select **Check for updates**. The manager checks GitHub Releases, asks for approval, verifies the ZIP against GitHub’s SHA-256, then validates each theme file. A failed transaction restores the previous package and configuration. The **Notify me about updates at Windows sign-in** option is off by default.
+Open **Steam Next** from the Windows Start menu and select **Verificar atualizações** (Check for updates). The manager checks GitHub Releases, asks for approval, verifies the ZIP against GitHub’s SHA-256, then validates each theme file. A failed transaction restores the previous package and configuration. Sign-in notifications and automatic updates are opt-in. Download the current EXE to upgrade the manager itself.
 
-Choose **Use Steam default** to restore the stock appearance while keeping Steam Next available. Choose **Uninstall** in the manager or **Settings → Apps → Installed apps** to remove Steam Next. If Steam Next is still selected, uninstall restores the theme recorded before installation, or the default when the previous theme is unavailable. Millennium and games remain installed.
+Choose **Usar Steam padrão** (Use Steam default) to restore the stock appearance while keeping Steam Next available. Choose **Desinstalar** (Uninstall) to remove Steam Next and restore the stock appearance. **Mais ações → Restaurar backup** restores the local checkpoint if available. Millennium and games remain installed. [Setup 2.0 guide in Brazilian Portuguese](docs/SETUP-2.0.md)
 
 ## Settings
 
@@ -71,7 +71,7 @@ Open **Steam Next Settings** from the library. Appearance, layout, launcher chro
 
 ## Changelog, contributions and credits
 
-The public release starts at **1.8.0** and includes the redesigned theme, Windows installer and release updater. [Changelog](CHANGELOG.md)
+**1.8.1** fixes the main menu’s submenu placement and includes the redesigned **Steam Next Setup 2.0**. [Changelog](CHANGELOG.md)
 
 Contributions and compatibility reports are welcome. [Development and testing](CONTRIBUTING.md) · [Third-party licenses](THIRD-PARTY-NOTICES.md)
 

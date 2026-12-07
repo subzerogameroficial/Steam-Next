@@ -4,7 +4,6 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
-using Microsoft.Win32;
 
 namespace SteamNext.Setup
 {
@@ -31,11 +30,13 @@ namespace SteamNext.Setup
                 return;
             }
 
-            var temp = Child(Path.GetDirectoryName(destination), ".steam-next-write-" + Guid.NewGuid().ToString("N"));
+            var temp = Child(Path.GetDirectoryName(destination), Path.GetRandomFileName());
+            var created = false;
             try
             {
                 using (var stream = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
                 {
+                    created = true;
                     stream.Write(bytes, 0, bytes.Length);
                     stream.Flush(true);
                 }
@@ -44,7 +45,7 @@ namespace SteamNext.Setup
             }
             finally
             {
-                File.Delete(temp);
+                if (created) File.Delete(temp);
             }
         }
     }
@@ -76,10 +77,8 @@ namespace SteamNext.Setup
                 throw new IOException("Install Millennium from its official distribution and start Steam once.");
             if (!checkVersion) return;
             FrameworkVersion = FileVersionInfo.GetVersionInfo(framework).FileVersion;
-            var match = Regex.Match(FrameworkVersion ?? "", @"\Av?(\d+\.\d+\.\d+)", RegexOptions.IgnoreCase);
-            Version installed;
-            if (!match.Success || !Version.TryParse(match.Groups[1].Value, out installed) ||
-                installed < MinimumMillennium || installed.Major != MinimumMillennium.Major)
+            var installed = FrameworkBuild(FrameworkVersion);
+            if (!Compatible(installed))
                 throw new IOException("This release requires Millennium 3.6.3 or a later 3.x build.");
             FrameworkVersion = installed.ToString();
         }
@@ -88,14 +87,34 @@ namespace SteamNext.Setup
         {
             var candidates = new[]
             {
-                Registry.GetValue(@"HKEY_CURRENT_USER\Software\Steam Next", "SteamPath", null) as string,
-                Registry.GetValue(@"HKEY_CURRENT_USER\Software\Valve\Steam", "SteamPath", null) as string,
-                Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Valve\Steam", "InstallPath", null) as string,
-                Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Valve\Steam", "InstallPath", null) as string,
+                Desktop.ReadSetting(@"HKEY_CURRENT_USER\Software\Steam Next", "SteamPath") as string,
+                Desktop.ReadSetting(@"HKEY_CURRENT_USER\Software\Valve\Steam", "SteamPath") as string,
+                Desktop.ReadSetting(@"HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Valve\Steam", "InstallPath") as string,
+                Desktop.ReadSetting(@"HKEY_LOCAL_MACHINE\SOFTWARE\Valve\Steam", "InstallPath") as string,
                 Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "Steam")
             };
+            var common = DriveInfo.GetDrives().Where(drive => drive.DriveType == DriveType.Fixed)
+                .SelectMany(drive => new[] { "Steam", "SteamLibrary", @"Games\Steam" }
+                    .Select(folder => Path.Combine(drive.Name, folder)));
+            return Discover(candidates.Concat(common));
+        }
+
+        internal static string Discover(IEnumerable<string> candidates)
+        {
             return candidates.FirstOrDefault(path => !String.IsNullOrWhiteSpace(path) &&
                 File.Exists(Path.Combine(path, "steam.exe"))) ?? "";
+        }
+
+        internal static Version FrameworkBuild(string version)
+        {
+            var match = Regex.Match(version ?? "", @"\Av?(\d+\.\d+\.\d+)", RegexOptions.IgnoreCase);
+            Version parsed;
+            return match.Success && Version.TryParse(match.Groups[1].Value, out parsed) ? parsed : null;
+        }
+
+        internal static bool Compatible(Version version)
+        {
+            return version != null && version >= MinimumMillennium && version.Major == MinimumMillennium.Major;
         }
     }
 
@@ -108,6 +127,8 @@ namespace SteamNext.Setup
         private readonly string journal;
         private readonly string backup;
         private readonly string stage;
+        private readonly string checkpoint;
+        private const int MaxCheckpoint = 5 * 1024 * 1024;
         private const int MaxConfig = 2 * 1024 * 1024;
 
         internal Installation(SteamFolder steam, Action beforeCommit = null)
@@ -119,6 +140,7 @@ namespace SteamNext.Setup
             journal = Paths.Child(steam.Millennium, ".steam-next-transaction.json");
             backup = Paths.Child(steam.Millennium, ".steam-next-previous");
             stage = Paths.Child(steam.Millennium, ".steam-next-staged");
+            checkpoint = Paths.Child(steam.Config, "steam-next.rollback.json");
         }
 
         internal Version InstalledVersion()
@@ -126,43 +148,142 @@ namespace SteamNext.Setup
             return Directory.Exists(steam.Theme) ? ThemePackage.ReadInstalled(steam.Theme).Version : null;
         }
 
-        internal void Install(ThemePackage package)
+        internal bool HasCheckpoint { get { return File.Exists(checkpoint); } }
+
+        internal string ActiveTheme()
+        {
+            return Data.Get(Themes(Data.ReadFile(config, MaxConfig)), "activeTheme") as string ?? "default";
+        }
+
+        internal void Install(ThemePackage package, bool activate = true, bool saveBackup = false, bool repair = false)
         {
             RunLocked(() =>
             {
-                var current = InstalledVersion();
+                var exists = Directory.Exists(steam.Theme);
+                ThemePackage installed = null;
+                Version current = null;
+                if (exists)
+                {
+                    try { installed = ThemePackage.ReadInstalled(steam.Theme); current = installed.Version; }
+                    catch (Exception error)
+                    {
+                        if (!repair || !PackageInvalid(error)) throw;
+                        current = ThemePackage.RepairableVersion(steam.Theme);
+                    }
+                }
                 if (current != null && package.Version < current)
-                    throw new IOException("This package is older than the installed theme.");
+                    throw new IOException("O pacote é mais antigo que o tema instalado.");
                 var originalConfig = Data.ReadFile(config, MaxConfig);
                 var originalState = Optional(previous);
-                var data = Themes(originalConfig);
-                var active = Data.Get(data, "activeTheme") as string ?? "default";
+                var active = Data.Get(Themes(originalConfig), "activeTheme") as string ?? "default";
                 var predecessor = active == ThemePackage.Id ? PreviousTheme(originalState) : active;
-                var state = Data.Encode(new { previous = NormalizeTheme(predecessor) });
-                try
-                {
-                    package.Extract(stage);
-                    ThemePackage.ReadInstalled(stage);
-                    Begin(current != null, originalConfig, originalState);
-                    if (current != null) Directory.Move(steam.Theme, backup);
-                    Directory.Move(stage, steam.Theme);
-                    Activate(originalConfig, ThemePackage.Id);
-                    Paths.WriteAtomic(previous, state);
-                    End();
-                }
-                catch
-                {
-                    Recover();
-                    throw;
-                }
+                var state = activate ? Data.Encode(new { previous = NormalizeTheme(predecessor) }) : originalState;
+                var snapshot = saveBackup && (!exists || installed != null)
+                    ? Snapshot(installed, originalConfig, originalState) : null;
+                Replace(package, exists, originalConfig, originalState, activate ? ThemePackage.Id : active, state, snapshot);
             });
         }
 
-        internal void Uninstall()
+        internal void ActivateInstalled()
         {
             RunLocked(() =>
             {
-                if (InstalledVersion() == null) return;
+                if (InstalledVersion() == null) throw new IOException("O Steam Next ainda não está instalado.");
+                var configuration = Data.ReadFile(config, MaxConfig);
+                var active = Data.Get(Themes(configuration), "activeTheme") as string ?? "default";
+                if (active == ThemePackage.Id) return;
+                var state = Optional(previous);
+                try
+                {
+                    Begin(true, configuration, state);
+                    Activate(configuration, ThemePackage.Id);
+                    Paths.WriteAtomic(previous, Data.Encode(new { previous = NormalizeTheme(active) }));
+                    End();
+                }
+                catch { Recover(); throw; }
+            });
+        }
+
+        internal void Rollback()
+        {
+            RunLocked(() =>
+            {
+                var saved = Data.Json(Data.Text(Data.ReadFile(checkpoint, MaxCheckpoint)));
+                var packed = Data.Get(saved, "theme") as string;
+                var package = packed == null ? null : ThemePackage.ReadZip(Convert.FromBase64String(packed));
+                var savedConfig = Convert.FromBase64String((string)Data.Get(saved, "config"));
+                var savedState = Data.Get(saved, "previous") as string;
+                var oldActive = Data.Get(Themes(savedConfig), "activeTheme") as string ?? "default";
+                if (oldActive == ThemePackage.Id && package == null) oldActive = "default";
+                else if (oldActive != ThemePackage.Id) oldActive = NormalizeTheme(oldActive);
+                var before = Data.ReadFile(config, MaxConfig);
+                var state = Optional(previous);
+                var exists = Directory.Exists(steam.Theme);
+                ThemePackage current = null;
+                if (exists)
+                {
+                    try { current = ThemePackage.ReadInstalled(steam.Theme); }
+                    catch (Exception error)
+                    {
+                        if (!PackageInvalid(error)) throw;
+                        ThemePackage.RepairableVersion(steam.Theme);
+                    }
+                }
+                Replace(package, exists, before, state, oldActive,
+                    savedState == null ? null : Convert.FromBase64String(savedState),
+                    exists && current == null ? null : Snapshot(current, before, state));
+            });
+        }
+
+        internal void ForgetCheckpoint()
+        {
+            RunLocked(() => File.Delete(checkpoint));
+        }
+
+        private static byte[] Snapshot(ThemePackage package, byte[] configuration, byte[] state)
+        {
+            var result = Data.Encode(new
+            {
+                theme = package == null ? null : Convert.ToBase64String(package.Archive()),
+                config = Convert.ToBase64String(configuration),
+                previous = state == null ? null : Convert.ToBase64String(state)
+            });
+            if (result.Length > MaxCheckpoint) throw new InvalidDataException("O backup excede o tamanho suportado.");
+            return result;
+        }
+
+        private void Replace(ThemePackage package, bool exists, byte[] originalConfig, byte[] originalState,
+            string active, byte[] nextState, byte[] nextCheckpoint)
+        {
+            try
+            {
+                if (package != null)
+                {
+                    package.Extract(stage);
+                    ThemePackage.ReadInstalled(stage);
+                }
+                Begin(exists, originalConfig, originalState, nextCheckpoint != null);
+                if (exists) Directory.Move(steam.Theme, backup);
+                if (package != null) Directory.Move(stage, steam.Theme);
+                Activate(originalConfig, active);
+                Paths.WriteAtomic(previous, nextState);
+                if (nextCheckpoint != null) Paths.WriteAtomic(checkpoint, nextCheckpoint);
+                End();
+            }
+            catch { Recover(); throw; }
+        }
+
+        internal void Uninstall(bool restoreStock = false)
+        {
+            RunLocked(() =>
+            {
+                if (!Directory.Exists(steam.Theme)) return;
+                try { InstalledVersion(); }
+                catch (Exception error)
+                {
+                    if (!PackageInvalid(error)) throw;
+                    ThemePackage.RepairableVersion(steam.Theme);
+                }
                 var originalConfig = Data.ReadFile(config, MaxConfig);
                 var originalState = Optional(previous);
                 var active = Data.Get(Themes(originalConfig), "activeTheme") as string;
@@ -170,7 +291,8 @@ namespace SteamNext.Setup
                 {
                     Begin(true, originalConfig, originalState);
                     Directory.Move(steam.Theme, backup);
-                    if (active == ThemePackage.Id) Activate(originalConfig, NormalizeTheme(PreviousTheme(originalState)));
+                    if (restoreStock || active == ThemePackage.Id)
+                        Activate(originalConfig, restoreStock ? "default" : NormalizeTheme(PreviousTheme(originalState)));
                     Paths.WriteAtomic(previous, null);
                     End();
                 }
@@ -187,6 +309,11 @@ namespace SteamNext.Setup
             RunLocked(() => Activate(Data.ReadFile(config, MaxConfig), "default"));
         }
 
+        internal static bool PackageInvalid(Exception error)
+        {
+            return error is InvalidDataException || error is ArgumentException || error is InvalidOperationException;
+        }
+
         private void RunLocked(Action action)
         {
             var lockFile = Paths.Child(steam.Millennium, ".steam-next-install.lock");
@@ -198,14 +325,18 @@ namespace SteamNext.Setup
             }
         }
 
-        private void Begin(bool hadTheme, byte[] configuration, byte[] state)
+        private void Begin(bool hadTheme, byte[] configuration, byte[] state, bool saveCheckpoint = false)
         {
+            var oldCheckpoint = saveCheckpoint && File.Exists(checkpoint)
+                ? Data.ReadFile(checkpoint, MaxCheckpoint) : null;
             Paths.WriteAtomic(journal, Data.Encode(new
             {
                 kind = ThemePackage.Id,
                 hadTheme = hadTheme,
                 configuration = Convert.ToBase64String(configuration),
-                state = state == null ? null : Convert.ToBase64String(state)
+                state = state == null ? null : Convert.ToBase64String(state),
+                saveCheckpoint = saveCheckpoint,
+                checkpoint = oldCheckpoint == null ? null : Convert.ToBase64String(oldCheckpoint)
             }));
         }
 
@@ -250,13 +381,18 @@ namespace SteamNext.Setup
                 Themes(oldConfiguration);
                 if (Directory.Exists(backup))
                 {
-                    ThemePackage.ReadInstalled(backup);
+                    ThemePackage.CheckOwnedFiles(backup);
                     DeletePackageDirectory(steam.Theme);
                     Directory.Move(backup, steam.Theme);
                 }
                 else if (!(bool)had) DeletePackageDirectory(steam.Theme);
                 Paths.WriteAtomic(config, oldConfiguration);
                 Paths.WriteAtomic(previous, oldState);
+                if (Equals(Data.Get(data, "saveCheckpoint"), true))
+                {
+                    var saved = Data.Get(data, "checkpoint") as string;
+                    Paths.WriteAtomic(checkpoint, saved == null ? null : Convert.FromBase64String(saved));
+                }
                 File.Delete(journal);
             }
             DeletePackageDirectory(stage);

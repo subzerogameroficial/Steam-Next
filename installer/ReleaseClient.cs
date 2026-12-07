@@ -13,6 +13,7 @@ namespace SteamNext.Setup
         internal Version Version;
         internal Uri Package;
         internal string Digest;
+        internal string Notes;
     }
 
     internal static class ReleaseClient
@@ -50,21 +51,25 @@ namespace SteamNext.Setup
                 Data.Get(entry, "state") as string != "uploaded" ||
                 digest == null || !Regex.IsMatch(digest, @"\Asha256:[0-9A-Fa-f]{64}\z"))
                 throw new InvalidDataException("GitHub did not supply a valid SHA-256 for the expected asset.");
-            return new PublishedRelease { Version = version, Package = expected, Digest = digest.Substring(7) };
+            return new PublishedRelease {
+                Version = version, Package = expected, Digest = digest.Substring(7),
+                Notes = Data.Get(data, "body") as string ?? ""
+            };
         }
 
         internal static Task<ThemePackage> Download(PublishedRelease release)
         {
-            return Task.Run(() =>
-            {
-                var bytes = Fetch(release.Package, AssetHosts, Data.MaxArchive);
-                if (!Data.MatchesHash(bytes, release.Digest))
-                    throw new InvalidDataException("The downloaded ZIP failed the SHA-256 check.");
-                var package = ThemePackage.ReadZip(bytes);
-                if (!package.Version.Equals(release.Version))
-                    throw new InvalidDataException("The downloaded theme does not match the release tag.");
-                return package;
-            });
+            return Task.Run(() => ValidateDownload(release, Fetch(release.Package, AssetHosts, Data.MaxArchive)));
+        }
+
+        internal static ThemePackage ValidateDownload(PublishedRelease release, byte[] bytes)
+        {
+            if (!Data.MatchesHash(bytes, release.Digest))
+                throw new InvalidDataException("The downloaded ZIP failed the SHA-256 check.");
+            var package = ThemePackage.ReadZip(bytes);
+            if (!package.Version.Equals(release.Version))
+                throw new InvalidDataException("The downloaded theme does not match the release tag.");
+            return package;
         }
 
         private static byte[] Fetch(Uri address, string[] allowed, int limit)
@@ -77,7 +82,7 @@ namespace SteamNext.Setup
                     throw new InvalidDataException("GitHub returned a URL outside the authorized hosts.");
                 var request = (HttpWebRequest)WebRequest.Create(address);
                 request.AllowAutoRedirect = false;
-                request.UserAgent = "Steam-Next-Setup/" + BuildInfo.Version;
+                request.UserAgent = "Steam-Next-Setup/" + BuildInfo.SetupVersion;
                 request.Timeout = 15000;
                 request.ReadWriteTimeout = 15000;
                 using (var response = (HttpWebResponse)request.GetResponse())

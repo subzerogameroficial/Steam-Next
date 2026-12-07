@@ -13,7 +13,7 @@ namespace SteamNext.Setup
     internal static class Data
     {
         internal const int MaxArchive = 16 * 1024 * 1024;
-        private const int MaxJson = 8 * 1024 * 1024;
+        private const int MaxJson = 16 * 1024 * 1024;
         internal static readonly UTF8Encoding Utf8 = new UTF8Encoding(false, true);
 
         internal static Dictionary<string, object> Json(string text)
@@ -137,14 +137,55 @@ namespace SteamNext.Setup
         internal static ThemePackage ReadInstalled(string directory)
         {
             var files = new Dictionary<string, byte[]>(StringComparer.Ordinal);
-            foreach (var path in Directory.GetFileSystemEntries(directory))
+            foreach (var path in CheckOwnedFiles(directory))
+                files.Add(Path.GetFileName(path), Data.ReadFile(path, MaxThemeFile));
+            return new ThemePackage(files);
+        }
+
+        internal static string[] CheckOwnedFiles(string directory)
+        {
+            var entries = Directory.GetFileSystemEntries(directory);
+            foreach (var path in entries)
             {
                 var name = Path.GetFileName(path);
                 if (!Files.Contains(name, StringComparer.Ordinal) || Directory.Exists(path))
                     throw new InvalidDataException("The theme folder contains files Steam Next did not install.");
-                files.Add(name, Data.ReadFile(Paths.Child(directory, name), MaxThemeFile));
+                Paths.Child(directory, name);
             }
-            return new ThemePackage(files);
+            return entries;
+        }
+
+        internal static Version RepairableVersion(string directory)
+        {
+            CheckOwnedFiles(directory);
+            foreach (var name in new[] { "manifest.json", "skin.json" })
+            {
+                var path = Paths.Child(directory, name);
+                if (!File.Exists(path)) continue;
+                try
+                {
+                    var data = Data.Json(Data.Text(Data.ReadFile(path, MaxThemeFile)));
+                    if (Data.Get(data, "id") as string == Id ||
+                        (Data.Get(data, "name") as string ?? "").StartsWith("Steam Next", StringComparison.Ordinal))
+                        return Data.VersionOf(Data.Get(data, "version") as string);
+                }
+                catch (ArgumentException) { }
+                catch (InvalidOperationException) { }
+                catch (InvalidDataException) { }
+            }
+            throw new InvalidDataException("Steam Next could not identify this folder safely.");
+        }
+
+        internal byte[] Archive()
+        {
+            using (var output = new MemoryStream())
+            {
+                using (var archive = new ZipArchive(output, ZipArchiveMode.Create, true))
+                    foreach (var entry in contents)
+                        using (var stream = archive.CreateEntry("theme/" + entry.Key).Open())
+                            stream.Write(entry.Value, 0, entry.Value.Length);
+                return output.ToArray();
+            }
         }
 
         internal void Extract(string directory)
