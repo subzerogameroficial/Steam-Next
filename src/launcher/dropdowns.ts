@@ -4,12 +4,14 @@ import { iconMask } from "../menu/icons";
 import { menuFocus } from "../menu/position";
 import { placeRootMenus } from "./rootMenuPlacement";
 
-export function mainMenu(bar: HTMLElement, menus: HTMLElement, logo: SVGSVGElement, onLibrary: () => void, onToggle: () => void) {
+export function mainMenu(bar: HTMLElement, menus: HTMLElement, logo: SVGSVGElement | null | undefined, onLibrary: () => void, onToggle: () => void) {
   const brand = button("Menu principal da Steam", "menu", toggle);
-  const mark = logo.cloneNode(true) as SVGSVGElement;
-  mark.removeAttribute("class");
-  mark.classList.add("sn-ch-steam");
-  brand.replaceChildren(mark, span("Steam Next"));
+  if (logo) {
+    const mark = logo.cloneNode(true) as SVGSVGElement;
+    mark.setAttribute("class", "sn-ch-steam");
+    brand.replaceChildren(mark);
+  }
+  brand.append(span("Steam Next"));
   brand.classList.add("sn-ch-brand");
   brand.setAttribute("aria-expanded", "false");
   bar.append(brand);
@@ -41,12 +43,12 @@ export function mainMenu(bar: HTMLElement, menus: HTMLElement, logo: SVGSVGEleme
     extras.append(item);
     return item;
   }
-  const arrows = [...bar.querySelectorAll<SVGSVGElement>(".SuperNav > svg.Arrow")];
+  const arrows = [...bar.querySelectorAll<SVGSVGElement>(".SuperNav > .Arrow")];
   const history =
     arrows.length === 2
       ? arrows.map((arrow, i) => {
           const item = extra(i === 0 ? "Voltar" : "Avançar", i === 0 ? "left" : "right", () => {
-            if (arrow.isConnected && !arrow.classList.contains("Disabled"))
+            if (arrow.isConnected && !arrow.matches(".Disabled"))
               arrow.dispatchEvent(new MouseEvent("click", { bubbles: true }));
           });
           return { arrow, item };
@@ -70,7 +72,7 @@ export function mainMenu(bar: HTMLElement, menus: HTMLElement, logo: SVGSVGEleme
   function toggle() {
     if (bar.hasAttribute("data-sn-menu")) close();
     else {
-      for (const { arrow, item } of history) item.disabled = arrow.classList.contains("Disabled");
+      for (const { arrow, item } of history) item.disabled = arrow.matches(".Disabled");
       bar.setAttribute("data-sn-menu", "");
       brand.setAttribute("aria-expanded", "true");
       onToggle();

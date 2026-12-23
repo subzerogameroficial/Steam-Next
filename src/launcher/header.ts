@@ -9,12 +9,12 @@ export function mountHeader(bar: HTMLElement, onLibrary: () => void) {
   const menus = bar.querySelector<HTMLElement>(":scope > .TitleBar > .RootMenuBar"),
     nav = bar.querySelector<HTMLElement>(":scope > .SuperNavBar > .SuperNav");
   const account = bar.querySelector<HTMLElement>(".TitleBarControls .AccountMenu"),
-    logo = menus?.querySelector<SVGSVGElement>(".SteamButton svg.Logo");
+    // Millennium 3.8 remaps standalone class selectors but may leave svg.Logo unchanged.
+    logo = menus?.querySelector<SVGSVGElement>(".SteamButton > svg, .SteamButton .Logo");
   if (
     !menus ||
     !nav ||
     !account ||
-    !logo ||
     menus.querySelectorAll(".RootMenuButton").length < 5 ||
     !hasWindowControls(bar)
   )
@@ -39,7 +39,8 @@ export function mountHeader(bar: HTMLElement, onLibrary: () => void) {
   return {
     valid: () => {
       syncLayers();
-      return nav.isConnected && menus.isConnected && account.isConnected &&
+      return bar.hasAttribute("data-sn-header") && !!bar.querySelector(":scope > .sn-ch-brand") &&
+        nav.isConnected && menus.isConnected && account.isConnected &&
         friends.isConnected && search.isConnected && links.sync();
     },
     remove() {

@@ -271,7 +271,7 @@ export function mount() {
           (n) =>
             n instanceof Element &&
             n.matches(
-              ".TopBar,.SuperNavBar,.TitleBar,.WindowControls,.RootMenuBar,.TitleBarControls,.SuperNav,.SuperNavMenu,.AccountMenu,.BottomBar,.DownloadStatus,.FriendsButton",
+              ".TopBar,.SuperNavBar,.TitleBar,.WindowControls,.RootMenuBar,.RootMenuButton,.SteamButton,.TitleBarControls,.SuperNav,.SuperNavMenu,.AccountMenu,.BottomBar,.DownloadStatus,.FriendsButton,.sn-ch-brand,.sn-ch-search,.sn-ch-head-friends",
             ),
         ),
       )

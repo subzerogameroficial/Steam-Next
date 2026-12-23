@@ -45,7 +45,7 @@ html {
   outline: 2px solid var(--sn-ch-blue);
   outline-offset: -2px;
 }
-.TopBar[data-sn-header][data-sn-history-menu] .SuperNav > svg.Arrow {
+.TopBar[data-sn-header][data-sn-history-menu] .SuperNav > .Arrow {
   display: none;
 }
 .sn-ch-menu-extras .sn-ch-button:disabled {
@@ -258,6 +258,7 @@ html .TopBar[data-sn-header] .SuperNavMenu.Selected .MenuButton::after {
   min-width: 34px;
 }
 .sn-ch-search > .sn-ch-button {
+  min-width: 0;
   width: 100%;
   height: 38px;
   padding: 0 12px;

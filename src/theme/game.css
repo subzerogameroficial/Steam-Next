@@ -173,22 +173,22 @@
   height: auto;
 }
 [data-sn-game-page] .InPage .InnerContainer > .Row {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  grid-template-areas: "play controls" "stats stats";
+  display: flex;
+  flex-flow: row wrap;
   align-items: center;
+  justify-content: flex-start;
   gap: 15px;
   height: auto;
 }
 [data-sn-game-page] .InPage .ActionSection {
-  grid-area: play;
+  order: 0;
   width: auto;
   height: auto;
   margin: 0;
 }
 [data-sn-game-page] .InPage .RightControls {
-  grid-area: controls;
-  justify-self: start;
+  order: 1;
+  flex: none;
   width: auto;
   margin: 0;
 }
@@ -261,8 +261,59 @@
 [data-sn-game-page] .PlayBar .PlayButtonContainer.Green .PlayButton .SVGIcon_Play path {
   fill: currentColor;
 }
+/* Keep the remote device picker as a separate native action in the split button. */
+[data-sn-game-page] .PlayBar .PlayButtonContainer:has(> .StreamingSelector) {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+}
+[data-sn-game-page] .InPage .ActionSection .PlayButtonContainer:not(.LongButton) {
+  height: auto;
+}
+[data-sn-game-page] .PlayBar .PlayButtonContainer:has(> .StreamingSelector) > .PlayButton {
+  border-start-end-radius: 6px;
+  border-end-end-radius: 6px;
+}
+[data-sn-game-page] .PlayBar .PlayButtonContainer > .StreamingSelector {
+  display: grid;
+  place-items: center;
+  flex: none;
+  align-self: stretch;
+  width: 40px;
+  height: auto;
+  margin: 0;
+  padding: 0 4px 0 0;
+  border: 1px solid color-mix(in srgb, var(--sn-game-led) 42%, var(--sn-line));
+  border-radius: 6px 999px 999px 6px;
+  background: color-mix(in srgb, var(--sn-game-led) 27%, var(--sn-raised));
+  color: var(--sn-text);
+  transition: filter var(--sn-duration);
+}
+[data-sn-game-page] .PlayBar .PlayButtonContainer.Green > .StreamingSelector {
+  background: color-mix(in srgb, var(--sn-game-play), #749f74 24%);
+  color: var(--sn-game-play-ink);
+  border-color: transparent;
+}
+[data-sn-game-page] .PlayBar .PlayButtonContainer > .StreamingSelector:is(:hover, :focus-visible) {
+  filter: brightness(1.14);
+}
+[data-sn-game-page] .PlayBar .StreamingSelector svg {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  color: inherit;
+}
+[data-sn-game-page] .PlayBar .StreamingSelector svg :is(path, polygon) {
+  fill: currentColor;
+}
+[data-sn-game-page] > .PlayBar.StickyHeader .PlayButtonContainer > .StreamingSelector {
+  width: 32px;
+}
 [data-sn-game-page] .AppDetailsOverviewPanel .InPage .StatusAndStats {
-  grid-area: stats;
+  order: 2;
+  flex: 1 0 100%;
+  gap: 8px;
+  align-items: center;
   width: 100%;
   min-width: 0;
   height: auto;
@@ -273,6 +324,39 @@
   position: static;
   width: 100%;
   height: auto !important;
+  min-width: 0;
+  flex: 1 1 min(420px, 100%);
+}
+[data-sn-game-page] .InPage .StatusAndStats .DetailsSection:has(.DetailsSectionStatus) {
+  box-sizing: border-box;
+  align-self: center;
+  justify-content: center;
+  min-height: 44px;
+  height: auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid color-mix(in srgb, var(--sn-game-led) 25%, var(--sn-line));
+  border-radius: var(--sn-game-image-edge);
+  background: color-mix(in srgb, var(--sn-game-led) 9%, var(--sn-surface));
+}
+[data-sn-game-page] .InPage .StatusAndStats .DetailsSectionStatus {
+  color: var(--sn-text);
+  font: 600 13px / 1.4 var(--sn-font);
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+[data-sn-game-page] .InPage .DetailsSectionStatus:not(:empty)::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: 9px;
+  border-radius: 50%;
+  background: var(--sn-game-led);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--sn-game-led) 14%, transparent);
 }
 [data-sn-game-page] .InPage .GameStatsSection {
   display: flex;
