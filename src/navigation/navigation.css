@@ -65,7 +65,7 @@
   height: 19px;
 }
 .sn-app .sn-rail-btn.current svg {
-  color: var(--sn-art, var(--sn-accent));
+  color: var(--sn-accent);
 }
 .sn-rail-foot {
   padding-top: 10px;

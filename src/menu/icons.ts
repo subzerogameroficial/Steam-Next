@@ -1,6 +1,26 @@
 import { paths, type IconName } from "../ui/icons";
 
 const icons: [IconName, RegExp][] = [
+  ["home", /^p[áa]gina inicial\b/],
+  ["compass", /^((lista|fila) (de )?descob|discovery queue)/],
+  ["calendar", /^(calend[áa]rio|personal calendar|your calendar)\b/],
+  ["list", /^(listas|tabelas|charts|top sellers)\b/],
+  ["chat", /^(discuss[oõ]es|discussions)\b/],
+  ["tools", /^(oficina|workshop)\b/],
+  ["cart", /^(mercado|market|community market)\b/],
+  ["screen", /^(transmiss[oõ]es|broadcasts?)\b/],
+  ["activity", /^(atividade|activity)\b/],
+  ["friends", /^(grupos|groups)\b/],
+  ["image", /^(conte[úu]do|content)\b/],
+  ["trophy", /^(ins[ií]gnias|badges)\b/],
+  ["box", /^(invent[áa]rio|inventory)\b/],
+  ["replay", /^(replay steam|steam replay)\b/],
+  ["user", /^(detalhes da conta|account details)\b/],
+  ["wallet", /^(ver (a )?minha carteira|view (my )?wallet)\b/],
+  ["swap", /^((mudar|trocar) (de )?conta|(change|switch) account)\b/],
+  ["power", /^((finalizar|terminar|encerrar) sess[ãa]o|sign out|log out)\b/],
+  ["screen", /^(este dispositivo|this device)\b/],
+  ["play", /^(jogar em um tablet|play on a tablet)/],
   ["trash", /^(desinstalar|uninstall|excluir|delete)\b/],
   [
     "settings",
@@ -64,7 +84,12 @@ export function iconForTrayLabel(label: string) {
   );
 }
 
+const masks = new Map<IconName, string>();
 export function iconMask(icon: IconName) {
+  const cached = masks.get(icon);
+  if (cached) return cached;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[icon]}"/></svg>`;
-  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  const mask = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  masks.set(icon, mask);
+  return mask;
 }

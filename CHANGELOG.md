@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.4
+
+- Restored live friend counts and download controls on the updated Steam client.
+- Added hover navigation to the Steam Next menu and filled in missing store, library, community and account icons.
+- Kept the library Play button and selected navigation icon on the configured accent while retaining artwork colors for highlights.
+- Refined the native device picker, restored round friend portraits and the Friends shortcut on game pages.
+- Reduced repeated work during library updates and cached menu icons.
+
 ## 1.9.3
 
 - Restored the Steam Next header on Millennium 3.8 and kept navigation available when the native logo changes.

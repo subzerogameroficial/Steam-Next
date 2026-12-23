@@ -145,8 +145,8 @@
   font-weight: 670;
 }
 .sn-app .sn-primary {
-  background: var(--sn-art, var(--sn-accent));
-  color: var(--sn-art-ink, var(--sn-ink));
+  background: var(--sn-accent);
+  color: var(--sn-ink);
 }
 .sn-app .sn-primary:hover {
   transform: translateY(-1px);

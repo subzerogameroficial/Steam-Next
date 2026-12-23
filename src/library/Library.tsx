@@ -11,7 +11,7 @@ import {
 import { getPrefs, subscribe, save } from "../settings/preferences";
 import { Settings } from "../settings/Settings";
 import { effective } from "../theme/tokens";
-import { extract, ink } from "../theme/colors";
+import { extract } from "../theme/colors";
 import { Sidebar } from "../navigation/Sidebar";
 import { Hero } from "./Hero";
 import { Insights } from "./Insights";
@@ -107,7 +107,7 @@ export function Library({
   }, [menu]);
   const recent = React.useMemo(() => selectGames(model, "recent", "", "last"), [model]);
   const favorites = React.useMemo(() => selectGames(model, "favorites", "", "last"), [model]);
-  const manual = model.games.find((g) => g.id === p.heroId),
+  const manual = React.useMemo(() => model.games.find((g) => g.id === p.heroId), [model, p.heroId]),
     heroPool =
       p.heroSource === "Seleção manual" && manual
         ? [manual]
@@ -134,10 +134,8 @@ export function Library({
     const color = e.dynamic && img ? extract(img) : undefined;
     if (color) {
       el.style.setProperty("--sn-art", color);
-      el.style.setProperty("--sn-art-ink", ink(color));
     } else {
       el.style.removeProperty("--sn-art");
-      el.style.removeProperty("--sn-art-ink");
     }
   };
   React.useLayoutEffect(() => {
@@ -162,11 +160,14 @@ export function Library({
     setSort("default");
     port.current?.scrollTo({ top: 0 });
   };
-  const filterGroups: MenuSelectGroup[] = [{ label: "Biblioteca", options: filters }];
-  if (model.collections.length)
-    filterGroups.push({ label: "Suas coleções", options: model.collections.map((c) => ["collection:" + c.id, c.name]) });
-  if (model.genres.length)
-    filterGroups.push({ label: "Gêneros e marcadores", options: model.genres.map((c) => ["tag:" + c.id, c.name]) });
+  const filterGroups = React.useMemo(() => {
+    const groups: MenuSelectGroup[] = [{ label: "Biblioteca", options: filters }];
+    if (model.collections.length)
+      groups.push({ label: "Suas coleções", options: model.collections.map((c) => ["collection:" + c.id, c.name]) });
+    if (model.genres.length)
+      groups.push({ label: "Gêneros e marcadores", options: model.genres.map((c) => ["tag:" + c.id, c.name]) });
+    return groups;
+  }, [model]);
   const grid = (
     <section className="sn-section" key="grid">
       <div className="sn-section-head">

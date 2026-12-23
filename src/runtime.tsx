@@ -3,7 +3,7 @@ import { navigate, readLibrary, type Library as Model } from "./compatibility/li
 import { Library } from "./library/Library";
 import { Boundary } from "./ui/Boundary";
 import { applyTokens, clearTokens, effective } from "./theme/tokens";
-import { extract, ink } from "./theme/colors";
+import { extract } from "./theme/colors";
 import { getPrefs, onStorage, save, subscribe } from "./settings/preferences";
 import { gameNavigation } from "./navigation/GameNavigation";
 import { downloadsLayout } from "./theme/downloads";
@@ -150,10 +150,7 @@ export function mount() {
   const paintGame = () => {
     if (!image || !effective(ds()).dynamic) return;
     const color = extract(image);
-    if (color) {
-      html.style.setProperty("--sn-art", color);
-      html.style.setProperty("--sn-art-ink", ink(color));
-    }
+    if (color) html.style.setProperty("--sn-art", color);
   };
   function detailColor() {
     const next = document.querySelector<HTMLImageElement>(
@@ -161,10 +158,7 @@ export function mount() {
     );
     if (next === image) return;
     image?.removeEventListener("load", paintGame);
-    if (image) {
-      html.style.removeProperty("--sn-art");
-      html.style.removeProperty("--sn-art-ink");
-    }
+    if (image) html.style.removeProperty("--sn-art");
     image = next;
     if (next) {
       next.addEventListener("load", paintGame);
@@ -249,7 +243,6 @@ export function mount() {
     image?.removeEventListener("load", paintGame);
     image = null;
     html.style.removeProperty("--sn-art");
-    html.style.removeProperty("--sn-art-ink");
   }
   function schedule() {
     if (!frame && active) frame = requestAnimationFrame(check);
@@ -265,6 +258,8 @@ export function mount() {
   }
   const observer = new MutationObserver((records) => {
     if (!ds().enabled || document.hidden) return;
+    // The React library owns this subtree. Steam navigation and menu portals live outside it.
+    if (stage?.isConnected && nativeSurface?.isConnected && records.every(r => stage!.contains(r.target))) return;
     if (
       records.some((r) =>
         [...r.addedNodes, ...r.removedNodes].some(

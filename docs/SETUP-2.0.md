@@ -1,6 +1,6 @@
 # Steam Next Setup 2.0
 
-O gerenciador Windows tem versão **2.1.0**. O pacote **1.9.3** inclui o tema atualizado. A interface está em português brasileiro.
+O gerenciador Windows tem versão **2.1.0**. O pacote **1.9.4** inclui o tema atualizado. A interface está em português brasileiro.
 
 ![Steam Next Setup no Windows com uma pasta de teste, Millennium detectado e o botão Instalar tema](assets/steam-next-windows-setup.png)
 

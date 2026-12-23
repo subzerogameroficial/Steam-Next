@@ -1,5 +1,13 @@
 import { React } from "../compatibility/contracts";
 export const paths = {
+  calendar: "M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2z M3 10h18 M8 3v4 M16 3v4 M8 15h2",
+  activity: "M2 12h5l3-9 4 18 3-9h5",
+  wallet: "M20 8H5a2 2 0 0 1 0-4h12v4 M3 6v12q0 2 2 2h15V8 M20 12h-5v4h5",
+  swap: "M3 8h17l-4-4 M21 16H4l4 4",
+  box: "m12 2 9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5",
+  compass: "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0z M16 8l-3 5-5 3 3-5z",
+  tools: "M21 8a6 6 0 0 1-8 6l-7 7-3-3 7-7a6 6 0 0 1 7-8l-4 4 4 4 4-4z",
+  replay: "M4 10a8 8 0 1 1 1 7 M4 5v5h5 M11 9l4 3-4 3z",
   cart: "M2 3h3l3 12h11l3-9H6 M9 20h.1m9.9 0h.1",
   console: "m3 7 5 5-5 5 M11 18h10",
   screen: "M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z M12 17v3 M8 20h8",

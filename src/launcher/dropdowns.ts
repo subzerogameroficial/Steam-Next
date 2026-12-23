@@ -12,6 +12,8 @@ export function mainMenu(bar: HTMLElement, menus: HTMLElement, logo: SVGSVGEleme
     brand.replaceChildren(mark);
   }
   brand.append(span("Steam Next"));
+  brand.removeAttribute("title");
+  brand.setAttribute("aria-haspopup", "menu");
   brand.classList.add("sn-ch-brand");
   brand.setAttribute("aria-expanded", "false");
   bar.append(brand);
@@ -69,17 +71,53 @@ export function mainMenu(bar: HTMLElement, menus: HTMLElement, logo: SVGSVGEleme
   }
   menus.append(extras);
   const removePlacement = placeRootMenus(menus);
+  let timer = 0;
+  function cancel() {
+    window.clearTimeout(timer);
+  }
+  function enter(e: PointerEvent) {
+    if (e.pointerType === "touch") return;
+    cancel();
+    if (e.currentTarget === brand && !bar.hasAttribute("data-sn-menu"))
+      timer = window.setTimeout(() => {
+        if (brand.matches(":hover") && !bar.querySelector(".sn-ch-search-panel:popover-open"))
+          open(false);
+      }, 120);
+  }
+  function leave(e: PointerEvent) {
+    if (e.pointerType === "touch") return;
+    cancel();
+    if (!bar.hasAttribute("data-sn-menu")) return;
+    // Native submenus occupy their own window. Keep the parent alive on that crossing.
+    const crossedWindow = !e.relatedTarget;
+    timer = window.setTimeout(() => {
+      if (brand.matches(":hover") || menus.matches(":hover")) return;
+      if (crossedWindow && menus.querySelector(".RootMenuButton.MenuOpen")) return;
+      close();
+    }, 190);
+  }
+  function returned(e: PointerEvent) {
+    if (e.relatedTarget || e.pointerType === "touch") return;
+    outside(e);
+  }
+  function open(focus: boolean) {
+    if (bar.hasAttribute("data-sn-menu")) return;
+    for (const { arrow, item } of history) item.disabled = arrow.matches(".Disabled");
+    bar.setAttribute("data-sn-menu", "");
+    brand.setAttribute("aria-expanded", "true");
+    onToggle();
+    const first = nativeButtons()[0];
+    if (focus) first?.focus();
+    document.addEventListener("pointerover", returned, true);
+  }
   function toggle() {
+    cancel();
     if (bar.hasAttribute("data-sn-menu")) close();
-    else {
-      for (const { arrow, item } of history) item.disabled = arrow.matches(".Disabled");
-      bar.setAttribute("data-sn-menu", "");
-      brand.setAttribute("aria-expanded", "true");
-      onToggle();
-      nativeButtons()[0]?.focus();
-    }
+    else open(true);
   }
   function close() {
+    cancel();
+    document.removeEventListener("pointerover", returned, true);
     if (!bar.hasAttribute("data-sn-menu")) return;
     bar.removeAttribute("data-sn-menu");
     brand.setAttribute("aria-expanded", "false");
@@ -113,11 +151,19 @@ export function mainMenu(bar: HTMLElement, menus: HTMLElement, logo: SVGSVGEleme
       focus[i].click();
     }
   }
+  for (const node of [brand, menus]) {
+    node.addEventListener("pointerenter", enter);
+    node.addEventListener("pointerleave", leave);
+  }
   document.addEventListener("pointerdown", outside, true);
   document.addEventListener("click", outside, true);
   document.addEventListener("keydown", key);
   return () => {
     close();
+    for (const node of [brand, menus]) {
+      node.removeEventListener("pointerenter", enter);
+      node.removeEventListener("pointerleave", leave);
+    }
     removePlacement?.();
     bar.removeAttribute("data-sn-history-menu");
     brand.remove();

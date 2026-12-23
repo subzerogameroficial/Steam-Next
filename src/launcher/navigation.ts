@@ -6,7 +6,7 @@ import { menuFocus, positionMenu } from "../menu/position";
 
 const roles = ["cart", "grid", "friends", "user", "console"] as const;
 export function navigation(nav: HTMLElement, account: HTMLElement) {
-  const decorated = new Map<HTMLElement, { node: Element; title: string | null }>();
+  const decorated = new Map<HTMLElement, { node: Element; label: string | null }>();
   function sync() {
     const items = [...nav.querySelectorAll<HTMLElement>(":scope > .SuperNavMenu > .MenuButton")];
     // Nesta árvore o quarto destino é o perfil da conta. Tamanhos desconhecidos preservam o texto nativo.
@@ -15,12 +15,13 @@ export function navigation(nav: HTMLElement, account: HTMLElement) {
       let row = decorated.get(el);
       if (!row || !el.contains(row.node)) {
         const node = icon(roles[i]);
-        row = { node, title: row?.title ?? el.getAttribute("title") };
+        row = { node, label: row ? row.label : el.getAttribute("aria-label") };
         el.prepend(node);
         decorated.set(el, row);
       }
-      el.dataset.snDest = roles[i];
-      el.title = el.textContent?.trim() || "";
+      if (el.dataset.snDest !== roles[i]) el.dataset.snDest = roles[i];
+      const label = el.textContent?.trim();
+      if (label && !row.label && el.getAttribute("aria-label") !== label) el.setAttribute("aria-label", label);
       if (i === 3) {
         const image = account.querySelector<HTMLImageElement>(".avatarHolder img");
         if (image?.src && (!(row.node instanceof HTMLImageElement) || row.node.src !== image.src)) {
@@ -42,8 +43,7 @@ export function navigation(nav: HTMLElement, account: HTMLElement) {
       for (const [el, row] of decorated) {
         row.node.remove();
         delete el.dataset.snDest;
-        if (row.title === null) el.removeAttribute("title");
-        else el.title = row.title;
+        if (row.label === null) el.removeAttribute("aria-label");
       }
       decorated.clear();
     },

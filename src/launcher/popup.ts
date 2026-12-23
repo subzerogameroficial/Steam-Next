@@ -16,6 +16,7 @@ export function launcherPopup() {
       root.style.setProperty("--sn-menu-available", Math.max(160, screen.availWidth - 32) + "px");
       root.style.setProperty("--sn-menu-height", Math.max(80, screen.availHeight - 48) + "px");
       root.dataset.snNativeMenu = launcher.footer ? "on" : "no-footer";
+      root.toggleAttribute("data-sn-supernav", document.title.endsWith(" Supernav"));
       root.dataset.snMenuMotion = String(launcher.motion && !p.reduce && !p.performance);
       dispose ??= nativeMenus();
     } else reset();
@@ -24,6 +25,7 @@ export function launcherPopup() {
     dispose?.();
     dispose = undefined;
     delete root.dataset.snNativeMenu;
+    root.removeAttribute("data-sn-supernav");
     delete root.dataset.snMenuMotion;
     clearTokens(root);
   }

@@ -1,6 +1,6 @@
 const shortcuts = [
   [".ActivityFeedContainer:not(.Rollup)", "Atividade"],
-  [".FriendsSection", "Amigos"],
+  [".FriendsSection, .FriendsOverflow", "Amigos"],
   [".RightAchievementSection, .AppDetailsSection:has(.ProgressRow)", "Conquistas"],
   [".ScreenshotsSection", "Capturas"],
   [".DLCSection", "DLC"],

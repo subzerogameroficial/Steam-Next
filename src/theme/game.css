@@ -261,53 +261,61 @@
 [data-sn-game-page] .PlayBar .PlayButtonContainer.Green .PlayButton .SVGIcon_Play path {
   fill: currentColor;
 }
-/* Keep the remote device picker as a separate native action in the split button. */
+/* Keep the native device target alongside the other secondary actions. */
 [data-sn-game-page] .PlayBar .PlayButtonContainer:has(> .StreamingSelector) {
   display: flex;
-  align-items: stretch;
-  gap: 2px;
+  align-items: center;
+  gap: 10px;
+}
+[data-sn-game-page] .InPage .Row:has(.StreamingSelector) {
+  column-gap: 8px;
 }
 [data-sn-game-page] .InPage .ActionSection .PlayButtonContainer:not(.LongButton) {
   height: auto;
 }
 [data-sn-game-page] .PlayBar .PlayButtonContainer:has(> .StreamingSelector) > .PlayButton {
-  border-start-end-radius: 6px;
-  border-end-end-radius: 6px;
+  border-radius: 999px;
 }
 [data-sn-game-page] .PlayBar .PlayButtonContainer > .StreamingSelector {
   display: grid;
   place-items: center;
   flex: none;
-  align-self: stretch;
-  width: 40px;
-  height: auto;
+  box-sizing: border-box;
+  align-self: center;
+  width: 39px;
+  height: 39px;
   margin: 0;
-  padding: 0 4px 0 0;
-  border: 1px solid color-mix(in srgb, var(--sn-game-led) 42%, var(--sn-line));
-  border-radius: 6px 999px 999px 6px;
-  background: color-mix(in srgb, var(--sn-game-led) 27%, var(--sn-raised));
-  color: var(--sn-text);
-  transition: filter var(--sn-duration);
-}
-[data-sn-game-page] .PlayBar .PlayButtonContainer.Green > .StreamingSelector {
-  background: color-mix(in srgb, var(--sn-game-play), #749f74 24%);
-  color: var(--sn-game-play-ink);
-  border-color: transparent;
+  padding: 0;
+  border: 1px solid var(--sn-line);
+  border-radius: var(--sn-game-image-edge);
+  background: var(--sn-game-glass);
+  color: var(--sn-muted);
+  transition: background var(--sn-duration), color var(--sn-duration);
 }
 [data-sn-game-page] .PlayBar .PlayButtonContainer > .StreamingSelector:is(:hover, :focus-visible) {
-  filter: brightness(1.14);
+  background: var(--sn-raised);
+  color: var(--sn-text);
+  border-color: var(--sn-line-hi);
 }
 [data-sn-game-page] .PlayBar .StreamingSelector svg {
-  width: 16px;
-  height: 16px;
+  grid-area: 1 / 1;
+  opacity: 0;
   margin: 0;
-  color: inherit;
 }
-[data-sn-game-page] .PlayBar .StreamingSelector svg :is(path, polygon) {
-  fill: currentColor;
+[data-sn-game-page] .PlayBar .StreamingSelector::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 8px;
+  height: 8px;
+  margin-bottom: 4px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
 }
 [data-sn-game-page] > .PlayBar.StickyHeader .PlayButtonContainer > .StreamingSelector {
   width: 32px;
+  height: 32px;
 }
 [data-sn-game-page] .AppDetailsOverviewPanel .InPage .StatusAndStats {
   order: 2;

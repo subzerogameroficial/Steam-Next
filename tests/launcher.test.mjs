@@ -4,7 +4,7 @@ import { build } from "esbuild";
 const { outputFiles } = await build({
   stdin: {
     contents:
-      'export * from "./src/launcher/settings"; export * from "./src/launcher/downloads"; export * from "./src/launcher/social";',
+      'export * from "./src/launcher/settings"; export * from "./src/launcher/downloads"; export * from "./src/launcher/social"; export {reactive} from "./src/launcher/compatibility";',
     resolveDir: process.cwd(),
   },
   platform: "node",
@@ -15,6 +15,19 @@ const { outputFiles } = await build({
 const api = await import(
   "data:text/javascript;base64," + Buffer.from(outputFiles[0].contents).toString("base64")
 );
+test("O rodapé reconhece autorun nas duas versões do cliente sem aceitar assinaturas parciais", () => {
+  const legacy = (opts) => opts.getDisposer_("Autorun", opts.requiresObservable);
+  const current = (opts) => opts.getDisposer_(`Autorun`, opts.requiresObservable);
+  const partial = (opts) => opts.getDisposer_("Autorun");
+  try {
+    for (const fn of [legacy, current, partial]) {
+      globalThis.window = { MILLENNIUM_API: { findModuleExport: test => [null, partial, fn].find(test) } };
+      assert.equal(api.reactive(), fn === partial ? undefined : fn);
+    }
+  } finally {
+    delete globalThis.window;
+  }
+});
 test("Preferências das barras são independentes e limitadas", () => {
   const p = api.validateLauncher({
     header: false,

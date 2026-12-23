@@ -2,7 +2,7 @@
 
 ![Marca Steam Next em um banner azul com crédito ao Millennium](docs/assets/banner.svg)
 
-[![Steam Next v1.9.3 para Windows 10 e 11 com Millennium 3.6.3 ou posterior da série 3.x](docs/assets/badges.svg)](https://github.com/subzerogameroficial/Steam-Next/releases/latest)
+[![Steam Next v1.9.4 para Windows 10 e 11 com Millennium 3.6.3 ou posterior da série 3.x](docs/assets/badges.svg)](https://github.com/subzerogameroficial/Steam-Next/releases/latest)
 
 [Baixar última versão](https://github.com/subzerogameroficial/Steam-Next/releases/latest) · [Instalação](#instalação) · [Site oficial do projeto](https://subzerogameroficial.github.io/Steam-Next/pt-br/) · [Perguntas frequentes](#perguntas-frequentes) · [English](README.md)
 

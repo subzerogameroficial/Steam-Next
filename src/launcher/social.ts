@@ -72,7 +72,16 @@ export function socialCenter(original: HTMLElement) {
     stop?.();
     const run = reactive();
     if (run) stop = run(paint);
-    else paint();
+    else {
+      // A client update may temporarily prevent subscriptions. Refresh on demand.
+      paint();
+      window.addEventListener("focus", paint);
+      host.addEventListener("pointerenter", paint);
+      stop = () => {
+        window.removeEventListener("focus", paint);
+        host.removeEventListener("pointerenter", paint);
+      };
+    }
   }
   bind();
   const off = subscribeLauncher(bind);

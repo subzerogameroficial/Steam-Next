@@ -71,9 +71,9 @@ export function reactive() {
       if (typeof v !== "function") return false;
       const source = Function.prototype.toString.call(v);
       return (
-        source.includes('"Autorun"') &&
         source.includes("getDisposer_") &&
-        source.includes("requiresObservable")
+        source.includes("requiresObservable") &&
+        /(["'`])Autorun\1/.test(source)
       );
     });
     observe = typeof run === "function" ? (run as Autorun) : undefined;

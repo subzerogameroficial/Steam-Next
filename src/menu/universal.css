@@ -281,9 +281,48 @@ html[data-sn-menu-ready] .contextMenuContents > .SubMenu > .Label {
   white-space: normal;
   overflow-wrap: anywhere;
 }
-html[data-sn-menu-ready] .AccountMenuPopup .AccountName {
+html[data-sn-menu-ready][data-sn-supernav] .contextMenuContents:has(> [role^="menuitem"]) {
+  min-inline-size: min(222px, var(--sn-menu-available)) !important;
+}
+html[data-sn-menu-ready][data-sn-native-menu] .contextMenuContents > .contextMenuItem[role^="menuitem"]:has(.LogoutButton .AccountName) {
+  height: auto !important;
+  padding-block: 0 !important;
+  line-height: 16px;
+  flex-shrink: 0;
+}
+html[data-sn-menu-ready] .contextMenuContents .LogoutButton:has(> .AccountName) {
+  flex-direction: column;
+  align-items: flex-start;
   min-inline-size: 0;
+  gap: 0;
+}
+html[data-sn-menu-ready] .contextMenuContents .AccountName {
+  font-size: 12px;
+  font-weight: 450;
+  margin-inline: 0;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   overflow-wrap: anywhere;
+}
+html[data-sn-menu-ready] .contextMenuContents:has(.StreamingContextMenuItem) {
+  inline-size: min(310px, var(--sn-menu-available)) !important;
+}
+html[data-sn-menu-ready] .contextMenuContents .StreamingContextMenuItem[role="menuitem"] {
+  height: auto;
+  padding-block: 10px;
+  border: 0;
+  box-shadow: none;
+  color: var(--sn-menu-text);
+  border-radius: var(--sn-menu-item-radius);
+}
+html[data-sn-menu-ready] .StreamingContextMenuItem .RemotePlayAnywhereDescription {
+  margin-top: 3px;
+  font: 400 12px / 1.45 var(--sn-font);
+  color: var(--sn-menu-muted);
+  opacity: 1;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }
 /* A Steam cria o popup com 2 px antes de calcular seu tamanho inicial.
    Depois de abrir, limite o conteúdo à área que o Windows reservou. */
@@ -304,6 +343,9 @@ html[data-sn-menu-ready] .AccountMenuPopup .AccountName {
     ) {
     min-inline-size: min(180px, 100vw);
     max-inline-size: min(440px, 100vw);
+  }
+  html[data-sn-menu-ready][data-sn-supernav].ContextMenuPopup .contextMenuContents:has(> [role^="menuitem"]) {
+    min-inline-size: min(222px, 100vw) !important;
   }
 }
 @media (min-height: 80px) {

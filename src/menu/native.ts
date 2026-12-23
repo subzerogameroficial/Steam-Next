@@ -21,6 +21,8 @@ export function nativeMenus() {
         )
           continue;
         const recentGame = row.querySelector(":scope > .JumpListGameName");
+        // The native selected device already has a check mark.
+        if (row.querySelector(":scope > .StreamingTargetLabel")) continue;
         const trayItem = row.querySelector(":scope > .JumpListItemText");
         if (
           (recentGame && row.querySelector(":scope > .GameIcon")) ||
@@ -35,7 +37,7 @@ export function nativeMenus() {
         let icon: IconName | undefined;
         if (recentGame) icon = "recent";
         else if (trayItem) icon = iconForTrayLabel(label);
-        else if (menu.classList.contains("AddGameMenu")) icon = addGame[index];
+        else if (menu.matches(".AddGameMenu")) icon = addGame[index];
         else icon = iconForLabel(label);
         row.setAttribute("data-sn-native-item", icon ?? "spacer");
         if (icon) row.style.setProperty("--sn-menu-glyph", iconMask(icon));
@@ -47,6 +49,7 @@ export function nativeMenus() {
     if (pending) return;
     for (const record of records) {
       const target = record.target;
+      if (target instanceof Element && target.closest("[data-sn-root]")) continue;
       if (
         (target instanceof Element && target.closest(context)) ||
         [...record.addedNodes, ...record.removedNodes].some(

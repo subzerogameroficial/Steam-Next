@@ -108,32 +108,32 @@
   outline: 1px solid var(--sn-game-led);
 }
 
-[data-sn-game-page] .FriendsSection .Subsection {
+[data-sn-game-page] :is(.FriendsSection, .AppDetailsSection:has(.FriendsOverflow)) .Subsection {
   margin-block: 0 10px;
   padding: 8px 0 1px;
   border-top: 1px solid var(--sn-game-rule);
 }
 
-[data-sn-game-page] .FriendsSection .Subsection:first-child {
+[data-sn-game-page] :is(.FriendsSection, .AppDetailsSection:has(.FriendsOverflow)) .Subsection:first-child {
   padding-block-start: 0;
   border: 0;
 }
 
-[data-sn-game-page] .FriendsSection .SubsectionHeader {
+[data-sn-game-page] :is(.FriendsSection, .AppDetailsSection:has(.FriendsOverflow)) .SubsectionHeader {
   margin: 0 0 8px;
   color: var(--sn-muted);
   font: 640 12px / 1.4 var(--sn-font);
 }
 
-[data-sn-game-page] .FriendsSection .OverflowBoxContent.NoMask {
+[data-sn-game-page] :is(.FriendsSection, .AppDetailsSection:has(.FriendsOverflow)) .OverflowBoxContent {
   gap: 5px;
 }
 
-[data-sn-game-page] .FriendsSection .OverflowBoxContent.NoMask:has(> .AvatarAndLabel) {
+[data-sn-game-page] :is(.FriendsSection, .AppDetailsSection:has(.FriendsOverflow)) .OverflowBoxContent:has(> .AvatarAndLabel) {
   row-gap: 0;
 }
 
-[data-sn-game-page] .FriendsSection .AvatarAndLabel {
+[data-sn-game-page] :is(.FriendsSection, .AppDetailsSection:has(.FriendsOverflow)) .AvatarAndLabel {
   box-sizing: border-box;
   flex: 0 0 max(min(100%, 140px), calc(50% - 3px));
   min-width: 0;
@@ -144,27 +144,32 @@
   border-radius: var(--sn-game-image-edge);
 }
 
-[data-sn-game-page] .FriendsSection .AvatarAndLabel:is(:hover, :focus-within) {
+[data-sn-game-page] :is(.FriendsSection, .AppDetailsSection:has(.FriendsOverflow)) .AvatarAndLabel:is(:hover, :focus-within) {
   background: var(--sn-glint);
 }
 
-[data-sn-game-page] .FriendsSection .LabelHolder {
+[data-sn-game-page] :is(.FriendsSection, .AppDetailsSection:has(.FriendsOverflow)) .LabelHolder {
   min-width: 0;
 }
 
-[data-sn-game-page] .FriendsSection .PlaytimeStatus {
+[data-sn-game-page] :is(.FriendsSection, .AppDetailsSection:has(.FriendsOverflow)) .PlaytimeStatus {
   color: var(--sn-muted);
 }
 
-[data-sn-game-page] .ColumnContainer :is(.FriendsSection, .EventActorAvatar) .avatarHolder {
+[data-sn-game-page] .ColumnContainer :is(.FriendsSection, .FriendsOverflow, .EventActorAvatar) .avatarHolder {
+  position: relative;
+  overflow: visible;
   border-radius: 50%;
 }
 
-[data-sn-game-page] .ColumnContainer :is(.FriendsSection, .EventActorAvatar) .avatarHolder .avatar {
-  border-radius: inherit;
+[data-sn-game-page] .ColumnContainer :is(.FriendsSection, .FriendsOverflow, .EventActorAvatar) .avatarHolder .avatar {
+  border-radius: 50%;
 }
 
-[data-sn-game-page] .ColumnContainer :is(.FriendsSection, .EventActorAvatar) .avatarStatus {
+[data-sn-game-page] .ColumnContainer :is(.FriendsSection, .FriendsOverflow, .EventActorAvatar) .avatarStatus {
+  box-sizing: content-box;
+  z-index: 1;
+  pointer-events: none;
   inline-size: 9px;
   block-size: 9px;
   inset: auto -1px -1px auto;
@@ -174,15 +179,15 @@
   box-shadow: none;
 }
 
-[data-sn-game-page] .ColumnContainer :is(.FriendsSection, .EventActorAvatar) .online .avatarStatus {
+[data-sn-game-page] .ColumnContainer :is(.FriendsSection, .FriendsOverflow, .EventActorAvatar) .online .avatarStatus {
   background: var(--sn-ok);
 }
 
-[data-sn-game-page] .ColumnContainer :is(.FriendsSection, .EventActorAvatar) .ingame .avatarStatus {
+[data-sn-game-page] .ColumnContainer :is(.FriendsSection, .FriendsOverflow, .EventActorAvatar) .ingame .avatarStatus {
   background: #8bd450;
 }
 
-[data-sn-game-page] .ColumnContainer :is(.FriendsSection, .EventActorAvatar) .awayOrSnooze .avatarStatus {
+[data-sn-game-page] .ColumnContainer :is(.FriendsSection, .FriendsOverflow, .EventActorAvatar) .awayOrSnooze .avatarStatus {
   background: var(--sn-update);
 }
 

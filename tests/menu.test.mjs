@@ -26,6 +26,22 @@ test("Ícones de ações reais reconhecem os rótulos da Steam em português e i
   assert.equal(iconForLabel("Steam Deck"), undefined);
 });
 
+test("Navegação e conta têm ícones em português e inglês", () => {
+  for (const [pt, en] of [
+    ["Página inicial", "Home"], ["Lista de descobrimento", "Discovery Queue"],
+    ["Calendário pessoal", "Personal Calendar"], ["Listas", "Charts"],
+    ["Discussões", "Discussions"], ["Oficina", "Workshop"], ["Mercado", "Market"],
+    ["Transmissões", "Broadcasts"], ["Atividade", "Activity"], ["Grupos", "Groups"],
+    ["Conteúdo", "Content"], ["Insígnias", "Badges"], ["Inventário", "Inventory"],
+    ["Replay Steam", "Steam Replay"], ["Detalhes da conta: exemplo", "Account details: demo"],
+    ["Ver a minha Carteira", "View my wallet"], ["Trocar conta...", "Change account"],
+    ["Finalizar sessão...", "Sign out"],
+  ]) {
+    assert.ok(iconForLabel(pt), pt);
+    assert.equal(iconForLabel(pt), iconForLabel(en), en);
+  }
+});
+
 test("A bandeja identifica atalhos específicos e reutiliza ícones dos outros menus", () => {
   assert.equal(iconForTrayLabel("Comunidade"), "friends");
   assert.equal(iconForTrayLabel("Big Picture"), "screen");
