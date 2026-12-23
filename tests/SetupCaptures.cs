@@ -47,7 +47,10 @@ namespace SteamNext.Setup
 
                 using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("SteamNext.Theme"))
                     new Installation(new SteamFolder(ready, true)).Install(ThemePackage.ReadZip(Data.Read(stream, Data.MaxArchive)), true, true);
-                using (var form = new SetupWindow(false, ready, new SetupOptions { Backup = true, Notify = true }))
+                var options = new SetupOptions { Backup = true, Notify = true };
+                int writes = 0;
+                bool consent = false;
+                using (var form = new SetupWindow(false, ready, options, value => writes++, () => consent))
                 {
                     Show(form, 1184, 850);
                     VerifyAction(form, "Reinstalar tema", true);
@@ -57,6 +60,25 @@ namespace SteamNext.Setup
                     if (backup.Visible) throw new InvalidOperationException("Advanced options did not collapse.");
                     advanced.PerformClick();
                     if (!backup.Visible) throw new InvalidOperationException("Advanced options did not expand.");
+                    var controls = Descendants(form).OfType<SwitchButton>().Where(c => c.Square).ToDictionary(c => c.Text);
+                    var automatic = controls["Atualizações automáticas"];
+                    var safe = controls["Modo seguro"];
+                    var preserve = controls["Manter o tema atual"];
+                    var settings = controls["Abrir configurações após instalar"];
+                    var logs = controls["Logs detalhados locais"];
+                    automatic.Checked = true;
+                    if (automatic.Checked || options.Automatic || writes != 0) throw new Exception("Autoupdate without consent.");
+                    consent = true;
+                    backup.Checked = false;
+                    automatic.Checked = preserve.Checked = logs.Checked = settings.Checked = true;
+                    safe.Checked = true;
+                    if (writes != 6 || options.Backup || !options.Automatic || !options.SafeMode || !options.KeepCurrent ||
+                        !options.OpenSettings || !options.Detailed || automatic.Enabled || settings.Enabled || preserve.Enabled)
+                        throw new Exception("Advanced settings or safe mode failed.");
+                    safe.Checked = false;
+                    if (!automatic.Enabled || !settings.Enabled || !preserve.Enabled) throw new Exception("Preferences stayed disabled.");
+                    automatic.Checked = preserve.Checked = logs.Checked = settings.Checked = false;
+                    backup.Checked = true;
                     Page(form).AutoScrollPosition = Point.Empty;
                     VerifyRepaint(form);
                     Save(form, output, "02-instalado-preferencias.png");
@@ -65,8 +87,8 @@ namespace SteamNext.Setup
                 using (var form = new SetupWindow(false, missing, new SetupOptions { Backup = true }))
                 {
                     Show(form, 920, 672);
-                    VerifyAction(form, "Instalar tema", false);
-                    VerifyAction(form, "Instalar Millennium ↗", true);
+                    VerifyAction(form, "Millennium + tema", true);
+                    VerifyAction(form, "Guia do Millennium ↗", true);
                     VerifyLayout(form);
                     Save(form, output, "03-millennium-ausente.png");
                     CaptionAction(form, "Fechar").PerformClick();
@@ -159,6 +181,11 @@ namespace SteamNext.Setup
 
         private static void VerifyLayout(Form form)
         {
+            var field = Descendants(form).OfType<TextBox>().Single();
+            var frame = field.Parent;
+            if (frame.Parent.Controls.Cast<Control>().Any(c => c != frame && c.Visible && c.Bounds.IntersectsWith(frame.Bounds)) ||
+                field.Top < 3 || field.Bottom > frame.ClientSize.Height - 3)
+                throw new Exception("The Steam path field is obstructed.");
             var main = Page(form);
             if (main.HorizontalScroll.Visible || main.Controls.Cast<Control>().Any(card => card.Right > main.ClientSize.Width || card.Left < 0))
                 throw new InvalidOperationException("Unexpected horizontal overflow at " + form.Size);

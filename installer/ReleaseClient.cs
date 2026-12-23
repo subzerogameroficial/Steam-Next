@@ -72,6 +72,11 @@ namespace SteamNext.Setup
             return package;
         }
 
+        internal static byte[] FetchMillennium()
+        {
+            return Fetch(new Uri(MillenniumSetup.Download), AssetHosts, Data.MaxArchive);
+        }
+
         private static byte[] Fetch(Uri address, string[] allowed, int limit)
         {
             ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;

@@ -45,7 +45,7 @@ namespace SteamNext.Setup
             return processes.Length != 0;
         }
 
-        internal static void ShutdownSteam(SteamFolder steam)
+        internal static void ShutdownSteam(string exe)
         {
             var running = Process.GetProcessesByName("steam");
             try
@@ -67,9 +67,9 @@ namespace SteamNext.Setup
                     }
                 }
                 foreach (var process in running)
-                    if (!String.Equals(process.MainModule.FileName, steam.Exe, StringComparison.OrdinalIgnoreCase))
+                    if (!String.Equals(process.MainModule.FileName, exe, StringComparison.OrdinalIgnoreCase))
                         throw new IOException("Outra instalação da Steam está aberta. Feche a Steam pelo ícone na bandeja e tente de novo.");
-                using (Process.Start(new ProcessStartInfo(steam.Exe, "-shutdown") { UseShellExecute = false, CreateNoWindow = true })) { }
+                using (Process.Start(new ProcessStartInfo(exe, "-shutdown") { UseShellExecute = false, CreateNoWindow = true })) { }
                 foreach (var process in running)
                     if (!process.WaitForExit(12000)) throw new IOException("A Steam continua aberta. Feche-a pelo ícone na bandeja e tente de novo.");
             }

@@ -17,7 +17,7 @@ foreach ($dir in $dist, $obj) { $null = New-Item -Path $dir -ItemType Directory 
 $sourcesDir = Join-Path $root 'installer'
 $package = Get-Content -Raw -LiteralPath (Join-Path $theme 'manifest.json') | ConvertFrom-Json
 $version = $package.version
-$setupVersion = '2.0.1'
+$setupVersion = '2.1.0'
 if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Build the theme first.' }
 if ($package.id -ne 'steam-next-library') { throw 'Unexpected theme package ID.' }
 if ($SourceRef -and $SourceRef -ne "v$version") { throw "Expected release tag v$version." }

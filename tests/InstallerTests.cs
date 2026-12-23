@@ -134,23 +134,31 @@ namespace SteamNext.Setup
             Require(SteamFolder.Discover(new[] { Path.Combine(root, "Program Files (x86)", "Steam"), folder }) == folder,
                 "Detection skipped the valid custom path after the invalid default.");
             Require(SetupState.Inspect(folder).Readiness == SetupReadiness.NoMillennium, "Missing Millennium was not detected.");
+            Require(MillenniumSetup.Needed(SetupState.Inspect(folder)), "Missing framework must offer the official installer.");
+            Fails<InvalidDataException>(() => MillenniumSetup.Validate(new byte[] { 1, 2, 3 }));
             var millennium = Directory.CreateDirectory(Path.Combine(folder, "millennium"));
             var dll = Path.Combine(millennium.CreateSubdirectory("lib").FullName, "millennium.dll");
             File.Copy(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TestMillenniumUnsupported.dll"), dll);
             Require(SetupState.Inspect(folder).Readiness == SetupReadiness.Incompatible, "Unsupported Millennium was not blocked.");
+            Require(!MillenniumSetup.Needed(SetupState.Inspect(folder)), "Never replace an existing framework automatically.");
             File.Copy(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TestMillennium.dll"), dll, true);
             Require(SetupState.Inspect(folder).Readiness == SetupReadiness.Invalid, "Uninitialized Millennium looked ready.");
             var themes = millennium.CreateSubdirectory("themes");
             File.WriteAllText(Path.Combine(themes.CreateSubdirectory("custom-theme").FullName, "skin.json"), "{}");
             var config = Path.Combine(millennium.CreateSubdirectory("config").FullName, "config.json");
+            var initializing = MillenniumSetup.WaitForInitialization(folder);
+            Require(!initializing.IsCompleted, "Setup did not wait for the first Steam launch.");
             File.WriteAllBytes(config, Data.Encode(new { themes = new { activeTheme = "custom-theme" }, change = 0 }));
             var state = SetupState.Inspect(folder);
             Require(state.Readiness == SetupReadiness.Ready && state.Health == ThemeHealth.Absent, "A compatible clean installation was not detected.");
+            Require(!MillenniumSetup.Needed(state) && MillenniumSetup.CanContinue(initializing.GetAwaiter().GetResult()),
+                "A newly initialized framework should proceed to theme installation.");
             var steam = state.Folder;
             var installer = new Installation(steam);
             var first = ThemePackage.ReadZip(Data.ReadFile(release, Data.MaxArchive));
             var newer = ThemePackage.ReadZip(Fixture("9.0.0", false));
             installer.Install(first, false, true);
+            Require(!MillenniumSetup.CanContinue(SetupState.Inspect(folder)), "An existing theme must not be overwritten by the assistant.");
             Require(installer.HasCheckpoint && installer.ActiveTheme() == "custom-theme", "Side-by-side install selected the new theme.");
             installer.Rollback();
             Require(installer.InstalledVersion() == null && installer.ActiveTheme() == "custom-theme", "Initial rollback did not restore a clean state.");

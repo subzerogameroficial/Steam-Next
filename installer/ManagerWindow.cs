@@ -23,6 +23,9 @@ namespace SteamNext.Setup
         private readonly StatusChip[] chips = new StatusChip[3];
         private readonly SurfaceCard advanced, statebox;
         private readonly TableLayoutPanel advancedDetails;
+        private readonly Panel separator;
+        private readonly Action<SetupOptions> persist;
+        private readonly Func<bool> allowAutomatic;
         private readonly ProgressBar progress;
         private readonly Timer pathDelay;
         private readonly string detectedSteamPath;
@@ -30,10 +33,14 @@ namespace SteamNext.Setup
         private PublishedRelease release;
         private bool busy, changingPreference, resizing, advancedOpen = true;
 
-        internal SetupWindow(bool uninstallMode, string initialPath = null, SetupOptions initialOptions = null)
+        internal SetupWindow(bool uninstallMode, string initialPath = null, SetupOptions initialOptions = null,
+            Action<SetupOptions> savePreferences = null, Func<bool> confirmAutomatic = null)
         {
             this.uninstallMode = uninstallMode;
             options = initialOptions ?? SetupOptions.Read();
+            persist = savePreferences ?? (value => value.Save());
+            allowAutomatic = confirmAutomatic ?? (() => Confirm("Ativar atualização automática?",
+                "Ao iniciar o Windows, o gerenciador poderá instalar versões estáveis verificadas no GitHub quando a Steam estiver fechada. A aparência ativa será preservada."));
             Text = "Steam Next Setup " + BuildInfo.SetupVersion;
             Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
             Font = new Font("Segoe UI", 10f);
@@ -114,13 +121,17 @@ namespace SteamNext.Setup
                 frame.Location = new Point(stack ? 14 : 277, browse.Top);
                 frame.Width = Math.Max(35, browse.Left - frame.Left - 10);
                 folder.Height = stack ? 118 : 72;
-                hint.Width = stack ? folder.Width - hint.Left - 15 : frame.Left - hint.Left - 9;
+                folderTitle.Width = hint.Width = stack ? folder.Width - hint.Left - 15 : frame.Left - hint.Left - 9;
                 folderIcon.Top = stack ? 13 : 15;
                 folderTitle.Top = stack ? 9 : 11;
             };
             steamPath = Place(frame, new TextBox { BorderStyle = BorderStyle.None, BackColor = Palette.Surface,
                 ForeColor = Palette.Text, AccessibleName = "Pasta que contém steam.exe", Font = new Font("Segoe UI", 10.5f) }, 12, 9, 265, 22);
             Stretch(steamPath, frame, 12);
+            EventHandler centerPath = (s, e) => steamPath.Top = Math.Max(3, (frame.ClientSize.Height - steamPath.Height) / 2);
+            steamPath.SizeChanged += centerPath;
+            frame.Resize += centerPath;
+            centerPath(null, EventArgs.Empty);
 
             var requirements = Card(154, true);
             Place(requirements, Palette.Label("Requisitos e status", 12, true), 16, 10, 220, 26);
@@ -133,7 +144,7 @@ namespace SteamNext.Setup
             detail = Place(statebox, Palette.Label("", 9, false, Palette.Muted), 65, 34, 245, 54);
             Stretch(heading, statebox, 12);
             Stretch(detail, statebox, 12);
-            official = Place(statebox, new ActionButton("Instalar Millennium ↗", (s, e) => Open(Desktop.MillenniumHelp)), 65, 66, 165, 29);
+            official = Place(statebox, new ActionButton("Guia do Millennium ↗", (s, e) => Open(Desktop.MillenniumHelp)), 65, 66, 165, 29);
             requirements.Resize += (s, e) =>
             {
                 var stack = requirements.Width < 588;
@@ -163,7 +174,7 @@ namespace SteamNext.Setup
             Stretch(progress, actions, 2);
             row.SizeChanged += (s, e) =>
             {
-                var compact = row.Width < 665;
+                var compact = row.Width < 756;
                 var available = Math.Max(1, row.Width - (compact ? 10 : 30));
                 primary.Width = compact ? available / 2 : available * 28 / 100;
                 update.Width = compact ? available - primary.Width : available * 26 / 100;
@@ -192,7 +203,7 @@ namespace SteamNext.Setup
                 Glyph = SetupGlyph.Settings, EndGlyph = SetupGlyph.ChevronUp, AlignLeft = true,
                 AccessibleDescription = "Recolher opções avançadas" }, 11, 7, 503, 35);
             Stretch(expand, advanced, 11);
-            var separator = Place(advanced, new Panel { BackColor = Palette.Border }, 15, 48, 500, 1);
+            separator = Place(advanced, new Panel { BackColor = Palette.Border }, 15, 48, 500, 1);
             Stretch(separator, advanced, 15);
             advancedDetails = Place(advanced, new SetupTable { ColumnCount = 2, RowCount = 3, BackColor = Palette.Surface }, 15, 54, 515, 139);
             advancedDetails.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
@@ -201,14 +212,16 @@ namespace SteamNext.Setup
             Stretch(advancedDetails, advanced, 14);
             AddToggle(0, 0, "Criar backup antes de aplicar", "Guarda o tema e a aparência atual.", options.Backup, value => options.Backup = value);
             AddToggle(1, 0, "Manter o tema atual", "Instala o Steam Next sem ativá-lo.", options.KeepCurrent, value => options.KeepCurrent = value);
-            AddToggle(0, 1, "Atualizações automáticas", "Aplica versões verificadas com a Steam fechada.", options.Automatic, value => options.Automatic = value, true);
+            AddToggle(0, 1, "Atualizações automáticas", "Atualiza com a Steam fechada.", options.Automatic, value => options.Automatic = value, true);
             AddToggle(1, 1, "Abrir configurações após instalar", "Abre as opções do Millennium na Steam.", options.OpenSettings, value => options.OpenSettings = value);
-            AddToggle(0, 2, "Modo seguro", "Mantém o tema e pausa atualizações automáticas.", options.SafeMode, value => options.SafeMode = value);
+            AddToggle(0, 2, "Modo seguro", "Preserva o tema e pausa a automação.", options.SafeMode, value => options.SafeMode = value);
             AddToggle(1, 2, "Logs detalhados locais", "Registra operações e falhas neste computador.", options.Detailed, value => options.Detailed = value);
 
             pathDelay = new Timer { Interval = 275 };
             pathDelay.Tick += (s, e) => { pathDelay.Stop(); RefreshState(); };
             detectedSteamPath = initialPath ?? SteamFolder.Discover();
+            if (initialPath == null && !String.IsNullOrEmpty(detectedSteamPath))
+                detectedSteamPath = Path.GetFullPath(detectedSteamPath);
             steamPath.Text = detectedSteamPath;
             steamPath.TextChanged += (s, e) => { pathDelay.Stop(); pathDelay.Start(); };
             page.Resize += (s, e) => ResizeCards();
@@ -234,6 +247,7 @@ namespace SteamNext.Setup
         internal void SetAdvanced(bool visible)
         {
             advancedOpen = visible;
+            separator.Visible = visible;
             advancedDetails.Visible = visible;
             advanced.Height = visible ? 200 : 48;
             expand.EndGlyph = visible ? SetupGlyph.ChevronUp : SetupGlyph.Chevron;
@@ -332,8 +346,7 @@ namespace SteamNext.Setup
             check.CheckedChanged += (s, e) =>
             {
                 if (changingPreference) return;
-                if (confirm && check.Checked && !Confirm("Ativar atualização automática?",
-                    "Ao iniciar o Windows, o gerenciador poderá instalar versões estáveis verificadas no GitHub quando a Steam estiver fechada. A aparência ativa será preservada."))
+                if (confirm && check.Checked && !allowAutomatic())
                 {
                     changingPreference = true;
                     check.Checked = false;
@@ -341,10 +354,28 @@ namespace SteamNext.Setup
                     return;
                 }
                 change(check.Checked);
-                try { options.Save(); }
-                catch (Exception error) { ReportError("Salvar preferências", error); }
+                try { persist(options); }
+                catch (Exception error)
+                {
+                    changingPreference = true;
+                    check.Checked = !check.Checked;
+                    change(check.Checked);
+                    changingPreference = false;
+                    ReportError("Salvar preferências", error);
+                }
+                SyncAdvanced();
             };
             return check;
+        }
+
+        private void SyncAdvanced()
+        {
+            foreach (Control control in advancedDetails.Controls)
+            {
+                var cell = advancedDetails.GetPositionFromControl(control);
+                if (cell.Row == 1 || (cell.Row == 0 && cell.Column == 1))
+                    control.Enabled = !options.SafeMode;
+            }
         }
 
         private void Browse(object sender, EventArgs args)
@@ -367,6 +398,7 @@ namespace SteamNext.Setup
             var managed = healthy || damaged;
             var available = ReleaseIsNewer(release);
             var localUpdate = managed && state.Installed < EmbeddedVersion;
+            var bootstrap = !uninstallMode && MillenniumSetup.Needed(state);
             var needsFramework = state.Readiness == SetupReadiness.NoMillennium || state.Readiness == SetupReadiness.Incompatible;
             chips[0].Set(state.HasSteam ? "Steam detectada" : "Steam ausente", state.HasSteam ? Palette.Green : Palette.Amber);
             chips[1].Set(ready ? "Millennium " + state.Framework + " instalado" : state.HasMillennium ? "Verificar Millennium" : "Millennium ausente",
@@ -391,16 +423,17 @@ namespace SteamNext.Setup
             railState.ForeColor = !ready || damaged || state.Health == ThemeHealth.Unrecognized ? Palette.Amber : Palette.Green;
             statebox.Accent = railState.ForeColor;
             statebox.Invalidate(true);
-            detail.Text = installable ? "O Millennium está instalado. Você já pode instalar o tema do Steam Next." : state.Detail;
+            detail.Text = bootstrap ? "Instale os dois com o assistente oficial." :
+                installable ? "O Millennium está instalado. Você já pode instalar o tema do Steam Next." : state.Detail;
             detail.Height = needsFramework ? 32 : 57;
             official.Visible = needsFramework;
             official.Enabled = !busy;
-            primary.Text = uninstallMode ? "Desinstalar" : available || localUpdate ? (managed ? "Atualizar tema" : "Instalar versão nova") :
+            primary.Text = uninstallMode ? "Desinstalar" : bootstrap ? "Millennium + tema" : available || localUpdate ? (managed ? "Atualizar tema" : "Instalar versão nova") :
                 damaged ? "Reparar tema" : healthy ? (state.Active ? "Reinstalar tema" : "Ativar Steam Next") : "Instalar tema";
             primary.AccessibleName = primary.Text;
             var canApply = state.Installed == null || state.Installed <= EmbeddedVersion || available ||
                 (damaged && release != null && release.Version == state.Installed) || (healthy && !state.Active);
-            primary.Enabled = !busy && ready && (uninstallMode ? managed : canApply && state.Health != ThemeHealth.Unrecognized);
+            primary.Enabled = !busy && (bootstrap || (ready && (uninstallMode ? managed : canApply && state.Health != ThemeHealth.Unrecognized)));
             update.Enabled = !busy && !uninstallMode;
             stock.Enabled = !busy && !uninstallMode && ready && state.Active;
             remove.Enabled = !busy && !uninstallMode && ready && managed;
@@ -410,6 +443,7 @@ namespace SteamNext.Setup
             browse.Enabled = !busy;
             notify.Enabled = !busy;
             advanced.Enabled = !busy;
+            SyncAdvanced();
             progress.Visible = busy;
         }
 
@@ -418,6 +452,7 @@ namespace SteamNext.Setup
             RefreshState();
             if (!primary.Enabled) return;
             if (uninstallMode) { Uninstall(); return; }
+            if (MillenniumSetup.Needed(state)) { await InstallBoth(); return; }
             if (release != null && (ReleaseIsNewer(release) ||
                 (state.Health == ThemeHealth.Damaged && release.Version == state.Installed && release.Version > EmbeddedVersion)))
             {
@@ -432,6 +467,44 @@ namespace SteamNext.Setup
                 return;
             }
             await ApplyEmbedded(state.Health == ThemeHealth.Damaged ? "Reparar tema" : primary.Text);
+        }
+
+        private async Task InstallBoth()
+        {
+            var root = state.Root;
+            if (!Confirm("Instalar Millennium e Steam Next?",
+                "Salve seu progresso e feche os jogos. O Setup pedirá para fechar a Steam e baixará o instalador oficial verificado do Millennium.\n\n" +
+                "Confirme a mesma pasta no assistente, escolha Install e depois Finish para iniciar a Steam.\n\n" +
+                root + "\n\nO Setup continuará com o tema após validar o Millennium. As opções avançadas serão respeitadas.")) return;
+            SetBusy(true, "Preparando a instalação do Millennium…");
+            try
+            {
+                if (!await CloseSteam(root)) return;
+                SetFeedback("Baixando e verificando o Millennium. Conclua o assistente oficial.");
+                if (!await Task.Run(() => MillenniumSetup.RunOfficial(root)))
+                {
+                    SetFeedback("Assistente encerrado. Confira a pasta antes de continuar.", Palette.Amber);
+                    return;
+                }
+                SetFeedback("Aguardando a primeira inicialização do Millennium…");
+                var result = await MillenniumSetup.WaitForInitialization(root);
+                if (!MillenniumSetup.CanContinue(result))
+                {
+                    SetFeedback(result.Readiness == SetupReadiness.Ready ? "Confira a instalação do tema já existente." :
+                        "Confira a pasta, abra a Steam e use Mais ações → Detectar novamente.", Palette.Amber);
+                    return;
+                }
+            }
+            catch (System.ComponentModel.Win32Exception error)
+            {
+                options.Log("Abrir assistente oficial", error);
+                SetFeedback(error.NativeErrorCode == 1223 ? "Instalação cancelada." :
+                    "O Windows não abriu o assistente. Consulte o Guia do Millennium.", Palette.Amber);
+                return;
+            }
+            catch (Exception error) { ReportError("Instalar Millennium", error); return; }
+            finally { SetBusy(false); }
+            if (MillenniumSetup.CanContinue(state) && state.Root == root) await ApplyEmbedded("Instalar tema");
         }
 
         private Task ApplyEmbedded(string verb)
@@ -492,7 +565,7 @@ namespace SteamNext.Setup
             try
             {
                 var package = await source();
-                if (!await CloseSteam(folder)) return;
+                if (!await CloseSteam(folder.Root)) return;
                 SetFeedback("Aplicando arquivos verificados…");
                 await Task.Run(() => new Installation(folder).Install(package, activate, backup, repair));
                 try
@@ -516,7 +589,7 @@ namespace SteamNext.Setup
         }
 
 
-        private async Task<bool> CloseSteam(SteamFolder folder)
+        private async Task<bool> CloseSteam(string root)
         {
             if (!Desktop.SteamRunning()) return true;
             if (!Confirm("Fechar a Steam?", "Feche os jogos abertos e salve seu progresso. O gerenciador solicitará o encerramento normal da Steam."))
@@ -525,18 +598,19 @@ namespace SteamNext.Setup
                 return false;
             }
             SetFeedback("Aguardando o encerramento da Steam…");
-            await Task.Run(() => Desktop.ShutdownSteam(folder));
+            await Task.Run(() => Desktop.ShutdownSteam(Paths.Child(root, "steam.exe")));
             return true;
         }
 
         private async Task<bool> Change(string operation, Action<SteamFolder> perform, string success)
         {
+            RefreshState();
             if (busy || state.Folder == null) return false;
             var folder = state.Folder;
             SetBusy(true, "Preparando alteração…");
             try
             {
-                if (!await CloseSteam(folder)) return false;
+                if (!await CloseSteam(folder.Root)) return false;
                 await Task.Run(() => perform(folder));
                 if (operation != "Desinstalar") options.Log(operation);
                 SetFeedback(success, Palette.Green);

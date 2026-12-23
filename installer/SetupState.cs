@@ -38,7 +38,7 @@ namespace SteamNext.Setup
                 }
                 state.Framework = SteamFolder.FrameworkBuild(FileVersionInfo.GetVersionInfo(dll).FileVersion);
                 state.Readiness = SetupReadiness.Incompatible;
-                state.Detail = "É necessário Millennium 3.6.3 ou uma versão compatível da série 3.x.";
+                state.Detail = "Use Millennium 3.6.3 ou posterior da série 3.x.";
                 if (!SteamFolder.Compatible(state.Framework)) return state;
                 state.Folder = new SteamFolder(state.Root, true);
                 state.Readiness = SetupReadiness.Ready;
