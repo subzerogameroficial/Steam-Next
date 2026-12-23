@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.3
+
+- Restored the Steam Next header on Millennium 3.8 and kept navigation available when the native logo changes.
+- Aligned the device selector with Play, Cancel and Stop. Restyled the native launch status and recommendation controls, including narrow layouts.
+- Setup 2.1.0 recognizes compatible Millennium installations. On a clean system it can download the official Windows installer after confirmation, verify its pinned SHA-256 and resume theme setup after the official wizard finishes and Steam initializes.
+- Fixed the Steam folder field border, advanced panel divider and safe mode option states. Added checks for repainting, user consent, integrity and initialization.
+
 ## 1.9.2
 
 - The Compact Mode carousel keeps game actions and navigation arrows accessible when the banner needs more room for its content.

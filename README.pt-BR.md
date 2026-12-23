@@ -2,7 +2,7 @@
 
 ![Marca Steam Next em um banner azul com crédito ao Millennium](docs/assets/banner.svg)
 
-[![Steam Next v1.9.2 para Windows 10 e 11 com Millennium 3.6.3 ou posterior da série 3.x](docs/assets/badges.svg)](https://github.com/subzerogameroficial/Steam-Next/releases/latest)
+[![Steam Next v1.9.3 para Windows 10 e 11 com Millennium 3.6.3 ou posterior da série 3.x](docs/assets/badges.svg)](https://github.com/subzerogameroficial/Steam-Next/releases/latest)
 
 [Baixar última versão](https://github.com/subzerogameroficial/Steam-Next/releases/latest) · [Instalação](#instalação) · [Site oficial do projeto](https://subzerogameroficial.github.io/Steam-Next/pt-br/) · [Perguntas frequentes](#perguntas-frequentes) · [English](README.md)
 
@@ -42,9 +42,9 @@ As atualizações do cliente podem mudar as partes da interface disponíveis ao 
 
 ## Instalação
 
-1. Instale o Millennium pela [distribuição oficial](https://docs.steambrew.app/users/getting-started/installation). Abra a Steam uma vez para inicializar o Millennium.
-2. Baixe e execute **SteamNext-Setup.exe**. O **SteamNext.zip** contém o mesmo instalador e o pacote do tema para uso offline. [Última versão e checksums](https://github.com/subzerogameroficial/Steam-Next/releases/latest)
-3. Confirme a pasta que contém **steam.exe**. Selecione **Instalar tema** e confirme quando o Setup pedir para fechar a Steam.
+1. Baixe e execute **SteamNext-Setup.exe**. O **SteamNext.zip** também funciona offline se o Millennium já estiver inicializado. [Última versão e checksums](https://github.com/subzerogameroficial/Steam-Next/releases/latest)
+2. Confira a pasta que contém **steam.exe**. Com o Millennium compatível, o Setup oferece **Instalar tema** ou **Atualizar tema**.
+3. Se faltar o Millennium, escolha **Millennium + tema**. Autorize o download verificado, confira a mesma pasta no assistente oficial e clique em **Install** e **Finish**. Mantenha o Setup aberto enquanto a Steam inicia. Salve seu progresso e autorize o fechamento da Steam quando solicitado.
 4. Reabra a Steam e entre em **Biblioteca → Início**. Se necessário, selecione **Steam Next** em **Millennium → Temas**.
 
 ![Instalador Steam Next para Windows com Steam e Millennium 3.6.3 detectados, pronto para instalar](docs/assets/steam-next-windows-setup.png)
@@ -65,7 +65,7 @@ Continue abrindo a Steam pelo atalho de sempre. O Millennium aplica o Steam Next
 
 ### O instalador já inclui o Millennium?
 
-O Millennium é um requisito instalado separadamente. O Setup detecta se ele está presente e aponta para a distribuição oficial quando necessário. [Instalação do Millennium](https://docs.steambrew.app/users/getting-started/installation)
+O Setup baixa o [instalador oficial do Millennium](https://docs.steambrew.app/users/getting-started/installation) com sua autorização. O assistente pede confirmação e o Setup continua após validar a instalação. Se a inicialização demorar mais de 30 segundos, abra a Steam e escolha **Mais ações → Detectar novamente**.
 
 ### O tema escuro tem um modo totalmente preto?
 

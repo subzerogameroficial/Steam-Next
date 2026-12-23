@@ -1,10 +1,10 @@
 # Steam Next Setup 2.0
 
-O gerenciador Windows tem versão **2.0.1**. O pacote **1.9.2** inclui o tema atualizado. A interface está em português brasileiro.
+O gerenciador Windows tem versão **2.1.0**. O pacote **1.9.3** inclui o tema atualizado. A interface está em português brasileiro.
 
 ![Steam Next Setup no Windows com uma pasta de teste, Millennium detectado e o botão Instalar tema](assets/steam-next-windows-setup.png)
 
-A versão 2.0.1 corrige a duplicação de texto, as faixas pretas e os resíduos nas bordas ao redesenhar as opções. A correção foi conferida na janela visível do instalador no Windows 11.
+A versão 2.1.0 corrige a borda do campo de pasta, evita opções conflitantes no modo seguro e integra a instalação assistida do Millennium.
 
 A janela principal ajusta suas dimensões à área de trabalho na abertura e mantém esse tamanho durante o uso. Arraste a barra de título para mover a janela. Os controles **Minimizar** e **Fechar** ficam disponíveis. **Maximizar** aparece desativado. Em telas menores, role a área de conteúdo para acessar as opções avançadas.
 
@@ -12,8 +12,8 @@ A janela principal ajusta suas dimensões à área de trabalho na abertura e man
 
 1. Execute `SteamNext-Setup.exe`. Se estiver usando `SteamNext.zip`, extraia o arquivo primeiro.
 2. Confira a pasta sugerida. O Setup procura a instalação registrada pelo Windows e também verifica caminhos comuns em discos fixos. Use **Procurar…** caso tenha instalado em outro local.
-3. Instale o Millennium pelo link oficial exibido no Setup caso esteja ausente. Abra a Steam uma vez para criar a configuração. O Setup aceita Millennium **3.6.3 ou posterior da série 3.x** e verifica a estrutura da instalação antes de habilitar a instalação do tema. [Instalação oficial do Millennium](https://docs.steambrew.app/users/getting-started/installation)
-4. Escolha **Instalar tema**. Se a Steam estiver aberta, o Setup solicita autorização antes de pedir o encerramento normal do cliente. Reabra a Steam após a confirmação.
+3. Se faltar o Millennium, escolha **Millennium + tema** e autorize o download. Confirme a mesma pasta no [assistente oficial](https://docs.steambrew.app/users/getting-started/installation), clique em **Install** e em **Finish**. Aguarde a primeira abertura da Steam. O Setup procura a configuração por até 30 segundos e segue com a instalação do tema quando ela estiver pronta. Se necessário, use **Mais ações → Detectar novamente**.
+4. Com o Millennium **3.6.3 ou posterior da série 3.x** já configurado, escolha **Instalar tema** ou **Atualizar tema**. Versões incompatíveis exigem revisão manual. Salve seu progresso e autorize o encerramento normal da Steam quando solicitado. Reabra a Steam após a confirmação.
 5. Abra o atalho **Steam Next** no menu Iniciar. A ação principal acompanha o estado do tema e a disponibilidade de um pacote mais recente.
 
 | Ação | Resultado |
@@ -43,10 +43,11 @@ npm.cmd test
 
 O script compila a interface, valida o pacote, executa os testes de manutenção e gera `dist/SteamNext-Setup.exe`, `dist/SteamNext.zip` e `dist/SHA256SUMS.txt`. `-CaptureUi` gera também quatro PNGs em `dist/capturas/`. O CI existente chama o mesmo script. Para gerar o ZIP de código a partir de uma tag, execute em um checkout que corresponda à tag oficial do tema e passe `-SourceRef vX.Y.Z`.
 
-Use `-OutputDirectory dist/setup-2.0.1 -VersionedInstaller` para gerar o EXE com a versão no nome e manter builds anteriores separados.
+Use `-OutputDirectory dist/setup-2.1.0 -VersionedInstaller` para gerar o EXE com a versão no nome e manter builds anteriores separados.
 
 ## Validação e limites
 
 - O EXE iniciou no Windows 11. A interface foi verificada em janelas de 1184 × 850 e 920 × 672. Os testes acionam os botões personalizados de minimizar e fechar, abrem e recolhem as opções avançadas e confirmam que o Windows rejeita comandos de maximização e redimensionamento. As capturas mostram os controles reais com pastas de teste. Windows 10, resoluções físicas de 1440p e 4K e escalas diferentes de DPI ainda precisam de validação em suas respectivas máquinas.
 - Os testes isolados cobrem pasta personalizada, Millennium ausente, incompatível, desinicializado e compatível, instalação offline, reinstalação, atualização, reparo de arquivos ausentes, rollback, falha de permissão durante a transação, preservação do tema anterior, desinstalação e rejeição de downloads com hash ou versão inválidos. A validação online baixou e conferiu a release pública v1.8.0. As operações que alteram arquivos foram validadas em pastas temporárias. O fechamento da sessão real da Steam e a execução ao iniciar o Windows não foram exercitados nessa sessão.
-- O EXE local não possui assinatura Authenticode. O Millennium é obtido apenas pelo navegador na distribuição oficial. A presença dele é avaliada pela estrutura e pelos metadados locais da versão. A desinstalação opcional apaga as preferências do gerenciador e seu backup. As preferências do tema armazenadas no cliente podem ser restauradas pelo próprio Steam Next, antes de desinstalar.
+- O EXE do Steam Next não possui assinatura Authenticode. O [assistente do Millennium v1.12.1](https://github.com/SteamClientHomebrew/Installer/releases/tag/v1.12.1) é baixado separadamente do GitHub oficial. A versão do assistente é independente da versão do Millennium. O Setup verifica o SHA-256 fixado no código antes de abrir o assistente e preserva as confirmações oficiais. Em caso de falha, consulte **Guia do Millennium**. O teste integrou o download real e simulou a primeira inicialização do Millennium em pasta isolada. A instalação completa do framework em um Windows limpo continua pendente.
+- A desinstalação opcional apaga as preferências do gerenciador e seu backup. As preferências do tema armazenadas no cliente podem ser restauradas pelo próprio Steam Next antes de desinstalar.
