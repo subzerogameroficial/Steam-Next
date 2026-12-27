@@ -49,11 +49,32 @@ export function mainMenu(bar: HTMLElement, menus: HTMLElement, logo: SVGSVGEleme
   const history =
     arrows.length === 2
       ? arrows.map((arrow, i) => {
-          const item = extra(i === 0 ? "Voltar" : "Avançar", i === 0 ? "left" : "right", () => {
+          const activate = () => {
             if (arrow.isConnected && !arrow.matches(".Disabled"))
               arrow.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-          });
-          return { arrow, item };
+          };
+          const label = i === 0 ? "Voltar" : "Avançar";
+          const item = extra(label, i === 0 ? "left" : "right", activate);
+          const original = ["role", "aria-label", "tabindex"].map(key => [key, arrow.getAttribute(key)] as const);
+          arrow.setAttribute("role", "button");
+          arrow.setAttribute("aria-label", label);
+          arrow.setAttribute("tabindex", "0");
+          function keyboard(e: KeyboardEvent) {
+            if (e.key !== "Enter" && e.key !== " ") return;
+            e.preventDefault();
+            activate();
+          }
+          arrow.addEventListener("keydown", keyboard);
+          return {
+            arrow, item,
+            dispose() {
+              arrow.removeEventListener("keydown", keyboard);
+              for (const [key, value] of original) {
+                if (value === null) arrow.removeAttribute(key);
+                else arrow.setAttribute(key, value);
+              }
+            },
+          };
         })
       : [];
   if (history.length) bar.setAttribute("data-sn-history-menu", "");
@@ -70,10 +91,28 @@ export function mainMenu(bar: HTMLElement, menus: HTMLElement, logo: SVGSVGEleme
     if (original) extra(title, name, () => original.click());
   }
   menus.append(extras);
-  const removePlacement = placeRootMenus(menus);
   let timer = 0;
+  let popup: Window | undefined;
+  let hidePopup: (() => void) | undefined;
+  const removePlacement = placeRootMenus(menus, active => {
+    document.removeEventListener("pointermove", movedInMain, true);
+    popup?.removeEventListener("pointerover", cancel, true);
+    popup?.removeEventListener("pointermove", cancel, true);
+    popup?.removeEventListener("pointerout", returned, true);
+    popup = active?.m_popupContextMenu?.m_popup?.window;
+    hidePopup = active ? () => active.Hide?.() : undefined;
+    popup?.addEventListener("pointerover", cancel, true);
+    popup?.addEventListener("pointermove", cancel, true);
+    popup?.addEventListener("pointerout", returned, true);
+    if (active) {
+      cancel();
+      document.addEventListener("pointermove", movedInMain, true);
+    }
+  });
   function cancel() {
+    if (!timer) return;
     window.clearTimeout(timer);
+    timer = 0;
   }
   function enter(e: PointerEvent) {
     if (e.pointerType === "touch") return;
@@ -87,18 +126,27 @@ export function mainMenu(bar: HTMLElement, menus: HTMLElement, logo: SVGSVGEleme
   function leave(e: PointerEvent) {
     if (e.pointerType === "touch") return;
     cancel();
-    if (!bar.hasAttribute("data-sn-menu")) return;
-    // Native submenus occupy their own window. Keep the parent alive on that crossing.
-    const crossedWindow = !e.relatedTarget;
+    if (!e.relatedTarget && hidePopup) return;
+    scheduleClose();
+  }
+  function scheduleClose() {
+    if (timer || !bar.hasAttribute("data-sn-menu")) return;
     timer = window.setTimeout(() => {
+      timer = 0;
       if (brand.matches(":hover") || menus.matches(":hover")) return;
-      if (crossedWindow && menus.querySelector(".RootMenuButton.MenuOpen")) return;
       close();
     }, 190);
   }
+  // A retained popup can keep matching :hover after the pointer returns to the main window.
+  function movedInMain(e: PointerEvent) {
+    if (timer || e.pointerType === "touch" || !(e.target instanceof Node)) return;
+    if (!brand.contains(e.target) && !menus.contains(e.target)) scheduleClose();
+  }
   function returned(e: PointerEvent) {
     if (e.relatedTarget || e.pointerType === "touch") return;
-    outside(e);
+    // Crossing from a popup can land briefly on the gap between the two windows.
+    if (e.target instanceof Node && (brand.contains(e.target) || menus.contains(e.target))) cancel();
+    else scheduleClose();
   }
   function open(focus: boolean) {
     if (bar.hasAttribute("data-sn-menu")) return;
@@ -121,6 +169,7 @@ export function mainMenu(bar: HTMLElement, menus: HTMLElement, logo: SVGSVGEleme
     if (!bar.hasAttribute("data-sn-menu")) return;
     bar.removeAttribute("data-sn-menu");
     brand.setAttribute("aria-expanded", "false");
+    hidePopup?.();
     onToggle();
   }
   function outside(e: Event) {
@@ -166,6 +215,7 @@ export function mainMenu(bar: HTMLElement, menus: HTMLElement, logo: SVGSVGEleme
     }
     removePlacement?.();
     bar.removeAttribute("data-sn-history-menu");
+    history.forEach(entry => entry.dispose());
     brand.remove();
     extras.remove();
     glyphs.forEach((property) => menus.style.removeProperty(property));

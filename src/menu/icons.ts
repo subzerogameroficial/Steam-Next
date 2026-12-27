@@ -1,6 +1,8 @@
 import { paths, type IconName } from "../ui/icons";
 
 const icons: [IconName, RegExp][] = [
+  ["plus", /^(adicionar a|add to)$/],
+  ["tools", /^gerenciar$/],
   ["home", /^p[áa]gina inicial\b/],
   ["compass", /^((lista|fila) (de )?descob|discovery queue)/],
   ["calendar", /^(calend[áa]rio|personal calendar|your calendar)\b/],

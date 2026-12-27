@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9.5
+
+- Show Steam's native Back and Forward controls in the header only while the Store is selected.
+- Keep the Steam Next menu open across its native submenu windows and close both when the pointer leaves.
+- Remove the double divider above Properties and add icons for Add to and Manage in the game menu.
+
 ## 1.9.4
 
 - Restored live friend counts and download controls on the updated Steam client.

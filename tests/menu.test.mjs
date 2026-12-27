@@ -19,6 +19,9 @@ const { iconForLabel, iconForTrayLabel, positionMenu, placeRootMenus } = await i
 
 test("Ícones de ações reais reconhecem os rótulos da Steam em português e inglês", () => {
   assert.equal(iconForLabel("Biblioteca"), "grid");
+  assert.equal(iconForLabel("Adicionar a"), "plus");
+  assert.equal(iconForLabel("Gerenciar"), "tools");
+  assert.equal(iconForLabel("Propriedades..."), "settings");
   assert.equal(iconForLabel("  Ver lista de amigos (12 online)"), "friends");
   assert.equal(iconForLabel("DOWNLOADS"), "down");
   assert.equal(iconForLabel("View my profile"), "user");
@@ -68,8 +71,11 @@ test("Menus próprios ficam dentro da janela e abrem acima quando falta espaço 
 test("O menu principal posiciona seus popups ao lado sem afetar outros menus", () => {
   let notify;
   const shown = [];
+  const visible = [];
+  const changes = [];
   const manager = {
     GetAllMenus: () => shown,
+    GetVisibleMenus: () => visible,
     OnMenusChanged: {
       Register(update) {
         notify = update;
@@ -90,7 +96,14 @@ test("O menu principal posiciona seus popups ao lado sem afetar outros menus", (
   const steam = popup("Steam Root Menu", button, { bOverlapHorizontal: true });
   const store = popup("Store Supernav", { parentElement: {} }, { bOverlapHorizontal: true });
   shown.push(steam, store);
-  const dispose = placeRootMenus(root);
+  const dispose = placeRootMenus(root, active => changes.push(active));
+  visible.push(steam);
+  notify();
+  notify();
+  assert.deepEqual(changes, [steam]);
+  visible[0] = store;
+  notify();
+  assert.deepEqual(changes, [steam, undefined]);
   assert.equal(steam.options.bOverlapHorizontal, false);
   assert.equal(steam.options.bOverlapVertical, true);
   assert.equal(store.options.bOverlapHorizontal, true);
@@ -99,10 +112,14 @@ test("O menu principal posiciona seus popups ao lado sem afetar outros menus", (
   shown.push(help);
   notify();
   assert.equal(help.options.bFitToWindow, true);
+  visible[0] = help;
+  notify();
+  assert.equal(changes.at(-1), help);
   shown.shift();
   notify();
   assert.deepEqual(steam.options, { title: "Steam Root Menu", bOverlapHorizontal: true });
   dispose();
+  assert.equal(changes.at(-1), undefined);
   assert.equal(notify, undefined);
   assert.deepEqual(help.options, { title: "Help Root Menu", bFitToWindow: false });
 });

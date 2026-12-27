@@ -240,6 +240,14 @@ html[data-sn-menu-ready]:not(
   border: 0;
   margin: 4px 8px;
 }
+/* Steam draws a second rule on the row after some native separators. */
+html[data-sn-menu-ready] .contextMenuContents > [role="separator"] + [role^="menuitem"] {
+  border-top: 0 !important;
+}
+html[data-sn-menu-ready] .contextMenuContents > [role="separator"]:has(+ [data-sn-native-item="settings"]) {
+  background: transparent !important;
+  margin-block: 1px !important;
+}
 html[data-sn-menu-ready]:not(
     [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
   )

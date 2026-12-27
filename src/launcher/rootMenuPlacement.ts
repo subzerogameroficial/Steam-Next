@@ -10,9 +10,12 @@ type MenuOptions = Partial<Record<PlacementOption, boolean>> & { title?: string 
 interface NativeMenu {
   options: MenuOptions;
   position: { element?: Element; options?: MenuOptions };
+  m_popupContextMenu?: { m_popup?: { window?: Window } };
+  Hide?(): void;
 }
 interface MenuManager {
   GetAllMenus(): NativeMenu[];
+  GetVisibleMenus?(): NativeMenu[];
   OnMenusChanged: { Register(update: () => void): { Unregister(): void } };
 }
 interface ContextDependency {
@@ -38,10 +41,11 @@ function rootMenuManager(menus: HTMLElement) {
   }
 }
 
-export function placeRootMenus(menus: HTMLElement) {
+export function placeRootMenus(menus: HTMLElement, onChange?: (active?: NativeMenu) => void) {
   const manager = rootMenuManager(menus);
   if (!manager) return;
   const mounted = new Map<MenuOptions, MenuOptions>();
+  let active: NativeMenu | undefined;
   const keys = Object.keys(sidePlacement) as PlacementOption[];
 
   function restore(options: MenuOptions, original: MenuOptions) {
@@ -67,6 +71,12 @@ export function placeRootMenus(menus: HTMLElement) {
     for (const [options, original] of mounted) {
       if (!current.has(options)) restore(options, original);
     }
+    // Steam retains hidden popup instances. Only a visible child belongs to the hover area.
+    const next = manager!.GetVisibleMenus?.().find(menu => current.has(menu.options));
+    if (active !== next) {
+      active = next;
+      onChange?.(active);
+    }
   }
 
   // The native manager also announces retained popups created after the header mounts.
@@ -74,6 +84,7 @@ export function placeRootMenus(menus: HTMLElement) {
   sync();
   return () => {
     subscription.Unregister();
+    if (active) onChange?.();
     for (const [options, original] of mounted) restore(options, original);
   };
 }

@@ -48,6 +48,32 @@ html {
 .TopBar[data-sn-header][data-sn-history-menu] .SuperNav > .Arrow {
   display: none;
 }
+/* React keeps the native history handlers and toggles Selected on route changes. */
+.TopBar[data-sn-header][data-sn-history-menu] .SuperNav:where(:has(> .SuperNavMenu.Selected > [data-sn-dest="cart"])) > .Arrow {
+  display: block;
+  box-sizing: border-box;
+  width: var(--sn-history-size, 34px);
+  height: var(--sn-history-size, 34px);
+  padding: calc((var(--sn-history-size, 34px) - 16px) / 2);
+  margin: 0;
+  border-radius: 10px;
+  background: var(--sn-surface);
+  color: var(--sn-text);
+  opacity: 1;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  transition: background-color var(--sn-ch-time), color var(--sn-ch-time);
+}
+.TopBar[data-sn-header][data-sn-history-menu] .SuperNav > .Arrow:not(.Disabled):is(:hover, :focus-visible) {
+  background: var(--sn-ch-hover);
+  color: var(--sn-ch-blue);
+}
+.TopBar[data-sn-header][data-sn-history-menu] .SuperNav > .Arrow.Disabled {
+  opacity: 0.52;
+  color: var(--sn-muted);
+  background: transparent;
+  cursor: default;
+}
 .sn-ch-menu-extras .sn-ch-button:disabled {
   opacity: 0.42;
   cursor: default;
@@ -431,6 +457,16 @@ html[data-sn-ch-symbols] .TopBar[data-sn-header] .MenuButton > span {
     display: none;
   }
 }
+@media (min-width: 801px) and (max-width: 900px) {
+  html .TopBar[data-sn-header] .SuperNav:has(> .SuperNavMenu.Selected > [data-sn-dest="cart"]) .SuperNavMenu > .MenuButton {
+    font-size: 0;
+    gap: 0;
+    padding-inline: 9px;
+  }
+  .TopBar[data-sn-header] .SuperNav:has(> .SuperNavMenu.Selected > [data-sn-dest="cart"]) .MenuButton > span {
+    display: none;
+  }
+}
 @media (max-width: 800px) {
   html .TopBar[data-sn-header] .SuperNavMenu > .MenuButton {
     font-size: 0;
@@ -465,8 +501,8 @@ html[data-sn-ch-symbols] .TopBar[data-sn-header] .MenuButton > span {
   .TopBar[data-sn-header] .WindowControls .title-area-icon {
     width: 24px;
   }
-  .TopBar[data-sn-header] .SuperNav > .Arrow {
-    width: 13px;
+  .TopBar[data-sn-header] .SuperNav {
+    --sn-history-size: 25px;
   }
   .TopBar[data-sn-header] .sn-ch-head-friends {
     width: 27px;
