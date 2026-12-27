@@ -233,7 +233,6 @@
   scrollbar-color: var(--sn-menu-border) transparent;
 }
 .sn-select-panel [role="group"] + [role="group"] {
-  border-top: 1px solid var(--sn-line);
   margin-top: 5px;
   padding-top: 4px;
 }
@@ -243,10 +242,12 @@
   font-size: 0.76em;
   font-weight: 650;
 }
-.sn-app .sn-select-panel .sn-menu-item {
-  justify-content: space-between;
+.sn-select-panel .sn-menu-item > svg:first-child {
+  color: var(--sn-menu-accent);
 }
 .sn-select-panel .sn-menu-item > span {
+  flex: 1;
+  min-inline-size: 0;
   white-space: normal;
 }
 .sn-select-panel button[aria-selected="true"] svg {

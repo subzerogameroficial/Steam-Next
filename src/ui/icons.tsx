@@ -1,5 +1,17 @@
 import { React } from "../compatibility/contracts";
 export const paths = {
+  hidden: "M3 3l18 18 M9 5.5A11 11 0 0 1 12 5q6 0 10 7l-3 4 M5 8l-3 4q4 7 10 7 2 0 4-1 M9 10a3 3 0 0 0 4 5",
+  music: "M9 17V6l11-3v12 M9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M20 15a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
+  shield: "M12 2l8 3v6q0 7-8 11-8-4-8-11V5z M9 12l2 2 4-5",
+  gift: "M3 8h18v4H3z M5 12v9h14v-9 M12 8v13 M12 8Q9 0 6 4q-3 4 6 4 9 0 6-4-3-4-6 4",
+  document: "M5 3h9l5 5v13H5z M14 3v6h5 M9 13h6m-6 4h4",
+  edit: "M4 16L17 3l4 4L8 20l-5 1z M14 6l4 4",
+  bell: "M5 16h14l-1.5-3V9a5.5 5.5 0 0 0-11 0v4z M10 20q2 2 4 0",
+  block: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M6 6l12 12",
+  mic: "M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0z M5 11a7 7 0 0 0 14 0 M12 18v3",
+  userPlus: "M3 20v-2q0-4 6-4t6 4v2 M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M19 7v6m-3-3h6",
+  copy: "M9 9h12v12H9z M5 15H3V3h12v2",
+  moon: "M21 14A9 9 0 1 1 10 3a8 8 0 0 0 11 11z",
   calendar: "M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2z M3 10h18 M8 3v4 M16 3v4 M8 15h2",
   activity: "M2 12h5l3-9 4 18 3-9h5",
   wallet: "M20 8H5a2 2 0 0 1 0-4h12v4 M3 6v12q0 2 2 2h15V8 M20 12h-5v4h5",

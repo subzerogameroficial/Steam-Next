@@ -123,6 +123,7 @@ export function preferences(scope: ChatScope = "global") {
   }
   const settings = el("button", "sns-choice sn-menu-item sns-open-studio", "Chat Studio 4.0");
   settings.type = "button";
+  settings.prepend(icon("style"));
   settings.onclick = () => {
     studio = chatStudio(scope, position);
     quick.hidden = true;

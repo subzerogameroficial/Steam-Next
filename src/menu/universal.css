@@ -134,9 +134,13 @@ html[data-sn-menu-ready]:not(
 html[data-sn-menu-ready]:not(
     [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
   )
-  .contextMenuContents
+  :is(.contextMenuContents, .friendsContextMenu > .contextMenuSectionContent)
   > :is(.contextMenuItem[role^="menuitem"], .MenuItem.Item) {
   min-block-size: var(--sn-menu-row);
+  block-size: auto !important;
+  flex-shrink: 0;
+  border-block: 0 !important;
+  box-shadow: none !important;
   min-inline-size: 0;
   display: flex;
   align-items: center;
@@ -174,7 +178,7 @@ html[data-sn-menu-ready]:not(
 html[data-sn-menu-ready]:not(
     [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
   )
-  .contextMenuContents
+  :is(.contextMenuContents, .friendsContextMenu > .contextMenuSectionContent)
   > :is(.contextMenuItem[role^="menuitem"], .MenuItem.Item):is(
     :hover,
     :focus-visible
@@ -200,7 +204,7 @@ html[data-sn-menu-ready]:not(
 html[data-sn-menu-ready]:not(
     [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
   )
-  .contextMenuContents
+  :is(.contextMenuContents, .friendsContextMenu > .contextMenuSectionContent)
   > [role^="menuitem"]:focus-visible {
   outline: 2px solid var(--sn-menu-accent);
   outline-offset: -2px;
@@ -209,7 +213,7 @@ html[data-sn-menu-ready]:not(
 html[data-sn-menu-ready]:not(
     [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
   )
-  .contextMenuContents
+  :is(.contextMenuContents, .friendsContextMenu > .contextMenuSectionContent)
   > :is(.contextMenuItem[role^="menuitem"], .MenuItem.Item):is(
     [aria-disabled="true"],
     .Disabled,
@@ -220,7 +224,6 @@ html[data-sn-menu-ready]:not(
 }
 .sn-menu-surface .sn-menu-item.sn-menu-danger {
   color: var(--sn-menu-danger);
-  border-top: 1px solid var(--sn-menu-border);
 }
 .sn-menu-surface .sn-menu-item:active,
 .RootMenuBar .sn-menu-item:active {
@@ -231,22 +234,16 @@ html[data-sn-menu-ready]:not(
   )
   .contextMenuContents
   > :is(.ContextMenuSeparator, .MenuItem.Separator, [role="separator"]) {
-  height: 1px;
+  height: 4px !important;
   inline-size: auto;
   min-inline-size: 0;
   flex: none;
   align-self: stretch;
-  background: var(--sn-menu-border);
-  border: 0;
-  margin: 4px 8px;
-}
-/* Steam draws a second rule on the row after some native separators. */
-html[data-sn-menu-ready] .contextMenuContents > [role="separator"] + [role^="menuitem"] {
-  border-top: 0 !important;
-}
-html[data-sn-menu-ready] .contextMenuContents > [role="separator"]:has(+ [data-sn-native-item="settings"]) {
-  background: transparent !important;
-  margin-block: 1px !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 html[data-sn-menu-ready]:not(
     [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
@@ -259,13 +256,6 @@ html[data-sn-menu-ready]:not(
   height: var(--sn-menu-icon);
   background: var(--sn-menu-accent);
   mask: var(--sn-menu-glyph, none) center / contain no-repeat;
-}
-html[data-sn-menu-ready]:not(
-    [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
-  )
-  .contextMenuContents
-  [data-sn-native-item="spacer"]:not([data-sns-action])::before {
-  visibility: hidden;
 }
 html[data-sn-menu-ready]:not(
     [data-sn-native-menu="no-footer"]:has(.AddGameMenu)
@@ -285,6 +275,7 @@ html[data-sn-menu-ready] .contextMenuContents > [data-sn-native-item="trash"] {
   color: var(--sn-menu-danger);
 }
 html[data-sn-menu-ready] .contextMenuContents > .SubMenu > .Label {
+  flex: 1 1 auto;
   min-inline-size: 0;
   white-space: normal;
   overflow-wrap: anywhere;

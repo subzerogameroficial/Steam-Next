@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9.6
+
+- Replace divider lines with spacing across native and custom menus, including nested chat and game actions. Allow wrapped commands to grow.
+- Add icons for Steam, View, Friends, Games, Help, social actions and library options. Keep existing game art and selection indicators.
+- Reserve a second line for the current game in chat tabs so it clears the active tab underline.
+
 ## 1.9.5
 
 - Show Steam's native Back and Forward controls in the header only while the Store is selected.

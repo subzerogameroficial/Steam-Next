@@ -29,6 +29,32 @@ test("Ícones de ações reais reconhecem os rótulos da Steam em português e i
   assert.equal(iconForLabel("Steam Deck"), undefined);
 });
 
+test("Ações do cliente e submenus sociais recebem ícones específicos", () => {
+  const menus = {
+    power: ["Ficar off-line...", "Sair", "Off-line", "Off-lineDesconectar-se da lista"],
+    swap: ["Verificar atualizações do cliente Steam...", "Troca", "Enviar proposta de troca"],
+    replay: ["Restaurar cópia de segurança..."],
+    stack: ["Millennium", "Gerenciador de biblioteca do Millennium", "Categorizar..."],
+    hidden: ["Jogos ocultos", "Invisível", "InvisívelAparecer off-line"], music: ["Trilhas sonoras"],
+    screen: ["Modo compacto", "Modo Big Picture", "Adicionar atalho à área de trabalho"],
+    friends: ["Jogadores", "Central da Comunidade"],
+    drive: ["Servidores", "Explorar arquivos locais"],
+    info: ["Novidades", "Informações do sistema", "Informações da partida"],
+    image: ["Gravações e capturas de tela"], userPlus: ["Enviar pedido de amizade..."],
+    edit: ["Editar nome/avatar...", "Adicionar apelido"], moon: ["Ausente"],
+    grid: ["Exibir biblioteca"], key: ["Ativar um código de produto..."],
+    wallet: ["Ativar um código da Carteira Steam..."], gift: ["Gerenciar presentes e passes de convidado..."],
+    plus: ["Adicionar um jogo não Steam à biblioteca..."], shield: ["Política de Privacidade", "Marcar como privado"],
+    document: ["Informações Legais", "Acordo de Assinatura do Steam", "Relatório do sistema"],
+    close: ["Fechar aba"], mic: ["Iniciar conversa por voz"], search: ["Encontrar jogos para jogar juntos"],
+    play: ["Assistir à partida"], cart: ["Página na loja"], bell: ["Notificações"],
+    block: ["Desfazer amizade", "Bloquear comunicação"], recent: ["Nomes recentes"],
+    box: ["Ver inventário"],
+  };
+  for (const [icon, labels] of Object.entries(menus))
+    for (const label of labels) assert.equal(iconForLabel(label), icon, label);
+});
+
 test("Navegação e conta têm ícones em português e inglês", () => {
   for (const [pt, en] of [
     ["Página inicial", "Home"], ["Lista de descobrimento", "Discovery Queue"],

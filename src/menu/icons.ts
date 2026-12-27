@@ -1,6 +1,52 @@
 import { paths, type IconName } from "../ui/icons";
 
 const icons: [IconName, RegExp][] = [
+  ["info", /^(informa[cç][oõ]es da partida|game info|view game info)\b/],
+  // The presence picker joins the status and description without whitespace.
+  ["hidden", /^(invis[ií]vel|invisible)/],
+  ["power", /^off-?line/],
+  ["screen", /^(adicionar atalho|criar atalho|add desktop shortcut|create desktop shortcut)/],
+  ["drive", /^(explorar arquivos|explorar ficheiros|browse local files|browse installed files)/],
+  ["shield", /^(marcar como privado|desmarcar como privado|mark as private|unmark as private)/],
+  ["swap", /^(troca|enviar proposta de troca|send (a )?trade offer)\b/],
+  ["box", /^(ver invent[aá]rio|view inventory)\b/],
+  ["block", /^desfazer amizade\b/],
+  ["mic", /^iniciar conversa por voz\b/],
+  ["search", /^encontrar jogos\b/],
+  ["friends", /^central da comunidade\b/],
+  ["power", /^(sair|exit|quit|go off-?line|ficar off-?line)\b/],
+  ["swap", /^(verificar atualiza|procurar atualiza|check for .*updates|trocar\b|trade\b)/],
+  ["replay", /^(restaurar|restore|desfazer|undo|refazer|redo)\b/],
+  ["stack", /^(millennium|gerenciador de biblioteca do millennium|gestor de biblioteca do millennium)\b/],
+  ["hidden", /^(jogos ocultos|hidden games|ocultar|hide)\b/],
+  ["music", /^(trilhas sonoras|bandas sonoras|soundtracks?)\b/],
+  ["screen", /^(modo (compacto|big picture)|small mode|large mode|big picture mode)\b/],
+  ["friends", /^(jogadores|players|comunidade|community)\b/],
+  ["drive", /^(servidores|game servers|servers)\b/],
+  ["info", /^(novidades|informa[cç][oõ]es do sistema|system information|steam support)\b/],
+  ["image", /^(grava[cç][oõ]es|recordings|game recording|enviar captura|send .*screenshot)\b/],
+  ["userPlus", /^(enviar pedido de amizade|add a friend|send friend request|adicionar (um )?amigo|adicionar participante)/],
+  ["edit", /^(editar|edit|adicionar alcunha|adicionar apelido|add nickname|rename|renomear)\b/],
+  ["moon", /^(ausente|away|n[aã]o perturbe|do not disturb)\b/],
+  ["user", /^(online|dispon[ií]vel|available)\b/],
+  ["grid", /^((exibir|ver|mostrar) (a )?biblioteca|view library)\b/],
+  ["wallet", /^(ativar .*carteira|redeem .*wallet)/],
+  ["key", /^(ativar|activate)\b/],
+  ["gift", /^(gerenciar presentes|gerir presentes|manage gifts)\b/],
+  ["shield", /^(pol[ií]tica de privacidade|privacy policy|denunciar|report)\b/],
+  ["document", /^(informa[cç][oõ]es legais|acordo de assinatura|relat[oó]rio do sistema|legal|steam subscriber agreement|system report)\b/],
+  ["close", /^(fechar|close|cancelar|cancel)\b/],
+  ["mic", /^(iniciar (um )?chat de voz|start voice chat|voice call|chamada de voz|microfone|microphone)\b/],
+  ["bell", /^(notifica[cç][oõ]es|notifications)\b/],
+  ["block", /^(bloquear|block|remover como amigo|remove friend|silenciar|mute)\b/],
+  ["recent", /^(nomes recentes|recent names|recentemente|recently)\b/],
+  ["stack", /^(categorizar|categorize|mover para|move to)\b/],
+  ["copy", /^(copiar|copy|duplicar|duplicate)\b/],
+  ["document", /^(colar|paste|notas|notes)\b/],
+  ["play", /^(entrar (no jogo|na partida)|iniciar jogo|join game|assistir|watch)\b/],
+  ["cart", /^(p[áa]gina na loja|store page)\b/],
+  ["friends", /^(central comunit[áa]ria|community hub)\b/],
+  ["plus", /^(adicionar (um )?jogo|add a game|adicionar (a|à) )/],
   ["plus", /^(adicionar a|add to)$/],
   ["tools", /^gerenciar$/],
   ["home", /^p[áa]gina inicial\b/],
@@ -59,7 +105,7 @@ const icons: [IconName, RegExp][] = [
 ];
 
 export function iconForLabel(label: string) {
-  const name = label.trim().toLocaleLowerCase("pt-BR");
+  const name = label.trim().replace(/\s+/g, " ").toLocaleLowerCase("pt-BR");
   return icons.find(([, test]) => test.test(name))?.[0];
 }
 

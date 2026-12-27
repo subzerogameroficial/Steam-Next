@@ -4,6 +4,20 @@ import { menuFocus, positionMenu } from "./position";
 const compareOption = new Intl.Collator("pt-BR", { sensitivity: "base" })
   .compare;
 
+const optionIcons = new Map<string, IconName>([
+  ["all", "grid"], ["recent", "recent"], ["installed", "drive"],
+  ["favorites", "star"], ["unplayed", "play"], ["complete", "trophy"],
+  ["multi", "friends"], ["single", "user"], ["default", "list"],
+  ["last", "calendar"], ["hours", "recent"], ["Modern Library", "grid"],
+  ["Cinematic Mode", "screen"], ["Compact Mode", "list"], ["OLED Black", "moon"],
+]);
+
+function optionIcon(key: string, glyph?: IconName): IconName {
+  if (key.startsWith("collection:")) return "stack";
+  if (key.startsWith("tag:")) return "filter";
+  return optionIcons.get(key) ?? glyph ?? "settings";
+}
+
 export type MenuSelectGroup = {
   label?: string;
   options: readonly (readonly [string, string])[];
@@ -184,6 +198,7 @@ export function MenuSelect({
                   trigger.current?.focus();
                 }}
               >
+                <Icon name={optionIcon(key, glyph)} size={17} />
                 <span>{text}</span>
                 {key === value && <Icon name="check" size={15} />}
               </button>

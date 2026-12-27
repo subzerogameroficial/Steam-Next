@@ -43,7 +43,6 @@ html[data-sns="social"] .sns-mode-panel .sns-choice {
 }
 .sns-open-studio {
   margin-block-start: 4px;
-  border-top: 1px solid var(--soc-line);
 }
 html[data-sns="social"] .sns-mode-panel[data-sns-studio-open] {
   width: min(376px, calc(100vw - 16px));
@@ -107,15 +106,6 @@ html[data-sns="social"] .sns-mode-panel[data-sns-studio-open] {
 html[data-sns="social"] .sns-choice[aria-pressed="true"] {
   background: var(--soc-selected);
   color: var(--soc-blue);
-}
-html[data-sns="social"] .contextMenu .contextMenuContents .contextMenuItem {
-  border-block-color: transparent;
-}
-html[data-sns="social"][data-sn-menu-ready]
-  .contextMenuContents
-  :is(.ContextMenuSeparator, [role="separator"]) {
-  background: none !important;
-  border: 0;
 }
 html[data-sns="social"] .Picker {
   background: var(--soc-base) !important;
@@ -206,8 +196,20 @@ html[data-sns="social"]
   white-space: normal;
   overflow-wrap: anywhere;
 }
-html[data-sns="social"] .friendsContextMenu .contextMenuSectionContent {
-  border-radius: var(--sn-menu-item-radius);
+html[data-sns="social"][data-sn-menu-ready] .friendsContextMenu .contextMenuSectionContent {
+  background: none;
+  box-shadow: none;
+  border: 0;
+}
+html[data-sns="social"][data-sn-menu-ready] .friendsContextMenu .contextMenuGameOptions {
+  background: transparent;
+  color: var(--sn-menu-text);
+}
+html[data-sns="social"][data-sn-menu-ready] .friendsContextMenu .contextMenuPlayButton svg {
+  height: var(--sn-menu-icon);
+  width: var(--sn-menu-icon);
+  margin: 0;
+  flex: none;
 }
 html[data-sns="social"]
   .friendsContextMenu

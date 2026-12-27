@@ -1,7 +1,38 @@
 html[data-sns="social"] .ChatTabs {
+  --sns-tab-height: 44px;
+  min-height: calc(var(--sns-tab-height) + 5px);
   background: var(--soc-base) !important;
   border-bottom: 1px solid var(--soc-line);
   box-sizing: border-box;
+}
+/* The native slider clips its children. Reserve both text lines inside it,
+   leaving the window controls and the horizontal tab scroll intact. */
+html[data-sns="social"] .ChatTabs :is(.chatTabSetContainer, .HorizontalMiniSlider, .chatTabList),
+html[data-sns="social"] .chatTabList > div > .no-drag.Panel {
+  height: var(--sns-tab-height, 44px) !important;
+  box-sizing: border-box;
+}
+html[data-sns="social"] .chatTabList .friend,
+html[data-sns="social"] .chatTabList .friend .labelHolder {
+  height: 36px !important;
+  align-self: center;
+  min-width: 0;
+}
+html[data-sns="social"] .chatTabList .friend .labelHolder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+}
+html[data-sns="social"] .chatTabList .friend .labelHolder > div,
+html[data-sns="social"] .chatTabList .friend .labelHolder > div > div {
+  height: auto !important;
+  margin-block: 0 !important;
+  line-height: 16px !important;
+  min-width: 0;
+}
+html[data-sns="social"] .chatTabList .friend.ingame .labelHolder > div:nth-child(2) > div {
+  padding-inline-end: 0 !important;
 }
 html[data-sns="social"] .ChatTab {
   background: transparent !important;
